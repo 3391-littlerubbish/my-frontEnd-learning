@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- ajax：是一个概念，即浏览器和服务器之间的通信 -->
+
+
+
+    <p></p>
+
+    <form action="">
+        <input type="text" name="username">
+        <input type="text" name="password">
+    </form>
+
+    <!-- 引入资源 -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.js"></script>
+    <script src="form-serialize.js"></script>
+
+    <script>
+        // axios({
+        //     url: 'http://hmajax.itheima.net/api/register',
+        //     // url是网址：协议(http:)/服务器名(hmajax.itheima.net)/资源名(api/province)
+
+        //     //            协议          - 资源
+        //     // 浏览器 ----------> 服务器 - 资源
+        //     //                          - 资源
+
+
+        //     // ----------------------查询数据params------------------------
+        //     // params: {
+        //     //     pname: '辽宁省'
+        //     // }
+
+
+        //     // ----------------------使用方法method------------------------
+        //     method: 'post',
+        //     // 其他method:
+        //     // get 获取
+        //     // put 修改全部
+        //     // patch 修改部分
+        //     // delete 删除
+
+
+        //     // ----------------------提交数据data------------------------
+        //     // 注意：相同的数据只能提交一次，多次提交会报错
+        //     data: {
+        //         username: 'zhangzhangzha',
+        //         password: 'ellezhang3391'
+        //     }
+        // }).then(result => {
+        //     // 成功
+
+        //     // console.log(result.data.list);
+        //     // const p = document.querySelector('p')
+        //     // p.innerHTML = result.data.list.join('<br>')
+
+
+        //     console.log(result);
+        // }).catch(error => {
+        //     // 失败
+        //     console.log(error.response.data.message);
+        // })
+
+
+        // -------------------------------------------------请求报文---------------------------------------------------------
+        // 行：method url 协议
+        // 头：各种键值对
+        // 空格
+        // 体：传输的内容（格式化后的，所以GET没有
+
+
+        // -------------------------------------------------使用form-serialize插件---------------------------------------------------------
+        // 首先需要用script: src引入
+        // const form = document.querySelector('form')
+        // const data = serialize(form, { hash: true, empty: true })
+        // hash：true对象形式，false查询字符串形式
+        // empty：true获取空值，false反之
+        // console.log(data);
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="iconfont/iconfont.css">
+</head>
+
+<body>
+    <h1>学生就业统计表</h1>
+    <form class="info" autocomplete="off">
+        <input type="text" class="uname" name="uname" placeholder="姓名" />
+        <input type="text" class="age" name="age" placeholder="年龄" />
+        <input type="text" class="salary" name="salary" placeholder="薪资" />
+        <select name="gender" class="gender">
+            <option value="男">男</option>
+            <option value="女">女</option>
+        </select>
+        <select name="city" class="city">
+            <option value="北京">北京</option>
+            <option value="上海">上海</option>
+            <option value="广州">广州</option>
+            <option value="深圳">深圳</option>
+            <option value="曹县">曹县</option>
+        </select>
+        <button class="add">
+            <i class="iconfont icon-tianjia"></i>添加
+        </button>
+    </form>
+
+    <div class="title">共有数据<span>0</span>条</div>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>姓名</th>
+                <th>年龄</th>
+                <th>性别</th>
+                <th>薪资</th>
+                <th>就业城市</th>
+                <th>录入时间</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- <tr>
+                <td>1</td>
+                <td>迪丽热巴</td>
+                <td>23</td>
+                <td>女</td>
+                <td>12000</td>
+                <td>北京</td>
+                <td>2099/9/9 08:08:08</td>
+                <td>
+                    <a href="javascript:">
+                        <i class="iconfont icon-shanchu"></i>
+                        删除
+                    </a>
+                </td>
+            </tr> -->
+        </tbody>
+    </table>
+
+    <script>
+        const tbody = document.querySelector('tbody')
+        function render() {
+
+
+            // -------------------------------用从本地存储中拿到的数据 进行渲染---------------------------------
+            // 用从本地存储中拿到的数据 进行渲染，这样以后再渲染的时候，可以保证之前的数据仍可以被渲染出来
+
+            // ----------------------------数据的形式：数组对象 -> 数组字符串-------------------------
+            const newarr = arr.map(function (ele, index) {
+                // map()是把arr中的所有元素都遍历一遍，也就是一个map就能把arr中的所有数据都渲染一遍
+                return `
+            <tr data-id=${index}>
+                <td>${ele.stuId}</td>
+                <td>${ele.uname}</td>
+                <td>${ele.age}</td>
+                <td>${ele.gender}</td>
+                <td>${ele.salary}</td>
+                <td>${ele.city}</td>
+                <td>${ele.time}</td>
+                <td>
+                    <a href="javascript:">
+                        <i class="iconfont icon-shanchu"></i>
+                        删除
+                    </a>
+                </td>
+            </tr>
+    `
+            })
+            // newarr的内容应该是 用对象 转化过的 字符串，字符串之间以逗号分隔
+
+
+            // ----------------------------数据的形式：数组字符串 -> 字符串-------------------------
+            // 把数组转换为字符串 并且 去掉逗号，那么结果就是 字符串形式的 html语言了
+            let str = newarr.join('')
+
+
+            // -----------------------------------------渲染-----------------------------------------
+            // 把 字符串形式的html语言 赋值给 父元素tbody，结果就是纯正的html了，那么就渲染成功啦
+            tbody.innerHTML = str
+
+        }
+
+        const info = document.querySelector('form')
+        const uname = document.querySelector('.uname')
+        const age = document.querySelector('.age')
+        const salary = document.querySelector('.salary')
+        const gender = document.querySelector('.gender')
+        const city = document.querySelector('.city')
+
+
+
+        // -------------------------------------------------------------------------------------------
+        // ---------------------------------------将数据进行本地存储------------------------------------
+        // const initData = [{
+        //     stuId: 1,
+        //     uname: '高修',
+        //     age: 31,
+        //     gender: '男',
+        //     salary: '30000',
+        //     city: '首尔',
+        //     time: '2009/12/12',
+        // }]
+        // localStorage.setItem('data', JSON.stringify(initData))
+        // -------------------------------------------------------------------------------------------
+        // -------------------------------------------------------------------------------------------
+
+
+
+        // --------------------------------------从本地存储中拿到数据--------------------------------------
+        // 逻辑中断
+        // ！！！
+        // || 返回的不是布尔值，而是 第一个为真的操作数的值；如果前面所有操作数都为假，则返回最后一个操作数的值。
+        // ！！！
+        // 假值：false, 0, "", null, undefined, NaN
+        // 真值：其他所有值（包括空数组[]、空对象 { }）
+
+
+        // ######################################################
+        // ！！！
+        // 刷新会导致重新执行代码，是从本地存储中读取的data 所以必然是 最新的那个
+        const arr = JSON.parse(localStorage.getItem('data')) || []
+        // 以上这句话保证了 即使data键被删掉，arr也是数组（即使是空数组），程序照样可以运行
+        // ######################################################
+        render()
+
+
+        // 这里的render()保证即使刷新 且 不点击submit ，页面也可以重新渲染一遍页面
+
+        info.addEventListener('submit', function (e) {
+            e.preventDefault()
+
+            if (!uname.value || !age.value || !salary.value) {
+                alert('当前输入内容不能为空！')
+            }
+
+            const date = new Date()
+            let duixiang = {
+                // ###################################
+                // 三元表达式好好体会，要学会用欧
+                stuId: arr.length ? arr[arr.length - 1].stuId + 1 : 1,
+                // ###################################
+
+                uname: uname.value,
+                age: age.value,
+                gender: gender.value,
+                salary: salary.value,
+                city: city.value,
+                time: date.toLocaleDateString(),
+            }
+            // if (arr.length != 0) {
+            //     // const duixiang是在if{}内声明的，只在if{}内有效，所以不能写在if内
+            //     duixiang = {
+            //         stuId: arr[arr.length - 1].stuId + 1,
+            //         uname: uname.value,
+            //         age: age.value,
+            //         gender: gender.value,
+            //         salary: salary.value,
+            //         city: city.value,
+            //         time: date.toLocaleDateString(),
+            //     }
+            //     // console.log(arr.length);
+
+            // }
+
+
+            arr.push(duixiang)
+
+            // console.log(arr.length);
+            render()
+
+
+            const title = document.querySelector('.title span')
+            title.innerHTML = `${arr.length}`
+
+            this.reset()
+
+            // -----------------------------------------重新存储数据到本地存储当中---------------------------------------------
+            // ######################################################
+            localStorage.setItem('data', JSON.stringify(arr))
+            // ######################################################
+
+        })
+
+        tbody.addEventListener('click', function (e) {
+            if (e.target.tagName === 'A') {
+
+                // ！！！
+                // confirm()函数的返回值是布尔值，会弹出一个选框，‘确定’则返回真，‘取消’则返回假
+
+                if (confirm('女人，你确定要删除？')) {
+                    // arr.splice(位置未知,1)
+                    // tbody.removeChild(tbody.children[e.target.parentNode.parentNode.dataset.id])
+                    arr.splice(e.target.parentNode.parentNode.dataset.id, 1)
+                    localStorage.setItem('data', JSON.stringify(arr))
+                    render()
+                }
+            }
+        })
+    </script>
+</body>
+
+</html>

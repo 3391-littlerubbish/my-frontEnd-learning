@@ -1,0 +1,11 @@
+1、cd 目录
+2、vue create fileName  -- 创建脚手架
+3、返回两个地址，如
+    Local:   http://localhost:8080/  -- 个人用
+    Network: http://10.28.103.253:8080/  -- 别人用
+
+目前猜测：脚手架是环境，运行vue
+
+1、.vue 创建单个组件
+2、app.vue 创建app，整合所有组件
+3、main.js 这是在创建vm对象，并引入app.vue

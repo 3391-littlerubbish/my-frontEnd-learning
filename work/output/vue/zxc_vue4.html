@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue4</title>
+
+    <style>
+        [v-cloak] {
+            display: none;
+        }
+    </style>
+
+    <!-- <script src="../vue_project/vue.js"></script> -->
+
+    <!-- <script src="https://cdn.bootcdn.net/ajax/libs/dayjs/1.11.18/dayjs.min.js"></script> -->
+    <script src="../../node_modules/dayjs/dayjs.min.js"></script>
+    <!-- 以上两种途径都ok，一个是在线的，一个是下载的npm包 -->
+</head>
+
+<body>
+    1、过滤器的作用computed也能实现，所以不一定非要用 <br>
+    2、用法：插值语法{{xxx | 过滤器名}} v-bind:xxx='xxx | 过滤器名'
+    <div class="filter" v-cloak>
+        <h4>现在是{{time | timeFormater(format) | mySlice}}</h4>
+        1、此处的timeFormater的参数实际是两个：time format <br>
+        2、若只有time，可直接写为：timeFormater <br>
+        4、过程：time作为参数传给timeFormater -> timeFormater的return作为参数传给mySlice <br>
+        3、以上的h4的结果是 mySlice的return <br>
+    </div>
+
+
+
+    <div class="text" v-text="str"></div>
+    1、v-text的值会全局替换标签的值 <br>
+    2、不解析标签 <br>
+
+
+
+    <div class="html" v-html="str"></div>
+    1、动态渲染html是危险的，容易引发xss攻击（盗取cookie）<br>
+    2、千万不要用到用户输入的模块：v-html="输入内容为 攻击代码的链接"，那么其他用户无意中点了链接就会导致xss，那就很刑了 <br>
+    3、可解析标签 <br>
+
+
+
+    <div class="design">
+        <div v-big="n"></div>
+        <input v-fbind="content"></input>
+        <button @click="n++">点我加1哟</button> <br>
+        多个单词的指令写法(懒得演示了)：v-big-number -> directives:{'big-number'...} <br>
+        不推荐写成bigNumber
+    </div>
+
+
+
+    <div class="life_event">
+        <div v-bind:style="{opacity:opacity}">是life event 不是life circle欧</div>
+        <button @click="stop">点我停止变换</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+
+</body>
+<script>
+    //  ------------------------------------------过滤器---------------------------------------------
+
+    // ----------------全局过滤器--------------
+    // 写在new Vue之前
+    Vue.filter('mySlice', function (value) {
+        return value.slice(0, 4)
+    })
+    // Vue.filter(全局过滤器名字, function () { return })
+
+    // ----------------全局自定义指令--------------
+    Vue.directive('fbind', {
+        bind(element, binding) {
+            console.log('正在编译中')
+        },
+        inserted(element, binding) {
+            element.focus()
+        },
+        update(element, binding) {
+            element.value = v4.n
+            console.log('它们三个的this都是window')
+        }
+
+    })
+    // Vue.directive(全局自定义指令的名字, ...)
+
+    const v1 = new Vue({
+        el: '.filter',
+        data: {
+            str: 'YYYY_MM_DD',
+            format: 'YYYY_MM_DD'
+        },
+        computed: {
+            time() {
+                return new Date()
+            }
+        },
+
+        // -------------局部过滤器------------
+        filters: {
+            timeFormater(value, format = 'YYYY年MM月DD日') {
+                return dayjs(value).format(format)
+            }
+        }
+    })
+
+
+
+    //  -------------------------------------------------内置指令---------------------------------------------------
+
+
+    // ----------------------------------- v-text ------------------------------
+    const v2 = new Vue({
+        el: '.text',
+        data: {
+            str: '<h1>v-text</h1>'
+        }
+    })
+
+    // ----------------------------------- v-html ------------------------------
+    const v3 = new Vue({
+        el: '.html',
+        data: {
+            str: '<h1>v-html</h1>'
+        }
+    })
+
+
+
+    // ----------------------------------- v-cloak ------------------------------
+    // 延时结束 -> Vue发力，v-cloak消失 -> 配合 第10行 的属性选择器代码，保证Vue发力前 页面不显示，发力后才显示
+    // 尚硅谷-42集，学完node.js再回来实现
+
+
+
+    // ----------------------------------- v-once ------------------------------
+    // 初次动态渲染 -> 以后是静态
+    // 即 只在开始时读一次
+
+
+
+    // ----------------------------------- v-pre ------------------------------
+    // v-pre：编译时跳过 包含指令/解析语法的元素，减轻压力
+
+
+
+
+    //  -------------------------------------------------自定义指令---------------------------------------------------
+
+    const v4 = new Vue({
+        el: '.design',
+        data: {
+            n: 12,
+            content: ''
+        },
+
+        //  -------------------------------------------------自定义指令---------------------------------------------------
+
+        directives: {
+            // 这里的this都是window
+
+            // ----------------------------------- 函数型------------------------------
+
+            big(element, binding) {
+                // element某指定元素，binding：自定义指令v - big
+                element.innerHTML = binding.value * 10
+            },
+            // 很明显
+            // 1、方法被调用的时间：
+            //     （1）成功绑定时（一上来）
+            //     （2）指令所在模板被重新解析时（比如这个模板中的其他元素发生变化）
+            // 2、自定义属性的两个参数就是在搭建和 所在元素 的联系
+
+
+
+            // ----------------------------------- 对象型------------------------------
+
+            // Vue提供了对象，方便 自定义指令 在运行的不同时期做出不同行为
+            // 特别是 像.focus()这种 需要先渲染再用的方法等，因为input的出现是在编译focus()之后的，所以需要渲染后再执行focus
+
+            // 首先须知：先编译 -> 再渲染
+
+            fbind: {
+                // 指令与元素成功绑定时（编译阶段，一上来）
+                bind(element, binding) {
+                    console.log('正在编译中');
+                },
+                // 指令所在元素被插入页面时（编译结束后的渲染阶段）
+                inserted(element, binding) {
+                    element.focus()
+                },
+                // 指令所在模板被重新解析时（模板的值发生变化）
+                update(element, binding) {
+                    element.value = v4.n
+                    console.log('它们三个的this都是window');
+
+                }
+
+
+                // ！！！
+                // 然而，update和bind的作用很多情况下是一样的，所以，方法就是二者的结合
+            }
+        }
+    })
+
+
+
+    //  -------------------------------------------------生命周期---------------------------------------------------
+
+    // 尚硅谷49~52
+
+    // 生命周期：
+    // xx时间点 => 调用xxx函数
+    // xx时间点 => 调用xxx函数
+    // xx时间点 => 调用xxx函数
+    // 以上统称生命周期
+
+    // 页面内的元素发生改变，则重新解析模板
+
+    const life_event = new Vue({
+        el: '.life_event',
+        data: {
+            opacity: 1
+        },
+        methods: {
+            stop() {
+                // clearInterval(this.timer)
+                // 给Vue添加一个属性，叫timer
+
+                // keke，说一下：能用 this. 来回在不同分类属性下访问的，那一定是 Vue的属性；对于methods mounted等分类属性下创建的东西，那是变量，肯定不能用 this. 访问啊
+                // 那么，当不同分类属性下使用同一个变量时，可以将变量 -> Vue的属性
+                this.destroyed()
+            }
+        },
+
+
+        // 初始挂载：解析模板 -> 虚拟DOM -> 将 真实DOM 放入页面中
+        // 初始挂载完毕后，调用mounted
+        mounted() { // 生命周期的函数中的this指向vm/组件实例对象
+
+            // 在初始挂载完成后，执行以下代码，即对应元素内的文字开始反复消失
+
+            this.timer = setInterval(() => {
+                this.opacity -= 0.01
+                if (this.opacity <= 0) this.opacity = 1
+            }, 16)
+        },
+        beforeDestroy() {
+            // 写到这里面，是为了防止定时器不是通过调用stop()而被销毁的
+            // 这样可以保证：无论Vue是怎么被销毁的，销毁前，定时器都能被关掉，而不是只能在调用stop()自毁时才能被关
+            clearInterval(this.timer)
+        }
+    })
+</script>
+
+</html>

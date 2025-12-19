@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .item {
+            display: inline-block;
+            width: 100px;
+            height: 50px;
+            border: 1px solid hotpink;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2 class="page-header"></h2>
+        <div class="item"></div>
+        <div class="item"></div>
+        <div class="item"></div>
+    </div>
+
+    <script type="module">
+        // ------------------------------------------------变量声明---------------------------------------------------------
+        // 1、变量无提升
+        // log(a)
+        // let a=1
+        // 2、块级作用域，var例外
+        // {
+        //     let a = 1
+        // }
+        // console.log(a);
+
+        // 3、作用域链正常
+        // {
+        //     let a = 1
+        //     function fn() {
+        //         console.log(a); //fn的大括号没有a，则向高一级的作用域寻找
+        //     }
+        //     fn()
+        // }
+
+
+        // let items = document.getElementsByClassName('item')
+        // let item = document.querySelector('.item')
+        // ---------------------------------------------二者区别--------------------------------------------------------
+        // 使用 getElementsByClassName 当：
+        //         只需要按类名简单选择，类名前不需要"."
+        //         不需要直接使用 forEach 遍历
+        //         需要集合能动态响应DOM变化
+        //         追求最高性能
+
+        // 使用 querySelectorAll 当：
+        //         需要使用复杂的选择器
+        //         需要直接使用 forEach 遍历
+        //         需要一个不会变化的静态集合
+        //         代码可读性更重要
+
+
+
+        // --------------------------------------------- 闭包--------------------------------------------------------
+        // 闭包：内部函数可以访问外部函数的变量，即使外部函数已经执行完毕。
+
+
+        // 以下两个例子的对比可以帮助理解闭包，let的闭包是正确使用，var是错误使用
+        // for (let i = 0; i < items.length; i++) {
+        //     items[i].onclick = function () {
+        //         items[i].style.background = 'pink'
+        //     }
+        // }
+        // let i=0
+        // { i = 0 item[0].onclick }
+        // { i = 1 item[1].onclick }
+
+        // for (var i = 0; i < 5; i++) {
+        //     item[i].onclick = function () {
+        //         item[i].style.background = 'pink'
+        //     }
+        // }
+        // var i = 0
+        // i = 0
+        // i = 1
+        // { item[1].onclick }
+        // { item[1].onclick }
+
+
+
+        // ------------------------------------------------常量声明---------------------------------------------------------
+        // const
+        //  1、修改数组、对象的堆内存中的值不算修改，则不报错，修改栈内存报错。因为const指的是栈内存中的值为常量
+        // 2、常量名一般大写（潜规则）
+        // 3、有块级作用域（好像除了var其他都有，愚见）
+
+
+
+        // ------------------------------------------------解构赋值---------------------------------------------------------
+
+
+
+        // --------------------------------------------- 字符串写法``-------------------------------------------------------
+        // ``内可直接出现换行符，结构很清晰；''做不到，标签元素必须紧挨着
+
+
+
+        // --------------------------------------------------对象的简写----------------------------------------------------------
+        // const skill = () => {
+        //     console.log(this.name);
+        // }
+
+        // window.name = 'initial name'
+        // const person = {
+        //     name, //属性和变量同名
+        //     skill, //方法和函数同名
+        //     improve() {
+        //         console.log('不需要写成：improve: function(){} 了');
+        //     }
+        // }
+        // const newname = {
+        //     name: 'new name'
+        // }
+
+
+
+        // --------------------------------------------------箭头函数----------------------------------------------------------
+        // 1、本身无this，所以不能作为构造函数
+        // 2、this是静态的，指向不会改变（就是一直指向调用箭头函数的那个对象）
+        // skill() // 'initial name'
+        // skill.call(newname) // 'initial name'
+        // 3、没有arguements(动态参数)
+
+
+
+        // 看到if else就试试能不能用三元运算符
+
+
+
+        // --------------------------------------------------rest参数----------------------------------------------------------
+        // arguements 伪数组
+        // ...arr
+
+
+
+        // -------------------------------------------------- 扩展运算符... ----------------------------------------------------------
+        // -----------------------------------------合并数组----------------------------------------
+        // -----------（1）-------------
+        // let arr1 = [1, 2] // ...arr1 = 1,2
+        // let arr2 = [3, 4] // ...arr2 = 3,4
+        // const Arr1 = arr1.concat(arr2)
+        // console.log(Arr1);
+
+        // ------------（2）------------
+        // arr1.push(...arr2)
+        // console.log(arr1);
+
+        // ------------（3）------------
+        // const Arr2 = [...arr1, ...arr2]
+        // console.log(Arr2);
+
+
+
+        // -----------------------------------------克隆数组----------------------------------------
+
+
+
+        // -------------------------------------伪数组 -> 真数组------------------------------------
+        // const item = document.querySelectorAll('.item')
+        // const arr_item = [...item] // ...item = div.item, div.item, div.item
+        // console.log(item); // NodeList(3) [div.item, div.item, div.item]
+        // console.log(arr_item); // (3) [div.item, div.item, div.item]
+
+
+
+        // ------------------------------------------ [属性名]:属性值 写法 -----------------------------------------------------
+        // keke，在讲symbol之前，请容许我补充一点知识
+
+        // 这种写法是 ES6的 计算属性名
+        // const propName = 'dynamicProp';
+        // const obj2 = {
+        //     [propName]: 'value',        // 属性名来自变量
+        //     ['calc' + 'Name']: 'test',  // 属性名来自表达式
+        //     [Symbol.iterator]: function () { }  // 属性名来自 Symbol
+        // };
+
+
+
+        // ---------------------------------------------- symbol数据类型 ------------------------------------------------------
+        // ------------------------------------创建symbol类型的变量----------------------------------
+        // -----------（1）-------------
+        // 用Symbo()函数创建
+        // const s1 = Symbol('zhangzhang')
+        // const s2 = Symbol('zhangzhang')
+        // console.log(s1 === s2); // false
+
+        // ------------（2）------------
+        // 用Symbol对象的for()方法创建
+        // const s3 = Symbol.for('zhangzhang')
+        // const s4 = Symbol.for('zhangzhang')
+        // console.log(s3 === s4); // true
+
+
+        // ----------------------------给对象添加 属性值为symbol类型 的属性-------------------------------
+        // 总而言之，Symbol()就是属性名，但是symbol而不是string
+        // const up = Symbol('label') // 这一步是为了给 属性名up 设置为symbol类型
+        // const person = {
+        //     name: 'zhangzhang',
+
+        //     // 两种写法
+        //     // （1）
+        //     [up]: '123',
+        //     // 相当于 [up]='123'，也就是[up]是person的一个属性值
+        //     // up=Symbol('label')，up是一个类型为symbol的字符串（愚见，肯定不对），up是属性名
+
+        //     // Symbol('label')自己就可以代表一个属性名，只不过这里赋值给了up而已
+
+        //     // （2）
+        //     [Symbol('')]: 'down',
+        //     age: 'down' // 效果一样
+        // }
+        // person.up = 'Symbol的属性名' // 这里处理了up的属性值
+
+        // const const_unique_property_name = person.up
+        // const const_unique_property_value = person[up]
+
+        // console.log(const_unique_property_name);
+        // console.log(const_unique_property_value);
+
+
+        // const game = {
+        //     game_name: '奇迹暖暖'
+        // }
+
+        // game[const_unique_property_value] = function () {
+        //     console.log('aaa');
+        // }
+        // console.log(game);
+        // console.log(game[const_unique_property_value]);
+
+        // 总的来说就是：用symbol可以避免和对象已有的属性重名
+
+
+
+        // ---------------------------------------symbol的属性----------------------------------------
+        // 尚硅谷的17集，用到再学吧
+
+
+
+        // ------------------------------------迭代器Symbol.iterator----------------------------------
+        // Symbol.iterator：是一个特殊的 symbol值
+        // 内含有Symbol.iterator接口，就可以使用  for of迭代器
+        // 原生具备 Iterator 接口的数据结构如下：
+        //         Array
+        //         Map
+        //         Set
+        //         String
+        //        TypedArray
+        //        函数的 arguments 对象
+        //        NodeList 对象
+
+        // ---------------------原生对象的迭代器遍历-------------------------
+        // for of 遍历的是值，for in 遍历的是下标
+        // const arr = ['hei', 'ha', 'hou']
+        // for (let v of arr) {
+        //     console.log(v);
+        // }
+
+
+        // ---------------------自定义对象的迭代器遍历-------------------------
+        // const person = {
+        //     name: 'zhangzhang',
+        //     age: 19,
+        //     skill: ['dancing', 'singing', 'coding'],
+        // 自定义对象没有Symbol.iterator，所以需要自己添加一个迭代器
+
+        // -----------------迭代器写法-------------------
+        // 1、[Symbol.iterator]() { }
+        // 2、声明index
+        // 3、返回一个大对象
+        // 4、大对象内包含next()方法
+        // 5、next方法内写具体的返回值，返回值要为对象，并且包含value done属性，value是要遍历出来的值，done：true-结束 false-继续下一个next()
+        //     [Symbol.iterator]() {
+        //         let index = 0
+        //         return {
+        //             next: () => {
+        //                 if (index < this.skill.length) {
+        //                     // 因为是箭头函数，所以this指person对象，而不指外层return的对象
+
+        //                     const result = {
+        //                         value: this.skill[index],
+        //                         done: false
+        //                     }
+        //                     index++
+        //                     return result
+        //                 } else {
+        //                     return {
+        //                         value: undefined,
+        //                         done: true
+        //                     }
+        //                 }
+        //             }
+        //             // next: function () {
+        //             //     if (index < this.skill.length) {
+        //             //         // this指外层return的对象
+        //             //         return {
+        //             //             value: this.skill[index],
+        //             //             done: false
+        //             //         }
+        //             //     } else {
+        //             //         return {
+        //             //             value: null,
+        //             //             done: true
+        //             //         }
+        //             //     }
+        //             // }
+        //         }
+        //     }
+        // }
+        // for (let v of person) {
+        //     console.log(v);
+
+        // }
+
+        // -------------------------------------------------- 生成器 ----------------------------------------------------------
+
+        // ！！！！！！！！！！！！！！！！！！！！！！！！
+        // 这点没懂
+        // ！！！！！！！！！！！！！！！！！！！！！！！！
+
+        // 生成器：本质是 特殊的函数
+        // function* fun() {
+
+        //     console.log(1);
+        //     yield '1' // yiled 作用类似于分隔符
+
+        //     console.log(2);
+        //     yield '2'
+
+        //     console.log(3);
+        //     yield '3'
+
+        // }
+        // const iterator = fun()
+        // iterator.next() // 执行fun函数 打印1
+        // iterator.next() // 执行fun函数 打印2
+        // iterator.next() // 执行fun函数 打印3
+
+
+
+        // 1s后输出1，再过2s输出2，再过3s输出3
+        // function one() {
+        //     console.log(1);
+        //     iterator.next()
+        // }
+        // function two() {
+        //     console.log(1);
+        //     iterator.next()
+        // }
+        // function three() {
+        //     console.log(1);
+        //     iterator.next()
+        // }
+
+        // // 1、（1）定义一个生成器，名为fun
+        // function* fun() {
+        //     yield one()
+        //     yield two()
+        //     yield three()
+        // }
+        // // （2）生成器 -> 函数
+        // const iterator = fun()
+        // //2、函数对象 通过调用 next()方法 执行其他内容（利用 iterator.next() = yield后的 其他内容）
+        // iterator.next() // console.log(one() -> two() -> three())
+        // 因为 iterator.next()= yield后的 one()，所以console.log(iterator.next()) = console.log(one())，也就是每调用一次next()，就会依次调用yield后的函数
+
+
+
+        // -------------------------------------------------- Promise ----------------------------------------------------------
+        // Promise 是用来处理异步操作的对象，它解决了 JavaScript 中回调地狱（Callback Hell）的问题，让异步代码更易读、更易维护
+        // Promise是构造函数，形参是一个函数，这个函数有两个形参，一个resolve和reject，它们两个是函数，通过Promise.then()方法实现
+
+        // const p = new Promise(function (resolve, reject) {
+        //     const reason = '失败'
+        //     reject(reason)
+
+        //     const value = '成功'
+        //     resolve(value)
+        //     console.log(1);
+
+
+        //     // 最终打印结果为：1
+        //     //               失败
+        // })
+
+        // p.then(function (value) {
+        //     console.log(value);
+        // }, function (reason) {
+        //     console.log(reason);
+        // })
+
+
+
+
+
+
+
+        // ---------------------------------------------------------------------------
+        // import fs from './fs'
+        // // 1、这是JavaScript的ES6语法，不可在node.js的终端下运行
+        // // 2、虽然可在浏览器中运行，但fs是node.js的固有模块，浏览器没有
+        // // 3、结论：要在终端用node.js运行，但要用node.js的语法require()
+
+        // const p = new Promise(function (resolve, reject) {
+        //     fs.readFile('./哈哈.md', (err, data) => {
+        //         if (err) reject(err)
+        //         resolve(data)
+        //     })
+        // })
+        // p.then(function (value) {
+        //     console.log(value.toString());
+        // },
+        //     function (err) {
+        //         console.log('读取失败');
+        //     })
+        // ---------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+        // -------------------------------------------------- class类 ----------------------------------------------------------
+        // class Person {
+        // constructor是构造函数
+        //     constructor(name, age) {
+        //         this.name = name
+        //         this.age = age
+        //     }
+
+        //     // 1、
+        //     // ES6形式：
+        //     call() {
+        //         console.log("我是一个人 heiheihei~");
+        //     }
+        //     // 不可以写成ES5形式：
+        //     // function call() {
+        //     // console.log("我是一个人 heiheihei~");
+        //     // }
+
+        //     // 2、
+        //     // 写到这里的方法、属性，都在prototype内
+        // }
+        // const zhangzhang = new Person('zhangzhang', 19) // 愚见：new = 调用Person内的 constructor构造方法
+        // console.log(zhangzhang);
+
+
+
+        // -------------------------------------静态成员-------------------------------------
+        // function Person(name, age) {
+        //     this.name = name
+        //     this.age = age
+        // }
+        // Person.skill = 'dance' // Person = 函数对象    故 skill 是函数对象的属性，实例对象内没有
+        // const p1 = new Person('zhangzhang', 19)
+        // console.log(p1); // p1 = 实例对象
+        // console.log(p1.skill); // undefined
+        // console.log(Person.skill); // dance
+
+
+        // class Person {
+        //     constructor(name, age) {
+        //         this.name = name
+        //         this.age = age
+        //     }
+
+        //     static skill = 'dance' // 静态成员：仅函数对象有，实例对象没有
+        // }
+        // const p2 = new Person('elle', 19)
+        // console.log(p2);
+        // console.log(Person.skill);
+
+
+
+        // -----------------------------------------------------继承--------------------------------------------------
+        // ----------------------------------构造函数继承---------------------------------
+        // --------------------组合式继承---------------------
+        // 组合式继承：原型链继承 + 构造函数继承
+        // function Animal(name) {
+        //     this.name = name || 'Animal';
+        //     this.colors = ['white', 'black'];
+        // }
+
+        // Animal.prototype.sayName = function () {
+        //     console.log('我的名字是' + this.name);
+        // };
+
+        // function Cat(name, age) {
+        //     Animal.call(this, name); // 构造函数继承
+        //     // 相当于 this.name = name || 'Animal'; this.colors = ['white', 'black']; 这里的this指Cat
+        //     this.age = age;
+        // }
+
+        // Cat.prototype = new Animal(); // 原型链继承
+        // // Cat.prototype = new Animal();解释如下
+        // // 内存结构示意：
+        // // Cat.prototype = {
+        // //     name: 'Animal',        ← 来自 new Animal()
+        // //     colors: ['white', 'black'],
+        // //     __proto__: Animal.prototype  ← 继承原型链
+        // // }
+        // Cat.prototype.constructor = Cat;  // 修正constructor指向
+
+        // const c1 = new Cat('Tom', 2);
+        // console.log(c1);
+
+
+
+        // -------------------------------------类继承-------------------------------------
+        // class Animal {
+        //     constructor(name) {
+        //         this.name = name
+        //         this.colors = ['white', 'black'];
+        //     }
+        // 在 class的{}内、constructor的{}外 的方法，是prototype内的方法
+        //     sayName() {
+        //         console.log('我的名字是' + this.name);
+        //     };
+        // }
+        // class Cat extends Animal {
+        //     constructor(name, age) {
+        //         super(name) // 相当于 Animal.call(this, name)
+        //         this.age = age
+        //     }
+        // }
+        // const c2 = new Cat('catee', 0.1)
+
+        // console.log(c2);
+        // c2.sayName()
+
+
+
+        // -----------------------重写-----------------------
+        // 子类内写的方法 与 父类的 同名，则子类的方法遵循子类内重写后的方法
+
+
+
+        // -------------------------------------类的get set-------------------------------------
+        // class Goods {
+        //     // 首先明确：price是Goods的属性
+        //     // get -打印price时会触发的函数
+        //     // set -设置price时...........
+
+        //     get price() {
+        //         console.log("价格：");
+
+        //         return 10000000 // return值 = 属性值
+        //     }
+        //     set price(newPrice) {
+        //         console.log("价格:20000000");
+        //     }
+        // }
+        // const g1 = new Goods()
+        // console.log(g1.price);
+        // g1.price = 200000000
+
+
+
+
+
+    </script>
+    <!-- ------------------------------引入nmp包------------------------------ -->
+    <!-- 这个地方学一下JQuery -->
+</body>
+
+</html>

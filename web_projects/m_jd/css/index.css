@@ -1,0 +1,159 @@
+* {
+    -webkit-tap-highlight-color: transparent;
+    /* 无高亮效果 */
+}
+
+input {
+    -webkit-appearance: none;
+    /* 有它才可自定义按钮样式 */
+}
+
+img,
+a {
+    -webkit-touch-callout: none;
+    /* 禁止长按弹出菜单 */
+}
+
+body {
+    /* width: 100%; */
+    /* 继承浏览器页面w */
+    max-width: 640px;
+    min-width: 320px;
+    margin: 0 auto;
+    font-size: 14px;
+    font-family: -apple-system, Helvetica, sans-serif;
+    line-height: 1.5;
+    color: #666;
+}
+
+/* -------------------------------------顶部栏---------------------------------------- */
+.app {
+    height: 45px;
+    background-color: #333;
+}
+
+.app ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.app ul li {
+    float: left;
+}
+
+.app ul li:nth-child(1) {
+    width: 8%;
+    height: 45px;
+    background: url(images/menu.png) no-repeat;
+    background-size: 20px 20px;
+    background-position: 50% 50%;
+    /* background-position: 50% 50%;应该是背景图片的中心点居中，position是左、上边缘处在50%的位置 */
+}
+
+.app ul li:nth-child(2) {
+    height: 45px;
+    width: 10%;
+    text-align: center;
+    line-height: 45px;
+    /* 记得给父元素 line-height*/
+    /* 使盒子内的文字垂直居中，以便vertical-align有行内元素的对齐标准 ，但有没有文字无所谓*/
+}
+
+.app ul li:nth-child(2) img {
+    width: 30px;
+    vertical-align: middle;
+}
+
+.app ul li:nth-child(3) {
+    height: 45px;
+    width: 57%;
+    line-height: 45px;
+    text-align: center;
+    color: #fff;
+}
+
+.app ul li:nth-child(4) {
+    height: 45px;
+    width: 25%;
+    background-color: #F63515;
+    line-height: 45px;
+    text-align: center;
+    color: #fff;
+}
+
+
+/* --------------------------------------搜索栏------------------------------------------ */
+.search-wrap {
+    position: fixed;
+    width: 100%;
+    min-width: 320px;
+    max-width: 640px;
+    /* 固定定位以可视窗口为基准 */
+
+    overflow: hidden;
+    /* 解决margin塌陷问题 */
+}
+
+.search-btn {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 44px;
+    background-color: pink;
+}
+
+.search {
+    margin-left: 60px;
+    margin-right: 60px;
+    margin-top: 6px;
+    height: 30px;
+    border-radius: 15px;
+    background-color: #fff;
+    /* 这里是长方形，不能用50%，因为50%是相对于w h来讲的，不只是h */
+    overflow: hidden;
+}
+
+.search-icon {
+    position: relative;
+    margin-left: 15px;
+    margin-top: 6px;
+    width: 30px;
+    height: 20px;
+}
+
+.search-icon::before {
+    display: block;
+    content: '';
+    width: 20px;
+    height: 20px;
+    background: url(images/search.png) no-repeat;
+    background-size: 20px 20px;
+}
+
+.search-icon::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: block;
+    content: '';
+    width: 1px;
+    height: 20px;
+    background-color: #cfcfcf;
+}
+
+.search-login {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 44px;
+    background-color: pink;
+}
+
+.slider {
+    width: 100%;
+    height: 200px;
+    background-color: skyblue;
+}

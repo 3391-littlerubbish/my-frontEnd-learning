@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue2</title>
+
+    <script src="../vue_project/vue.js"></script>
+
+    <style>
+        * {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <form action="" class="a">
+        firstname: <input type="text" v-model:value="firstname"> <br>
+        lastname: <input type="text" v-model:value="lastname"> <br>
+        <!-- fullname: <input type="text" v-bind:value="fullname"> fullname() = return -->
+    </form>
+
+    <div class="monitor">
+        <p>{{star}}很帅</p>
+        <button @click="changename">切换</button> <br>
+        1、return作为变量值用computed，只起调用作用的用methods <br>
+        2、methods也可作为变量值，比如input的value="function()"
+        <br>
+        3、{{}} "" 内都可以写表达式，比如window.方法,三元表达式等等 <br>
+    </div>
+
+    <div class="deep_mnt">
+        <p>{{numbers.a}}</p>
+        <p>{{numbers.b}}</p>
+        <p>{{sum}}</p>
+    </div>
+
+
+
+    <script>
+        // 学Vue须知:界面的所有变量呈现 都来自于 {创建Vue对象的(参数的data)}
+
+        // --------------------------------------------------计算属性---------------------------------------
+
+        // const v = new Vue({
+        //     el: '.a',
+        //     data: {
+        //         firstname: 'zz',
+        //         lastname: 'elle',
+        //     },
+        //     // methods: {
+        //     //     fullname() {
+        //     //         return this.firstname + this.lastname
+        //     //     }
+        //     // }
+        //     // data内的firstname lastname的值 每改变一次,Vue就会重新检查一遍模板 ->
+        //     // 也就是每次 fullname的return 都会更新
+
+
+
+        //     // ------------------------------计算属性-----------------------------
+        //     computed: {
+        //         // fullname: {  // fullname不是方法,而是属性,所以html中要些成fullname,而不是fullname()
+        //         //     // 只不过读取或改写fullname时会调用fullname内的get set
+        //         //     // 不能写成fullname.get() fullname.set(),因为fullname只是属性名,不是对象
+        //         //     // PS:属性也可以是对象,但get set这里还真不是
+        //         //     get() { // 读取fullname属性时,调用get函数,fullname = get的return
+        //         //         return this.firstname + this.lastname
+        //         //     },
+        //         //     set(value) { // 改写fullname的值时,调用set函数
+        //         //         const arr = value.splice('-')
+        //         //         this.firstname = arr[0]
+        //         //         this.lastname = arr[1]
+        //         //     }
+        //         // }
+
+
+        //         // ---------------------简写-----------------
+
+        //         // 当只有get 没有set时,可以用简写
+        //         // fullname: function () {
+        //         //     return this.firstname + this.lastname
+        //         // }
+
+        //         // fullname() {
+        //         //     return this.firstname + this.lastname
+        //         // }
+        //     }
+
+        // 总结:
+        // 1、当html的某个变量需要依赖其他变量时,可以选用methods/computed
+        // 2、computed就是计算属性,选用computed而不是methods的原因
+        //     (1)computed内的属性值 是通过 读取缓存值 获取的,这意味着,当多次使用此变量时,只需从缓存区读取值即可
+        //     (2)methods需要多次调用方法,显然没有computed强
+        // 3、调用set后会再次调用get,改变缓冲区的值
+        // })
+
+
+
+        // --------------------------------监视属性-------------------------------
+
+        // 当被监视的属性的值发生改变时，启用watch内的配置
+
+        // const vue = new Vue({
+        //     el: '.monitor',
+        //     data: {
+        //         star: '志尊淳',
+        //         i: 0 // i是用来帮changename()的，界面不需要写i
+        //     },
+        //     methods: {
+        //         changename() {
+        //             const stars = ['志尊淳', '吴彦祖', '高修']
+        //             this.i++
+        //             this.i = this.i === 3 ? 0 : this.i
+        //             //
+        //             this.star = stars[this.i]
+        //         }
+        //     },
+
+        //     // ---------------两种写法--------------
+        //     // （1）
+        //     watch: { //当 监视属性 发生变化时，即调用下列方法
+        //         // star: function(newValue,oldValue){
+        //         //     console.log(oldValue)
+        //         // }
+        //         star: {
+        //             immediate: true,
+
+        //             handler(newValue, oldValue) {
+        //                 // 监视star这个属性，newValue = star的新值，oldValue = star的旧值
+        //                 console.log(oldValue)
+        //             }
+        //         }
+        //     }
+        // })
+        // （2）
+        // vue.$watch('star', {
+        //     handler(newValue, oldValue) {
+        //         // 监视star这个属性，newValue = star的新值，oldValue = star的旧值
+        //         console.log(oldValue)
+        //     }
+        // })
+
+
+
+        // -----------------------------深度监视------------------
+        // 1、深度监视：让watch可以监视到属性的深层
+        // 2、watch的深度监视默认是false
+        // 3、Vue本身就可以深度监视，但watch这个专栏不行
+        // const v1 = new Vue({
+        //     el: '.deep_mnt',
+        //     data: {
+        //         numbers: {
+        //             a: 1,
+        //             b: 2
+        //         }
+        //     },
+        //     watch: {
+        //         numbers: {
+        //             deep: true, // 开启深度监视
+        //             handler() {
+        //                 console.log('numbers中的a or b发生改变');
+        //             }
+        //         }
+        //     }
+        // })
+
+
+
+
+        // --------以上是启用深度监视，以下是直接监视--------
+        // const v2 = new Vue({
+        //     el: '.deep_mnt',
+        //     data: {
+        //         numbers: {
+        //             a: 1,
+        //             b: 2
+        //         }
+        //     },
+        //     // watch: {
+        //     //     // 多层属性需要加''
+        //     //     'numbers.a': {
+        //     //         handler(newValue, oldValue) {
+        //     //             console.log('numbers中的a发生改变');
+        //     //         }
+        //     //     }
+        //     // }
+
+
+
+        //     // ----------------简写---------------
+        //     watch: {
+        //         // 当'numbers.a'的监视配置中只有handler时，可以采用简写形式
+        //         'numbers.a'() {
+        //             console.log('numbers中的a发生改变')
+        //         }
+        //     },
+
+        //     computed: {
+        //         // sum: {
+        //         //     get() {
+        //         //         return this.numbers.a + this.numbers.b
+        //         //     },
+        //         //     set() {
+        //         //         this.sum = thisnumbers.a + this.numbers.b
+        //         //     }
+        //         // }
+        //         sum() {
+        //             setTimeout(() => {
+        //                 // 1、箭头函数没有this，即没有对象，所以需要向上层寻找对象
+        //                 // 2、上层是sum，sum是属性，其对象是v2，所以箭头函数的this是v2
+        //                 return this.numbers.a + this.numbers.b
+        //             }, 1000)
+        //         }
+        //     }
+        // })
+        // v2.$watch('numbers.a', function (newValue, oldValue) {
+        //     console.log('numbers中的a发生改变');
+        // })
+
+
+
+        // -------------------------------------计算属性/监视属性的选择-------------------------------
+        // 1、当二者都能实现某功能时，选用watch
+        // 2、当需实现异步任务时，选用computed
+
+        // 1、watch 可有可无return，当 watch属性的值 出现变化时，执行watch内的对应函数
+        // 2、computed 有return，且 computed属性自身 = return
+
+        // 1、data computed都是在定义属性，只不过computed的属性需要依赖data内的属性
+        // 2、watch 监视的是已有的属性
+
+
+    </script>
+</body>
+
+</html>

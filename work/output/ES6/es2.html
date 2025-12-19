@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ES6-2</title>
+</head>
+
+<body>
+
+    事到如今
+    <br>
+    先来整理下ES6 和 node.js：
+    <ol>
+        <li>ES6 为 JavaScript的语法规范，是前端语法，浏览器可用</li>
+        <li>node.js 是 后端语言，故不可用node命令 运行ES6的语法</li>
+    </ol>
+
+    导入文件 的语法：
+    <ol>
+        <li>require() - node.js - node终端</li>
+        <li>import - JavaScript - 浏览器</li>
+    </ol>
+
+    node.js 导入文件的路径 的写法规范：
+    <ol>
+        <li>const fs = require('fs') 核心模块（内置）- Node.js 自带的</li>
+        <li>const lodash = require('lodash') 第三方模块（node_modules）- npm 安装的</li>
+        <li>const helper = require('./helper') - 本地模块（自己写的）- 自己写的</li>
+
+    </ol>
+
+    <h3>说白了，import/export 和 require 一点关系没有</h3>
+
+    <script>
+        // -----------------------------------------------------模块化使用--------------------------------------------------
+        // 首先，给script加上type="module"
+
+        // --------------导入方法---------------
+
+        // 方法1
+        // import * as m1 from "./js/import.js" // 用相对路径，原因：绝对路径在HTTP服务器环境下是不可访问的。
+        // console.log(m1);
+
+        // 方法2
+        // script src="./import.js" type="module"    /script
+
+        // 方法3
+        //转换export.js、import.js -> 包装导入.js -> 回归（2），但导入的是转换过的文件
+
+        // 方法3的具体细则
+
+        // 1、转换 export.js、import.js
+        // Babel 主要转换的是 import.js 和 export.js 这样的 ES6+ 模块文件，这就要求import.js export.js在同一文件夹下，且该文件夹下没有杂文件
+        // （1）.js文件
+        // （2）暴露、导入文件
+        
+        // 用最新语法写代码，用老格式在老环境运行
+        // npx babel ES6/js -d babel/js --presets=babel-preset-env 转换格式
+        // npx babel 要转的文件/文件夹 -d 转后存至某文件夹 --presets=babel-preset-env
+
+        // 2、包装 import.js
+        // npx browserify babel/js/import.js -o babel/boundle.js 打包 import.js文件
+        // npx browserify ......../import.js -o babel/boundle.js
+
+        // 3、导入
+        // < script src = "../../babel/boundle.js" type = "module" ></>
+
+
+
+        // -------------------------------------------------- Promise ----------------------------------------------------------
+        // Promise的存在，是为了解决回调地狱
+
+        // ----------------------------------返回值 为 非Promise对象--------------------------------
+        // const p = new Promise((resolve, reject) => {
+        //     setTimeout(() => {
+        //         resolve('用户数据');
+        //     })
+        // })
+        // let result = p.then(value => {
+        //     return 123;
+        // }, reason => {
+        //     console.log(reason)
+        // })
+        // console.log(result)
+        // // result = then的 return值，为Promise对象
+        // // Promise {
+        // //     [Prototype]: Promise,
+        // //     [PromiseState]: "fulfilled", // 状态
+        // //     [PromiseResult]: 123     // 其中一个执行函数的 return值
+        // // }
+
+        // result.then(function (res) {
+        //     console.log(res);
+        //     // res = 前一个then的 其中一个执行函数的 return值
+        //     // 123
+        // })
+
+
+        // ----------------------------------返回值 为 Promise对象--------------------------------
+
+        // const p = new Promise((resolve, reject) => {
+        //     setTimeout(() => {
+        //         resolve('用户数据');
+        //     })
+        // });
+        // let result = p.then(value => {
+        //     return new Promise((resolve, reject) => {
+        //         resolve('ok')
+        //     })
+
+        //     // result 约等于 new Promise((resolve, reject) => {
+        //     //     resolve('ok')
+        //     // })
+        //     // 因为实际上栈内存中的地址值是不一样的，但包含的内容正好相同，所以叫 约等于
+
+        // }, reason => {
+        //     console.log(reason)
+        // })
+        // console.log(result);
+        // result.then(function (res) {
+
+        //     // res = 'ok'
+
+        //     console.log(res);
+        // })
+
+
+
+        // ---------------------------------------- ES8：sync --------------------------------------------
+        // async作用：函数的return，即fun() -> Promise对象
+        // async目的：简化ES6的Promise写法
+
+        // 理解：和Promise的then()一个作用
+
+        // async function fun() {
+        //     return 1
+        // }
+
+        // const promise = fun()
+        // console.log(promise);
+
+
+
+        // ---------------------------------------- ES8：await --------------------------------------------
+        // await 接收 Promise对象 的resolve参数 = value
+        // async{ try { await Person } catch (error) { } } = then(function (value) { }, function (error) { })
+
+        // const p = new Promise((resolve, reject) => {
+        //     resolve('haha')
+        // })
+        // async function fn() {
+        //     try {
+        //         const value = await p
+        //         console.log(value);
+        //     } catch (error) {
+        //         console.log(error);
+        //     }
+        // }
+        // fn()
+
+
+
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue-组件化编程</title>
+</head>
+
+<script src="../vue_project/vue.js"></script>
+
+<body>
+    <div class="try">
+        <!-- <div>{{n}}</div>
+
+        第三步：使用组件（写组件标签）
+        <app></app> -->
+    </div>
+</body>
+<script>
+    // ----------------------------------------------------组件的嵌套----------------------------------------------------
+
+    const student = Vue.extend({
+        template: `
+             <div>
+                <div>{{stuName}}</div>
+                <div>{{age}}</div>    
+            </div>
+        `,
+        data() {
+            return {
+                stuName: 'ellezhang',
+                age: 19
+            }
+        }
+    })
+
+
+    // 声明：组件 = html + css + js，所以 写法 = html + vue的实例对象
+
+    // 第一步：定义组件
+    const school = Vue.extend({
+        name: 'myschool',
+        // 指定组件在开发者工具中的名字
+        // 不在这里指定的话，就用Vue实例对象中指定的名字
+
+        // 命名规则：
+        // 1、一个单词：School school 
+        // 2、多个单词：'my-school' MySchool(Vue脚手架支持)
+
+        template: `
+            <div>
+                <div>{{name}}</div>
+                <div>{{address}}</div>    
+                <student></student>    
+            </div>
+        `,
+        // 以上的student是嵌套，和第一层添加组件是一样的逻辑，只不过是添加个另一个组件，而不是Vue实例对象
+
+        // template内必须要有一个元素包裹着所有元素
+
+        data() {
+            // 要用函数形式，这样才能用return返回不同的对象。
+            // 1、因为return的是堆内存的不同地址，所以可以保证data内的属性 可以 被不同对象多次复用
+            // 2、obj = {} o1 = obj o2 = obj 
+            //     更改 o1.属性1 / o2.属性1 = 更改 obj.属性1
+            //     因为 o1 = obj 实际赋给o1的是 obj的栈内存，即地址
+            return {
+                name: 'hpu',
+                address: 'Henan'
+            }
+        },
+        components: {
+            student
+        }
+    })
+
+    const play = Vue.extend({
+        template: `
+            <div>
+                <div>{{name}}</div>
+            </div>
+        `,
+        data() {
+            return {
+                name: '抖音'
+            }
+        }
+    })
+
+    const app = Vue.extend({
+        template: `
+            <div>}
+                <school></school>
+                <play></play>    
+            </div>
+        `,
+        components: {
+            school,
+            play
+        }
+    })
+
+    // ----------------------简写形式----------------------
+    // const school_copy = {
+    //     template: `
+    //         <div>
+    //             <div>{{name}}</div>
+    //             <div>{{address}}</div>    
+    //         </div>
+    //     `,
+    //     data() {
+    //         return {
+    //             name: 'hpu',
+    //             address: 'Henan'
+    //         }
+    //     }
+    // }
+
+
+    const v1 = new Vue({
+        el: '.try',
+
+        // template: `
+        //     <div>
+        //         <div>{{n}}</div>
+        //         <app></app>    
+        //     </div>
+        // `,
+        // 这里的template可以不写，元素直接写到DOM内
+
+        data: {
+            n: 0
+        },
+
+        // 第二步
+        // -----------局部注册组件-----------
+        components: {
+            app
+        }
+    })
+    // -----------全局注册组件-----------
+    // Vue.component('school', school)
+    // Vue.component('注册的组件名',组件变量名)
+
+
+
+    // ------------------------------------------VueComponent()-----------------------------------------
+    // 1、每定义一个组件，就会调用一次VueComponent()
+    // 2、因为Vue.extend()底层就是在调用 VueComponent()，VueComponent()的底层是另一个函数，它return的是一个新建的对象
+    // 3、即 组件 = VueComponent实例对象
+    // 5、（1）实例对象的__proto__ 指向 其构造函数的原型对象
+    // （2）组件.__proto__ = VueComponent.prototype
+    // （3）组件.__proto__.__proto__ = Vue.prototype （涉及到原型链了，发现没有）
+    // （4）VueComponent.prototype.__proto__ = Vue.prototype
+
+    //         -> VueComponent对象
+    // Vue对象 -> VueComponent对象
+    //         -> VueComponent对象
+
+    // VueComponent对象的this是VueComponent()实例对象
+    // Vue对象的this是Vue()实例对象
+
+</script>
+
+</html>

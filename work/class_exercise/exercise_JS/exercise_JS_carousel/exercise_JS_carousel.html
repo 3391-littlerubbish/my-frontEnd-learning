@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>轮播图</title>
+
+    <style>
+        .frame {
+            margin: 200px auto;
+            width: 488px;
+        }
+
+        div img {
+            width: 488px;
+            height: 225px;
+            vertical-align: bottom;
+        }
+
+        .frame .dot {
+            width: 100%;
+            height: 50px;
+            background-color: #614343;
+        }
+
+        .dot {
+            position: relative;
+        }
+
+        .hlight {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+        }
+
+        .hlight li {
+            display: inline-block;
+
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.3);
+
+            margin: 0 2px;
+        }
+
+        .change {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+
+            width: 60px;
+            height: 25px;
+        }
+
+        .change div {
+            text-align: center;
+            line-height: 25px;
+
+            width: 25px;
+            height: 100%;
+            border-radius: 2px;
+            background-color: rgb(255, 255, 255, .3);
+
+            font-size: 26px;
+            color: #c4bfc3;
+        }
+
+        .left {
+            float: left;
+        }
+
+        .right {
+            float: right;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="frame">
+        <img src="slider01.jpg" alt="">
+        <div class="dot">
+            <div class="hlight">
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+            </div>
+            <div class="change">
+                <div class="left">&lt</div>
+                <div class="right">&gt</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let img = document.querySelector('div img')
+        let dot = document.querySelectorAll('.hlight li')
+
+        // dot[0].style.backgroundColor = '#fff'
+        let i = 2
+        setInterval(function () {
+            img.src = `slider0${i}.jpg`
+            dot[0].style.backgroundColor = '#ffffff4d'
+            dot[1].style.backgroundColor = '#ffffff4d'
+            dot[2].style.backgroundColor = '#ffffff4d'
+            dot[3].style.backgroundColor = '#ffffff4d'
+            dot[4].style.backgroundColor = '#ffffff4d'
+            dot[5].style.backgroundColor = '#ffffff4d'
+            dot[6].style.backgroundColor = '#ffffff4d'
+            dot[7].style.backgroundColor = '#ffffff4d'
+            dot[i - 1].style.backgroundColor = '#fff'
+            // JS中执行的样式是真的被改变，不是短暂地执行
+
+            i++
+            if (i === 9) {
+                i = 1
+            }
+        }, 1000)
+
+        let left = document.querySelector('.left')
+        let right = document.querySelector('.right')
+        function leftmove() {
+            i--
+            if (i === 0) {
+                i = 8
+            }
+
+            img.src = `slider0${i}.jpg`
+            dot[0].style.backgroundColor = '#ffffff4d'
+            dot[1].style.backgroundColor = '#ffffff4d'
+            dot[2].style.backgroundColor = '#ffffff4d'
+            dot[3].style.backgroundColor = '#ffffff4d'
+            dot[4].style.backgroundColor = '#ffffff4d'
+            dot[5].style.backgroundColor = '#ffffff4d'
+            dot[6].style.backgroundColor = '#ffffff4d'
+            dot[7].style.backgroundColor = '#ffffff4d'
+            dot[i - 1].style.backgroundColor = '#fff'
+            // JS中执行的样式是真的被改变，不是短暂地执行
+        }
+        function rightmove() {
+            i++
+            if (i === 9) {
+                i = 1
+            }
+
+            img.src = `slider0${i}.jpg`
+            dot[0].style.backgroundColor = '#ffffff4d'
+            dot[1].style.backgroundColor = '#ffffff4d'
+            dot[2].style.backgroundColor = '#ffffff4d'
+            dot[3].style.backgroundColor = '#ffffff4d'
+            dot[4].style.backgroundColor = '#ffffff4d'
+            dot[5].style.backgroundColor = '#ffffff4d'
+            dot[6].style.backgroundColor = '#ffffff4d'
+            dot[7].style.backgroundColor = '#ffffff4d'
+            dot[i - 1].style.backgroundColor = '#fff'
+            // JS中执行的样式是真的被改变，不是短暂地执行
+        }
+
+        left.addEventListener('click', leftmove)
+        right.addEventListener('click', rightmove)
+        left.addEventListener('mouseenter', leftmove)
+        right.addEventListener('mouseenter', rightmove)
+
+    </script>
+
+    <!-- 我写的超快，我可太棒了！！！ -->
+</body>
+
+</html>

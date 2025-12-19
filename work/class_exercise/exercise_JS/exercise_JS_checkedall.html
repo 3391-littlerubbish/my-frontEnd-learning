@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>复选框</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        table {
+            border-color: rgb(241, 241, 241);
+        }
+
+        th {
+            background-color: rgb(59, 152, 202);
+            border: 0;
+            border-top: 1px solid gray;
+            color: #fff;
+        }
+
+        th,
+        td {
+            padding: 5px 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <table border="1px" cellspacing="0">
+        <!-- 直接在table标签内写的border是整个表格都有边框，但在css中写的表格的border就只有外边框 -->
+        <tr>
+            <th>
+                <input type="checkbox">
+                全选
+            </th>
+            <th>商品</th>
+            <th>商家</th>
+            <th>价格</th>
+        </tr>
+        <tr>
+            <td>
+                <input type="checkbox" name="" id="">
+            </td>
+            <td>小米手机</td>
+            <td>小米</td>
+            <td>￥1999</td>
+        </tr>
+        <tr>
+            <td>
+                <input type="checkbox" name="" id="">
+            </td>
+            <td>小米净水器</td>
+            <td>小米</td>
+            <td>￥4999</td>
+        </tr>
+        <tr>
+            <td>
+                <input type="checkbox" name="" id="">
+            </td>
+            <td>小米电视</td>
+            <td>小米</td>
+            <td>￥5999</td>
+        </tr>
+
+    </table>
+
+    <script>
+        let hcheck = document.querySelector('th input[type=checkbox]')
+
+        // 总全选框 -> 小选框全选
+        let bcheck = document.querySelectorAll('td input[type = checkbox]')
+        hcheck.addEventListener('click', function () {
+            for (i = 0; i < bcheck.length; i++) {
+                bcheck[i].checked = hcheck.checked
+                // ！！！
+                // 总全选矿一声令下，所有小选框都和大复选框一样
+                // 这个式子多推敲
+            }
+        })
+
+        // 小选框全选 -> 总全选框
+        function ch() {
+            let littleChecked = document.querySelectorAll('td input:checked')
+            // 注意checked是 已经被选中了 的意思
+            if (littleChecked.length === bcheck.length) {
+                hcheck.checked = true
+            } else {
+                hcheck.checked = false
+            }
+        }
+
+        for (i = 0; i < bcheck.length; i++) {
+            bcheck[i].addEventListener('click', ch)
+        }
+    </script>
+</body>
+
+</html>

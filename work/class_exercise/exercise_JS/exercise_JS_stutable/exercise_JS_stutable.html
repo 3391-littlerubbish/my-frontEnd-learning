@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生信息表</title>
+
+    <style>
+        form {
+            width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        button {
+            width: 60px;
+            border-radius: 4px;
+
+            background-color: rgb(25, 63, 129);
+            /* background-color: rgb(211, 229, 253); */
+
+            color: #fff;
+        }
+
+        select {
+            width: 70px;
+        }
+
+        input,
+        select {
+            border-radius: 4px;
+            border: 1px solid rgb(200, 222, 244);
+            /* border-color: rgb(223, 232, 235); */
+            /* ！！！
+            问题一：改border-color后为什么input的左上边框有灰色，text textaera search有，checkbox没有 */
+            /* 解答：因为只设置了颜色，大小、样式都没设置 */
+        }
+
+
+
+        /* ------------------------------------ */
+        table {
+            margin: 0 auto;
+            color: rgb(84, 111, 145);
+        }
+
+        table th,
+        table td {
+            border: 1px solid rgb(200, 222, 244);
+            padding: 10px 30px;
+        }
+
+        table th {
+            background-color: rgb(211, 229, 253);
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <form action="" class="info">
+        <!-- ----------------用value获取表单元素的值--------------- -->
+        <h1>新增学员</h1>
+        姓名：<input type="text" name="" id="name" style="width: 80px;"> &nbsp;
+        年龄<input type="text" name="" id="age" style="width: 40px;"> &nbsp;
+        性别：<select name="" id="gender">
+            <option value="男" selected>男</option>
+            <option value="女">女</option>
+        </select> &nbsp;
+        薪资：<input type="text" name="" id="salary" style="width: 60px;"> &nbsp;
+        就业城市：<select name="" id="city">
+            <option value="北京" selected>北京</option>
+            <option value="深圳">深圳</option>
+            <option value="开封">开封</option>
+        </select> &nbsp;
+        <button>录入</button>
+        <!-- ！！！ -->
+        <!-- 因为未指定button的type，所以默认是 提交submit，而提交之后页面会刷新，所以控制台显示的数据也会被刷新 -->
+        <!-- 解决:可以用
+        1\<button type="button"></button>
+        2\e.preventDefault() 也就是阻止事件的默认行为发生,即阻止 提交到某界面 然后 刷新界面至那个界面-->
+    </form>
+
+    <h1>就业榜</h1>
+    <table cellpadding="10" cellspacing="0">
+        <!-- !!! -->
+        <!-- 怎么让table中的边框保持相同的大小 -->
+        <!-- 解答:用padding就行了 -->
+        <thead>
+            <tr>
+                <th>学号</th>
+                <th>姓名</th>
+                <th>年龄</th>
+                <th>性别</th>
+                <th>薪资</th>
+                <th>就业城市</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+
+        <tbody></tbody>
+        <!-- ------------用innerHTML写---------------- -->
+        <!-- <tr>
+                <td>1</td>
+                <td>hei</td>
+                <td>hei</td>
+                <td>hei</td>
+                <td>hei</td>
+                <td>hei</td>
+                <td>hei</td>
+            </tr> -->
+    </table>
+
+    <script>
+        // -------------------------------------自己写的--------------------------------------
+
+        const name = document.querySelector('#name')
+        const age = document.querySelector('#age')
+        const gender = document.querySelector('#gender')
+        const salary = document.querySelector('#salary')
+        const city = document.querySelector('#city')
+
+        const buttons = document.querySelector('button')
+        // let i = 1
+        const info = document.querySelector('form')
+        const tbody = document.querySelector('tbody')
+
+        // -------------------------------------老师教的-------------------------------------------
+        let arr = []
+        info.addEventListener('submit', function (e) {
+            e.preventDefault()
+            // -------------------------------------自己写的--------------------------------------
+            // 创建节点
+            // 给节点赋value
+            // const tr = document.createElement('tr')
+            // innerHTML是 对象关于内容 的 属性!不是方法
+            // if (name.value != '' && age.value != '' && salary.value != '') {
+            //     tr.innerHTML = `
+            // <td>${i}</td>
+            // <td>${name.value}</td>
+            // <td>${age.value}</td>
+            // <td>${gender.textContent}</td>
+            // <td>${salary.value}</td>
+            // <td>${city.value}</td>
+            // `
+            // !!!
+            // 怎么添加select元素的所选选项
+
+            // 添加节点
+            // const table = document.querySelector('table')
+            // table.appendChild(tr)
+            // i++
+
+            // } else {
+            //     alert('所有信息均不能为空!')
+            // }
+
+
+            // -------------------------------------老师教的-------------------------------------------
+            const obj = {
+                name: name.value,
+                age: age.value,
+                gender: gender.value,
+                // select的值就是被选中的option的值，也就是给各个option赋值即可，选中不需要费心，选中了就是选中改了
+                salary: salary.value,
+                city: city.value,
+            }
+            // 用对象存储数据,并把对象push到数组当中,再用数组渲染页面 是一种很常见的写法
+            arr.push(obj)
+
+            //提交之后清空表单内容，用reset，input有还有个类型就是reset，即重置
+            this.reset()
+
+            renders()
+            console.log(arr);
+
+        })
+
+        // 每调用一次render函数，就用数组中的所有数据（对象）渲染所有的节点
+        function renders() {
+            tbody.innerHTML = ``
+
+            for (let i = 0; i < arr.length; i++) {
+                const tr = document.createElement('tr')
+                tr.innerHTML = `
+                <td> ${i + 1}</td>
+                <td>${arr[i].name}</td>
+                <td>${arr[i].age}</td >
+                <td>${arr[i].gender}</td>
+                <td>${arr[i].salary}</td>
+                <td>${arr[i].city}</td>
+                <td><a href="#" data-id=${i}>删除</a></td>
+            `
+                tbody.appendChild(tr)
+            }
+        }
+        function render() {
+            const trs = document.querySelectorAll('tbody tr')
+
+            // for (let i = trs.length - 1; i > -1; i--) {
+            //     tbody.removeChild(trs[i])
+            // }
+            tbody.innerHTML = ``
+            // ！！！
+            // 这个也是清空,就是给tbody的内容赋值为''
+            // 注意：这里用的tbody清空，而不是tr
+
+            for (let i = 0; i < arr.length; i++) {
+                const tr = document.createElement('tr')
+                tr.innerHTML = `
+                <td> ${i + 1}</td>
+                <td>${arr[i].name}</td>
+                <td>${arr[i].age}</td >
+                <td>${arr[i].gender}</td>
+                <td>${arr[i].salary}</td>
+                <td>${arr[i].city}</td>
+                <td><a href="#" data-id=${i}>删除</a></td>
+            `
+                tbody.appendChild(tr)
+            }
+        }
+
+        // ！！！
+        // 如何找到被点击的a
+        // 通过祖辈元素，用e.target找到---------------这个是之前学过的事件委托
+        // 因为随着数据增加，a会越来越多，所以可以用事件委托
+        const table = document.querySelector('table')
+        table.addEventListener('click', function (e) {
+            if (e.target.tagName === 'A') {
+                // ！！！
+                // 怎么找到具体的被点击的a的序号
+                // 用自定义属性
+                arr.splice(e.target.dataset.id, 1)
+            }
+
+            render()
+        })
+
+        这个少一个判断数据是否为空的功能
+    </script>
+</body>
+
+</html>

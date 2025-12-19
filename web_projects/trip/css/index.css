@@ -1,0 +1,221 @@
+* {
+    -webkit-tap-highlight-color: transparent;
+    /* 无高亮效果 */
+}
+
+input {
+    -webkit-appearance: none;
+    /* 有它才可自定义按钮样式 */
+}
+
+img,
+a {
+    -webkit-touch-callout: none;
+    /* 禁止长按弹出菜单 */
+}
+
+body {
+    margin: 0 auto;
+    max-width: 540px;
+    min-width: 320px;
+    background-color: #f4f4f4;
+    font: normal 14px / 1.5 "PingFangSC-regular", Tahoma, "Lucida Grande", Verdana, "Microsoft Yahei", STXihei, hei;
+    color: #000;
+}
+
+/* -----------------------------搜索模块----------------------------- */
+.search-frame {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 45px;
+    border-bottom: 1px solid #ccc;
+    background-color: #f6f6f6;
+}
+
+/* !!!
+搜索栏的默认值是哪个来着 */
+.search {
+    position: relative;
+    width: 80%;
+    height: 25px;
+    border: 1px solid #999999;
+    border-radius: 5px;
+
+    /* ! ! !
+    加个box-shadow */
+}
+
+.self {
+    margin-left: 20px;
+    width: 35px;
+    height: 38px;
+
+    font-size: 12px;
+    color: #099fde;
+    text-align: center;
+}
+
+.self .image {
+    margin-top: 3px;
+    margin-left: 5px;
+    width: 24px;
+    height: 22px;
+    background-color: pink;
+
+    background: url(../images/sprite.png) -58px -194px;
+    background-size: 104px 327px;
+}
+
+
+/* --------------------------广告图-------------------------------- */
+.div-img img {
+    /* !!!问题3 */
+    display: block;
+    width: 100%;
+    /* 问题3——以上两句（这就是img的好处） */
+}
+
+/* ---------------------------导航栏-------------------------------- */
+.big-menu {
+    background-color: bisque;
+}
+
+.menu1 {
+    display: flex;
+    height: 65px;
+    background-color: pink;
+    width: 95%;
+    margin: 0 auto;
+    border-radius: 10px;
+    margin-bottom: 5px;
+}
+
+/* ！！！问题4
+radius不能被继承，难道需要单独写？ */
+.menu1 span {
+    flex: 1;
+}
+
+.menu1 span:nth-child(2) {
+    background-color: #099fde;
+}
+
+/* -------------------------------------- */
+.nav {
+    display: flex;
+    flex-direction: column;
+    height: 270px;
+    background-color: skyblue;
+    width: 95%;
+    margin: 0 auto;
+    margin-bottom: 5px;
+
+    border-radius: 10px;
+    overflow: hidden;
+    /* 问题4——以上两句为解决办法*/
+}
+
+.nav div {
+    flex: 1;
+    display: flex;
+    margin-bottom: 5px;
+}
+
+.nav div:nth-child(1) {
+    background-color: #099fde;
+}
+
+.nav div:nth-child(2) {
+    background-color: #099fde;
+}
+
+.nav div:nth-child(3) {
+    background-color: #099fde;
+    margin-bottom: 0;
+}
+
+.nav div span {
+    flex: 1;
+}
+
+.nav div span:nth-child(1) {
+    border-right: 1px solid #fff;
+}
+
+.nav div span:nth-child(2) {
+    border-right: 1px solid #fff;
+}
+
+.nav div span:nth-child(3) {}
+
+/* --------------------------------------------------------- */
+.menu2 {
+    display: flex;
+    flex-wrap: wrap;
+    /* 问题5——解决：以上两行 */
+
+    justify-content: space-between;
+    height: 118px;
+    background-color: burlywood;
+    width: 95%;
+    margin: 0 auto;
+    border-radius: 10px;
+    margin-bottom: 5px;
+}
+
+/* ！！！ */
+/* 问题5：怎么让子盒子多出来并且换行 */
+.menu2 span {
+    width: 20%;
+    height: 50%;
+}
+
+/* ------------------------------------------- */
+.activity {
+    display: flex;
+    flex-direction: column;
+    height: 470px;
+    background-color: khaki;
+    border-top: 1px solid #f2f2f2;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.activity div {
+    background-color: white;
+}
+
+.activity div:nth-child(1) {
+    flex: 8;
+}
+
+.activity div:nth-child(2) {
+    flex: 12;
+    display: flex;
+    border-bottom: 1px solid #f2f2f2;
+    background: url(../upload/pic1.jpg);
+    background-size: 100% 100%;
+}
+
+.activity div:nth-child(3) {
+    flex: 10;
+    display: flex;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.activity div:nth-child(4) {
+    flex: 10;
+    display: flex;
+}
+
+.activity div:nth-child(n+1) span {
+    flex: 1;
+}
+
+.activity div:nth-child(n+1) span:nth-child(1) {
+    border-right: 1px solid #f2f2f2;
+}
+
+.activity div span img {
+    width: 100%;
+}

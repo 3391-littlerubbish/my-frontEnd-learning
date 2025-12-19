@@ -1,0 +1,72 @@
+/* 友情提示:以下标签都可以写类名欧~ */
+
+
+
+
+
+/* 后代选择器:儿子、孙子...都可以 */
+.faster {
+    color: #ff0000;
+}
+
+ul li {
+    color: pink;
+}
+
+/* 子代选择器:儿子才可以 */
+div>a {
+    font-weight: 700;
+}
+
+/* 并集选择器 :视角类似于从根目录开始的绝对路径*/
+/* 并集选择器可以把相同的属性放在一起写 */
+/* 这个选择器喜欢竖着写 */
+div a,
+div p {
+    font-style: italic;
+}
+
+/* 链接伪类选择器:链接各种状态时的样式 */
+/* 需要按照link visited hover active的顺序去写 */
+/* 因为链接a有默认样式，链接的父类标签的样式链接无法继承,所以需要单独给链接指定样式 */
+a {
+    text-decoration: none;
+}
+
+a:link {
+    color: black;
+}
+
+a:visited {
+    color: gray;
+}
+
+a:hover {
+    color: skyblue;
+}
+
+a:active {
+    color: blue;
+}
+
+/* focus伪类选择器:被光标选中才出现的样式 */
+/* 这个选择器针对input标签 */
+input:focus {
+    background-color: rgb(246, 255, 0);
+    color: orange;
+}
+
+/* 还有checked伪类选择器 */
+input:checked {
+    width: 20px;
+    height: 20px;
+    /* 就是选中 被勾选了 的input */
+}
+
+/* 转换元素的显示模式*/
+.transform {
+    background-color: rgb(241, 240, 255);
+    width: 150px;
+    display: block;
+    /* block inline inline-block */
+}

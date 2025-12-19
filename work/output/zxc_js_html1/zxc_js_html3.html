@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .box {
+            position: relative;
+
+            margin: 100px auto;
+
+            width: 400px;
+            height: 100px;
+            background-color: pink;
+        }
+
+        .box:nth-of-type(3) {
+            /* !!! */
+            /* 注意 */
+            /* :nth-child(3) 选择的是.grandfather的第三个子元素，也就是第二个.box元素，而不是第三个 .box 元素。 */
+            /* :nth-type-of(3) 选择的是.grandfather的第三个div子元素，也就是第二个.box元素，而不是第三个 .box 元素。 */
+            background-color: skyblue;
+        }
+
+        .box1 {
+            position: absolute;
+
+            top: 10px;
+            right: 10px;
+
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+
+            background-color: hotpink;
+
+            font-size: 20px;
+            color: #fff;
+            text-align: center;
+            line-height: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="grandfather">
+        <div class="dad">
+            <div class="child"></div>
+        </div>
+
+        <div class="box">
+            <div class="box1">1</div>
+        </div>
+        <div class="box">
+            <div class="box1">2</div>
+        </div>
+        <div class="box">
+            <div class="box1">3</div>
+        </div>
+    </div>
+
+    <script>
+        // ------------------------------------------------------日期对象---------------------------------------------------
+        // 通过new获取时间对象
+        // Date()内不加参数，获取当前日期
+        const date = new Date()
+        // Date()内加参数，获取指定日期
+        // const date = new Date('2025-11-5 21:00')
+        // console.log(date);
+
+
+        // -------------------------- 时间对象的方法-----------------------
+        // 方法介绍放到C/JS资源/知识点图片 文件内了
+        // 练习1：展示当前时间
+        // document.writeln(`${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()} ${date.getHours()}:${date.getMinutes()}`)
+        // 改进：1、不足10的在前面补0
+        // 2、封装成函数
+
+
+        // -----------------------直接获取时间的方法----------------------
+        // console.log(date.toLocaleString());//年月日 时分秒
+        // console.log(date.toLocaleDateString());//年月日
+        // console.log(date.toLocaleTimeString());//时分秒
+
+
+        // ----------------------------时间戳----------------------------
+        // 时间戳：是ms数，从1970.1.1 00:00:00开始算起
+
+        // ------------------------获取时间戳---------------------
+        // （1）
+        // console.log(date.getTime());
+        // （2）
+        // console.log(Date.now());
+        // （3）
+        // console.log(+new Date());
+        // new Date()是对象，打印出来字符型，前面加个“+”就变成数字型时间戳了
+        // ！！！
+        // 这里解释一下“打印出来字符型”：
+        // console.log()在显示时会自动调用对象的toString()方法，打印出更易读的字符串形式。
+        // 也即 console.log(new Date()) 等同于 console.log(date.toString());
+
+
+        // 自己做一下下班倒计时
+
+
+        // -------------------------------------------------节点操作---------------------------------------------
+        // 元素节点 属性节点 文本节点
+        // -----------------------------查找节点（用属性）------------------------------
+        // -------------查找父节点------------
+        // const child = document.querySelector('.child')
+        // console.log(child.parentNode);
+        // console.log(child.parentNode.parentNode);
+        // .parentNode是对象的属性，返回的也是对象
+
+
+        // 练习——关闭三个同名盒子
+        // const box1 = document.querySelectorAll('.box1')
+        // for (i = 0; i < box1.length; i++) {
+        //     box1[i].addEventListener('click', function () {
+        //         this.parentNode.style.display = 'none'
+        //     })
+        // }
+
+
+        // ---------------查找子节点---------------
+        const grandfather = document.querySelector('.grandfather')
+        // console.log(grandfather.children);
+        // .children获得的是子元素节点的伪数组,注意是子,孙不行
+
+
+        // ------------------查找兄弟节点-----------------
+        // const box1_2 = document.querySelector('.grandfather div:nth-child(3)')
+        // console.log(box1_2.previousElementSibling);
+        // console.log(box1_2.nextElementSibling);
+        // 以上两个属性获取的是 元素 兄弟 节点
+
+
+        // ------------------------------------增加节点-------------------------------
+        // ---------------------创建节点-----------------------
+        // 创建
+        // const newBox = document.createElement('div')
+        // newBox.classList.add('newbox')
+        // ---------------------追加节点(通过父元素追加)----------------------
+        // grandfather.appendChild(newBox)
+        // 这个是追加为父盒子中的的最后一个子节点
+
+        // grandfather.insertBefore(newBox, grandfather.children[0])
+        // 这是在指定子元素之前追加节点
+        // !!!
+        // 注意
+        // 这两个方法的参数都不加引号
+
+        // ------------------克隆节点-------------------
+        // 模式：被克隆的对象.cloneNode()
+        // grandfather.appendChild(grandfather.children[1].cloneNode(true))
+        // true：深克隆，所选元素内的所有东西都克隆一遍
+        // false：单克隆一个所选元素
+        // 默认为false
+
+
+        // -------------------删除节点---------------------
+        // 模式：父元素.removeChild(要删除的子元素)
+        // grandfather.removeChild(grandfather.children[4])
+        // 子元素.remove()  删除子元素，这个是DOM元素的方法，JS的普通对象是没有这个方法的
+
+
+        // -------------------------------------------------M端事件-------------------------------------------------
+        // 介绍三个事件：
+        // touchstart    touchend    touchmove
+        // 摸到一个DOM  离开一个DOM  在一个DOM上滑动
+    </script>
+</body>
+
+</html>

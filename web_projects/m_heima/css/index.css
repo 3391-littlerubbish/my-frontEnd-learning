@@ -1,0 +1,206 @@
+@media screen and (min-width: 750px) {
+  html {
+    font-size: 75px !important;
+  }
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+a {
+  text-decoration: none;
+  font-size: 0.3333rem;
+  color: #707070;
+}
+a:hover {
+  color: blue !important;
+}
+body {
+  margin: 0 auto;
+  min-width: 375px;
+  max-width: 750px;
+  height: 29.3333rem;
+}
+.header {
+  height: 1.8rem;
+  border: 0.0133rem solid #EAEAEA;
+  text-align: center;
+  line-height: 1.8rem;
+  font-size: 0.4667rem;
+  color: #1C1C1C;
+  background: #ffffff;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+}
+.nav a {
+  padding: 0.6rem 0.6933rem 0.6rem;
+  width: 33.33%;
+  height: 2.6667rem;
+  text-align: center;
+}
+.nav a div:first-child {
+  margin-left: 0.08rem;
+  width: 1.8533rem;
+  height: 1.8533rem;
+}
+.nav a:nth-child(1) div:first-child {
+  background: url(../icons/icon1.png);
+  background-size: 1.8533rem 1.8533rem;
+}
+.nav a:nth-child(2) div:first-child {
+  background: url(../icons/icon2.png);
+  background-size: 1.8533rem 1.8533rem;
+}
+.nav a:nth-child(3) div:first-child {
+  background: url(../icons/icon3.png);
+  background-size: 1.8533rem 1.8533rem;
+}
+.nav a:nth-child(4) div:first-child {
+  background: url(../icons/icon4.png);
+  background-size: 1.8533rem 1.8533rem;
+}
+.nav a:nth-child(5) div:first-child {
+  background: url(../icons/icon5.png);
+  background-size: 1.8533rem 1.8533rem;
+}
+.nav a:nth-child(6) div:first-child {
+  background: url(../icons/icon6.png);
+  background-size: 1.8533rem 1.8533rem;
+}
+.practice {
+  width: 9.6267rem;
+  height: 2.0267rem;
+  background: #538eff;
+  border-radius: 1.0133rem;
+  margin: 0.8rem 0 0.5733rem 0.24rem;
+  background: url(../images/go.png);
+  background-size: 9.6267rem 2.0267rem;
+}
+.instruct {
+  height: 7.6667rem;
+  border: 0.1333rem solid #f2f4f7;
+  border-left: 0;
+  border-right: 0;
+}
+.instruct .title {
+  height: 1.0667rem;
+}
+.instruct .title h4 {
+  float: left;
+  margin: 0.7333rem 0 0 1.04rem;
+  font-size: 0.3733rem;
+  font-weight: bold;
+  color: #333333;
+}
+.instruct .title h4::before {
+  content: '';
+  background: url(../icons/i2.png);
+  background-size: 0.5067rem 0.5067rem;
+}
+.instruct .title a {
+  float: right;
+  margin: 0.82rem 0.32rem 0 0;
+  font-size: 0.2933rem;
+  color: #999999;
+}
+.display .swiper-container {
+  position: relative;
+  margin: 0.5333rem 0;
+  width: 100%;
+  height: 100%;
+}
+.display .swiper-container .swiper-wrapper .swiper-slide {
+  text-align: center;
+  font-size: 0.3333rem;
+  color: #333333;
+  /* Center slide text vertically */
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: column;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  transition: 300ms;
+  transform: scale(0.8);
+}
+.display .swiper-container img {
+  width: 169px;
+  height: 188px;
+}
+.display .swiper-container div {
+  background-color: transparent;
+}
+.display .swiper-slide-active,
+.display .swiper-slide-duplicate-active {
+  transform: scale(1);
+}
+.electric_learn .swiper {
+  margin: 0 auto;
+  width: 100%;
+  height: 6.1333rem;
+}
+.electric_learn .swiper .swiper-wrapper .swiper-slide {
+  margin: 0 0.2133rem !important;
+  width: 3.3333rem !important;
+  height: 100%;
+  text-align: center;
+  font-size: 18px;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.electric_learn .swiper .swiper-wrapper .swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 80%;
+  object-fit: cover;
+}
+.jumpto {
+  position: fixed;
+  z-index: 9999;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  background-color: #fff;
+  width: 100%;
+  height: 1.2667rem;
+}
+.jumpto a {
+  flex: 1;
+  padding: 0.2667rem 0.5rem 0.44rem;
+  text-align: center;
+}
+.jumpto a div:first-child {
+  margin-left: 0.5333rem;
+  width: 0.52rem;
+  height: 0.5467rem;
+}
+.jumpto a:nth-child(1) div:first-child {
+  background: url(../icons/home.png);
+  background-size: 0.52rem 0.5467rem;
+}
+.jumpto a:nth-child(1) div:last-child {
+  color: #2ccac7;
+}
+.jumpto a:nth-child(2) div:first-child {
+  background: url(../icons/net.png);
+  background-size: 0.52rem 0.5467rem;
+}
+.jumpto a:nth-child(3) div:first-child {
+  background: url(../icons/ms.png);
+  background-size: 0.52rem 0.5467rem;
+}
+.jumpto a:nth-child(4) div:first-child {
+  background: url(../icons/user.png);
+  background-size: 0.52rem 0.5467rem;
+}

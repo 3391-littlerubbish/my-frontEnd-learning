@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue1</title>
+
+    <script src="../vue_project/vue.js"></script>
+
+
+    <style>
+        .scrol {
+            background-color: pink;
+            width: 200px;
+            height: 150px;
+            overflow: auto;
+        }
+
+        .scrol ul li {
+            padding: 30px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ----------------------------------------------模板语法------------------------- -->
+    <!-- ---------------------插值语法------------------- -->
+
+    <div class="root">
+        <h1>heihei,{{name}}</h1>
+        <!-- 1、{{}} - 表达式容器
+        2、{{}}内：js表达式
+            （1）js表达式 ，即能赋值的语句
+            （2）js代码（语句），包含js表达式，比如for switch -->
+
+    </div>
+
+
+
+    <!-- ---------------------指令语法------------------- -->
+    1、v-bind:href="url" url其实是表达式，""相当于{{}}
+    <br>
+    2、v-bind: = 绑定 href和url v-bind: = :
+    <div class="command">
+        <!-- <a v-bind:href="url">xixi</a> -->
+    </div>
+
+
+
+    <!-- ----------------------------------------------方向数据绑定------------------------- -->
+
+    <!-- ---------------------单向数据绑定------------------- -->
+    <div class="direction">
+        <!-- <input type="text" class="one" v-bind:value="value1">
+        <br> -->
+        <!-- ---------------------双向数据绑定------------------- -->
+        v-model只适用于表单类元素，实质是含value属性的元素 <br>
+        <!-- <input type="text" class="two" v-model:value="value2">
+
+        <button v-on:click="showInfo($event,123)">点我调用方法</button> <br>
+        v-on: = @ <br> -->
+        <!-- <a href="#" @click.prevent="alert">点我xixi</a> -->
+        <br>
+        <input type="text" class="a" @keydown.tab="alert"> <br>
+        <input type="textarea" class="b" @keyup.ctrl.y="alert">
+    </div>
+
+
+    <!-- <div class="scrol">
+        <ul>
+            <li>1</li>
+            <li>2</li>
+            <li>3</li>
+            <li>4</li>
+        </ul>
+    </div> -->
+
+
+
+
+    <script type="text/javascript">
+        // new Vue({ // html元素 Vue对象 ，一对一
+        //     el: '.root',
+        //     data: {
+        //         name: 'ellezhang'
+        //         // data的属性不能比 元素内的变量多；基本属于一对一的关系，但元素内的变量可以多，比如多 {{1+1}}
+        //     }
+        // })
+
+        // new Vue({
+        //     el: '.command',
+        //     data: {
+        //         url: 'https://cn.bing.com/search?q=aump%E5%9B%BE%E7%89%87&qs=n&form=QBRE&sp=-1&lq=0&pq=aump%E5%9B%BE%E7%89%87&sc=0-6&sk=&cvid=1270DC3CB1BA4D8185B987DDB7F11424'
+        //     }
+        // })
+
+
+
+        // --------------------------------------------------el data的两种写法-----------------------------------------
+
+        // （1）
+        // new Vue({
+        //     el: '.direction',
+        //     data: {
+        //         value1: 'zhangzhang',
+        //         value2: 'ellezhang'
+        //     }
+        // })
+
+        // （2）
+        // const v = new Vue({
+        //     el: '.direction',
+        //     data: function () {
+        //         return {
+        //             value1: 'zhangzhang',
+        //             value2: 'ellezhang'
+        //         }
+        //     },
+        //     // data = return
+        //     // 1、因为执行代码时，Vue会调用function，也就是说function的对象为Vue
+        //     // 2、所以不能用箭头函数，否则function的 this = window
+
+        //     methods: {
+        //         // 不用箭头函数，以免this指向出错
+        //         showInfo(e, num) {
+        //             console.log(num);
+        //             console.log(e);
+        //         }
+        //     }
+        // })
+        // v.$mount('.direction') // 绑定，mount是Vue构造函数的原型内的属性
+
+
+
+        // --------------------------------------------------MVVN模型-----------------------------------------
+        // 1、data内的属性 包含于 Vue对象的属性
+        // 尚硅谷——第10集
+
+
+
+        // -------------------------------------------------- .defineProperty() -----------------------------------------
+
+        // 1、在类内写property = 用defineProperty()
+        // 2、类内的 property的配置是默认的，defineProperty()也是，而且可以根据需要再添一些配置
+
+        // let num = 1
+        // const person = {
+        //     name: 'zhangzhang',
+        //     gender: 'female',
+        //     // age: num // 可枚举 可改写 可删除
+        // }
+        // Object.defineProperty(person, 'age', {  // 给person对象添加age属性，属性值 = {value:属性值}
+        //     // value: 19,
+        //     enumerable: true,// 可枚举
+        //     // writable: true, // 可改写
+        //     configurable: true, // 可删除
+
+        //     get: function () { // 获取age，添加age属性，属性值 = reutrn，读取一次，触发一次get
+        //         return 'heihei'
+        //     },
+
+        //     set: function (value) { // 改写age，即触发set
+        //         console.log(value)
+        //         num = value
+        //     }
+        //     // 目前来讲：set可以帮助我们：属性值 = 变量，且属性值随着变量的改变而改变
+
+
+        //     // 总结：
+        //     //     （1）value = get
+        //     //     （2）writable = set
+        //     //     （3）这两组不可同时出现
+        // })
+        // console.log(person);
+
+
+
+        // --------------------------------------------------数据代理-----------------------------------------
+
+        // 如下例子：用p2 代理 p1的age，也即可以通过p2修改p1的值
+        // const p1 = {
+        //     name: 'zz',
+        //     age: 1
+        // }
+        // const p2 = {
+        //     name: 'heihei'
+        // }
+        // Object.defineProperty(p2, 'age', {
+        //     get() {
+        //         return p1.age
+        //     },
+        //     set(value) {
+        //         p1.age = value
+        //     }
+        // })
+
+        // ----------------------------------------Vue中的数据代理--------------------------
+        // 尚硅谷——第13集
+        // 提示：
+        // Vue.name = Vue._data_name = Vue({ data{ name }})
+        // 1、即获取name获取的实质是：创建Vue对象的 参数对象 的 data内的name
+        // 2、修改的实质：同理
+        // 3、Vue.name 通过 Vue._data_name 代理了 参数对象的data.name
+        // 4、因为
+        //     （1）参数对象的data.name决定了页面的展示情况
+        //     （2）当要修改页面的展示情况时，需要修改参数对象的data.name
+        //     （3）但无法直接修改data.name，所以出现了数据代理，即Vue.name
+
+
+
+        // ---------------------------------------------------------------事件修饰符--------------------------------------------------------------------
+        // -------------------------------------事件行为的约束(愚见)----------------------------------
+        // const v = new Vue({
+        //     el: '.direction',
+        //     methods: {
+        //         alert() {
+        //             alert('xixi')
+        //         }
+        //     }
+        // })
+
+        // prevent - 阻止默认事件
+        // stop - 阻止事件冒泡
+        // once - 事件只触发一次
+        // capture - 开启事件触发
+        // self - 只有event.target是当前元素是, 才触发事件
+        // passive - 立即执行 事件的默认行为, 无需等待 事件调用的函数 执行完毕
+
+        // 解释passive:
+        // 以scroll wheel为例:
+        // 1、scroll 滚动条 滚动事件, wheel 鼠标滚轮 滚动事件
+        // 2、鼠标滚轮的默认行为是滚动条滚动, 但需等待wheel事件调用函数执行完毕后才能执行默认行为
+        // 3、所以写成wheel.passive就会立即执行wheel的默认事件, 即滚动条滚动, 同时调用函数
+
+
+
+        // -------------------------------------事件 之 判断按键----------------------------------
+        // 是某按键,才触发事件
+        // 常用事件别名:
+        // 1、一个单词:enter / Enter
+        // 2、多个单词:caps-lock
+        // 3、少部分按键无法添加监听事件,所以就没有这些按键的事件修饰符
+        // 4、注意:delete 同时指 Delete BackSpace 两个按键
+
+
+        // 需知:
+        // 1、按键一般和输入内容有关, 所以常用于input这种, 对a这种没用
+        // 2、这些事件修饰符 的对应事件为keyup keydown
+        // 3、e.target.key = 按键名称 e.target.keycode = 按键编号
+        // new Vue({
+        //     el: '.a',
+        //     methods: {
+        //         alert() {
+        //             console.log("you~you~you~");
+        //         }
+        //     }
+        // })
+        // new Vue({
+        //     el: '.b',
+        //     methods: {
+        //         alert() {
+        //             console.log("you~you~you~");
+        //         }
+        //     }
+        // })
+
+        // ------------------特殊用法:系统修饰键-----------------
+
+        // 1、
+        // 系统修饰键:ctrl alt shift meta(win)
+        // 配合keyup,则需先按ctrl+其他键 -> 松开其他键 = 触发事件
+        // 配合keydown,按ctrl = 触发事件
+
+        // 2、
+        // tab
+        // 1、tab在keydown的时候就会失焦, 所以修饰keyup事件是错误的, 得用keydown
+        // 2、按一次tab可以正确触发事件。可由于tab本身是换符键, 所以按第一次tab的同时, 对焦的元素也会发生改变, 后面再按也不会触发此元素的keyup事件
+    </script>
+</body>
+
+</html>

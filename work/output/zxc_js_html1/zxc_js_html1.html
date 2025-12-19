@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- 外部 -->
+    <!-- 引入
+    <script src="js.js"></script> -->
+
+    <!-- 行内，vue用的多 -->
+
+    <!-- 内部js -->
+    <script>
+        // 输出语句
+        // 1
+        // alert('haha')
+        // alert和prompt会先于渲染执行
+        // 2
+        // document.writeln("xixi")
+        // 3
+        // console.log("heihei")
+
+
+        //输入
+        // prompt("说话！")
+
+
+        // 声明变量并负值
+        // let age = 18
+        // 同一个let不可重复let,var可以（但不要用）
+        // console.log(age);
+
+
+        // 写法
+        // let name = prompt('姓名：'), gender = 19
+        // 补充：
+        // 中文字面量要加'',因为某些浏览器可以解析不加''的中文为变量名
+        // document.write(name, gender)
+
+
+        // 变量命名：_ 字母 数字 $   数字不可开头
+        // 用小驼峰useName+有意义
+
+
+        // 数组
+        // let arr = ['heihei', 'haha', 'houhou']
+        // document.writeln(arr[1])
+
+        // 增
+        // arr.push()到数组末尾
+        // 删
+        // arr.pop()删除末尾元素
+        // arr.shift()删除首元素
+        // arr.splice(起始下标，删除个数)
+        // 改
+        // 查
+
+        // 常量
+        // const PI = 3.14
+        // 常量必须赋值
+
+        // NaN:not a number
+        // console.log('张' + 2);
+        // 结果是字符串
+        // console.log(NaN + 2);
+        // NaN有粘性，与之计算的任何结果都是NaN
+
+
+        // 数据类型
+        // 数字型Number：只要是数字都属此类型
+
+
+        //字符串String
+        // " 我是‘阳生动物’ " = '我是 \'阳生植物\' '
+        // let name = prompt('介绍：')
+        // document.writeln("我是" + name)
+        // + 拼接 和Number也是拼接并转换为字符串
+        // 模板字符串    ` ${}  `
+        // document.writeln(`我今年${age}岁`)
+        // document.writeln("我今年" + age + "岁")
+
+        // 布尔型
+        // let is = true
+        // document.writeln(is)
+
+
+        // 未定义undefined: 只定义不赋值（因为js先看值，再判断类型）
+        // let num
+        // document.writeln(num)
+        // undefined是false
+
+
+        // 空类型Null: 定义且赋值，但值为空
+        // let no = null
+        // document.writeln(no + 1)//null
+        // document.writeln(num + 1)//undefined
+
+
+        // 检测数据类型
+        // let num1 = 10
+        // console.log(typeof num1);
+
+
+        // 隐式转换
+        // + 两边只要存在string，那么两边都转换为string
+        // 两边存在string时，除了 +， - * / % 均转成number
+        // 但 + 作为正号，转换为number
+
+
+        // 显示转换
+        // let num3 = Number(prompt("你现在输入的是string"))
+        // console.log(num3);
+        // 或
+        // let num2 = +prompt("你现在输入的是string")
+
+
+
+
+
+        // 练习——向表格内填充数据
+        // let name = prompt('帅哥名字')
+        // let tv1 = prompt('电视剧1')
+        // let tv2 = prompt('电视剧2')
+        // document.write(`
+        //     <table class="table1">
+        //         <tr>
+        //             <th>帅哥</th>
+        //             <th>电视剧1</th>
+        //             <th>电视剧2</th>
+        //         </tr>
+        //         <tr>
+        //             <td>${name}</td>
+        //             <td>${tv1}</td>
+        //             <td>${tv2}</td>
+        //         </tr>
+        //     </table >
+        // `)
+
+
+        // 自增运算
+        // i=1 ++i=2 ， i=1 (++i +i)=(2 + 2)  i=1 -> i++=1 -> i=2 (i++ + i)=(2 + 3)
+
+
+        // == > < 隐式转换为数字只比较数值
+        //         ===  !== 全等符号，类型和值均判断
+        //     NaN和自己比较是false，和别人也是
+        //     由于精度问题，请不要比较小数
+
+        //         除了0，其余数字都为真
+        // 除了空字符串''，其余字符串都为真
+
+
+        // if () {
+
+        // } else {
+
+        // }
+
+
+        // 时间格式——三元运算符
+        // let num4 = prompt("秒数")
+        // num4 = num4 < 10 ? 0 + num4 : num4
+        // alert(num4)
+
+
+        // switch (2) {
+        //     case (1):
+        //         alert('1')
+        //         break
+        //     case (2):
+        //         alert('2')
+        //         break
+        //     default:
+        //         alert('没有匹配的值')
+        //         break
+        // }
+
+
+        // 生成一个柱形图
+        // let arr = []
+        // for (i = 1; i <= 4; i++) {
+        //     let num = prompt(`请输入第${i}个柱形图高度`)
+        //     arr.push(num)
+        // }
+
+        // document.writeln(`<div class="box">`)
+        // for (i = 0; i < 4; i++) {
+        //     document.writeln(`
+        //     <div>
+        //         <span style="height: ${arr[i]}px;">${arr[i]}</span>
+        //         <h4>第${i + 1}季度</h4>
+        //     </div>
+        // `)
+        // }
+        // document.writeln(`</div>`)
+
+
+        // 冒泡排序
+        // let arr = [2, 5, 7, 6, 3]
+        // for (let i = 0; i < arr.length; i++) {
+        //     外层for是趟数
+        //     for (let j = 0; j < arr.length - i - 1; j++) {
+        //         内层for是每趟的次数
+        //         至于为什么每趟的次数=arr.length-趟数-1，按照规律总结出来的，记住就行
+        //         if (arr[j] > arr[j + 1]) {
+        //             let t = arr[j]
+        //             arr[j] = arr[j + 1]
+        //             arr[j + 1] = t
+        //         }
+        //     }
+        // }
+        // document.writeln(arr)
+
+
+        // 函数参数
+        // function plus(start = 0, end = 0) {
+        //     函数的形参不需要声明，但作用域仅限于函数内部
+        //     形参可以设定一个默认值，注意不是初始化。若传递实参，则不会执行赋默认值这一动作，若未传递，则赋值为默认值
+        //     let sum = 0
+        //     for (let i = start; i <= end; i++) {
+        //         sum += i;
+        //     }
+        //     document.writeln(sum)
+        // }
+        // plus(10, 20)
+
+
+        // function all(arr = []) {
+        //     // let arr = [value1, value2, ...] 看，声明数组的时候数组就叫arr，而不是arr[size]
+        //     let sum = 0
+        //     // sum要初始化为0，记住没有！！！
+        //     for (let i = 0; i < 3; i++) {
+        //         sum += arr[i]
+        //     }
+        //     return sum
+        //     即all(arr) = sum
+        // }
+
+        // let arr = [100, 100, 100]
+        // let sum = all(arr)
+
+
+        // 函数返回值
+        // return后没写东西 或 没写return 则默认返回值为undefined
+
+
+        // 函数名相同，后覆盖前
+        // 函数参数不匹配：实参多于形参，抛弃剩余实参；反之，NaN。
+        // 总之以上两种情况不要这么写
+
+
+        // 全局作用域：在script内写的都是，这些变量可以在函数内部使用
+        // 局部作用域：在函数内部声明的变量，只能在函数内部使用
+
+
+        // 变量访问原则——就近原则：顾名思义，执行语句离某变量的哪个值最近，执行语句中那个变量就是哪个值
+
+
+        // 匿名函数，两种，函数表达式 和 立即执行函数
+
+        // 1、函数表达式
+        // let fn = function () { }
+        // fn()
+        // 具名函数可在scrite内的任意位置被调用；而函数表达式必须声明之后才能调用
+
+        // 2、立即执行函数
+        // 写法（1）
+        // (function(形参){})(作用：调用，放：实参);
+        // (function(){})();
+        // 写法（2）
+        // (function(){}());
+        // 立即执行函数必须后面加分号，否则会认为前面的函数没有执行结束，与后面的函数造成污染（比如变量名相同）
+
+
+        // 秒数转化为时分秒
+        // let s = +prompt('请输入秒数');
+        // (function (s) {
+        //     let hour = parseInt(s / 3600)
+        //      Actually,不加let也行，但是变量是黑户，哪里都可用，所以有风险，特别是在函数内部千万不要这样写
+        //     s %= 3600
+        //     let minute = parseInt(s / 60)
+        //     s %= 60
+        //     alert(`${hour}时${minute}分${s}秒`)
+        // })(s);
+        // /这个符号不是取整，而是切切实实地计算，想要取整可以加个parseInt()函数
+
+
+        // 逻辑中断
+        // console.log(true || 12);
+        // 输出true，不再执行12
+        // console.log(false && 12);
+        // 输出false，不再执行12
+        // console.log(true && 12);
+        // 输出12
+        // console.log(false || 12);
+        // 输出12
+
+
+        // 转换为Boolean后的真假
+        // 假:0 '' false null undefined NaN
+        // 真：其余都是
+
+
+        // console.log(NaN - 1);
+        // console.log('' - 1);
+        // console.log('haha' - 1);
+        // console.log(undefined - 1);
+        // console.log(null - 1);
+        // 试着运行以上代码，看看结果如何
+
+        // --------------------------------------------------------------------------------------
+        // 对象
+        // let person = {
+        //     name: 'Elle',
+        //     age: 19,
+        //     'my-clothes': dresses
+        //     // name和age是对象的属性，而不是变量，所以对象内的属性不需要加上let；函数的形参也不需要let；但函数内的变量需要，不然就是黑户
+        // }
+
+        // 增
+        // person.ability='computer science'
+        // 删
+        // delete person.age
+        // 改
+        // person.name='Zhang zhang'
+        // 查
+        // console.log(person.ability);
+        // console.log(person['ability']);这个写法可以在查字符串形式的属性名时用
+
+
+        // 对象的方法——本质还是函数
+        // let handsome = {
+        //     name: '志尊淳',
+        //     age: 32,
+        //     skill: function () {
+        //         document.writeln('act')
+        //     },
+        // }
+        // 1、handsome.skill()
+        //    执行方法skill内的函数
+        // 2、document.writeln(handsome.skill())
+        //    handsome.skill()本身就是函数的返回值
+        //    打印 执行后的 方法skill内的函数 的返回值
+
+
+        // for(let k in person){
+        //     document.writeln(person[k])
+        //     注意k是属性名，不是属性值！！！且k是字符串欧
+        //      也即 属性名k 属性值person[k]
+        // }
+
+
+        // 内置对象 之 Math
+        // Math.random()等等方法及属性，自己查mdn
+
+        // 取0~10之间的随机数
+        // console.log(Math.floor(Math.random() * 11));
+        // 注意：random()为0~1但取不到1，所以Math.random() * 11取不到11
+
+        // N~M之间的随机整数
+        // function ran_nm(n, m) {
+        //     console.log(Math.floor(Math.random() * (m - n + 1) + n));
+        // }
+        // ran_nm(3, 9)
+
+
+        // let ran = Math.floor(Math.random() * 10 + 1)
+        // while (true) {
+        //     let num = +prompt('请输入你猜的数字：')
+        //     // ！！！
+        //     // 可不可以不要忘记加上 + ！！！
+        //     if (num === ran) {
+        //         alert('恭喜您猜对了！')
+        //         break
+        //     } else if (num > ran) {
+        //         alert('猜大了')
+        //     } else {
+        //         alert('猜小了')
+        //     }
+        // }
+
+
+        //             栈      堆
+        // 基本类型：   值      无
+        // 引用类型：  地址     真正的值
+        //         比方说，对象let person={name: zhang zhang}，栈内存的是{...}的地址，堆才是存{...}的地方
+
+
+        // const保证栈内的值不再被修改
+        // ze基本数据类型的值不可被改；引用类型（包括数组）的值是可以的，因为 引用类型（包括数组）的值 是在堆内，而不在站内
+    </script>
+    <style>
+        /* .table1,
+        .table1 th,
+        .table1 td {
+            border: 1px solid #000;
+            border-collapse: collapse;
+        } */
+
+
+        /* 柱状图 */
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        .box {
+            display: flex;
+            width: 700px;
+            height: 300px;
+            border-left: 1px solid pink;
+            border-bottom: 1px solid pink;
+            margin: 50px auto;
+            justify-content: space-around;
+            align-items: flex-end;
+            text-align: center;
+        }
+
+        .box>div {
+            display: flex;
+            width: 50px;
+            background-color: pink;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .box div span {
+
+            margin-top: -20px;
+        }
+
+        .box div h4 {
+            margin-bottom: -35px;
+            width: 70px;
+            margin-left: -10px;
+        }
+    </style>
+</body>
+
+</html>

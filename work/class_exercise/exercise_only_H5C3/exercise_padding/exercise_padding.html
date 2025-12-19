@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div {
+            width: 500px;
+            height: 41px;
+            /*盒子的高度*/
+            background-color: #fcfcfc;
+            /*盒子的背景*/
+            border-top: 3px solid #ff8500;
+            border-bottom: 1px solid #edeef0;
+            font: normal 400 16px 'microsoft yahei';
+            /* line-height: 41px; */
+        }
+
+        a {
+            color: #4c4c4c;
+
+            height: 50%;
+            /*文本的高度*/
+            background-color: aqua;
+            /*文本的背景*/
+            line-height: 41px;
+
+            text-decoration: none;
+            padding: 0px 20px;
+            /* padding和line-height会叠加，如右图所示 */
+            display: inline-block;
+        }
+
+        .a1:hover {
+            background-color: rgb(189, 188, 188)
+        }
+
+        .a2:hover {
+            background-color: rgb(189, 188, 188)
+        }
+
+        .a3:hover {
+            background-color: rgb(189, 188, 188)
+        }
+
+        .a4:hover {
+            background-color: rgb(189, 188, 188)
+        }
+
+        .a5:hover {
+            background-color: rgb(189, 188, 188)
+        }
+    </style>
+</head>
+
+<body>
+    <!-- <div>
+        <a href="#">设为首页</a>
+    </div>
+    <div>
+        <a href="#">手机新浪网</a>
+    </div>
+    <div>
+        <a href="#">移动客户端</a>
+    </div>
+    <div>
+        <a href="#">博客</a>
+    </div>
+    <div>
+        <a href="#">微博</a>
+    </div>
+    <div>
+        <a href="#">关注我</a>
+    </div> -->
+    <!-- 以上代码不对，你可以试试看 -->
+    <div>
+        <a href="#" class="a1">手机新浪网</a>
+        <a href="#" class="a2">移动客户端</a>
+        <a href="#" class="a3">博客</a>
+        <a href="#" class="a4">微博</a>
+        <a href="#" class="a5">关注我</a>
+    </div>
+
+    <img src="盒子padding_文本line-height_关系.png" alt="懒得说" width="550px">
+
+    <p>
+        不设置宽高,padding就不会影响宽高
+        <br>
+        注意：文本的宽高 不= 盒子宽高
+        <br>
+        也就是说：在文本内设置padding 不影响 盒子宽高
+        <br>
+        padding在哪里设置的，就影响谁的宽高
+    </p>
+
+    <p>
+        文本的高度height
+        <br>
+        文本的位置line-height
+        <br>
+        盒子的高度height
+    </p>
+</body>
+
+</html>

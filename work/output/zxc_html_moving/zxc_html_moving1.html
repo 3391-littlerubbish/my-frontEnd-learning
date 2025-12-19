@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- viewport
+    布局视口 layout viewport 网页被压缩到手机能容下的尺寸
+    视觉视口 visual 手机能看到的网页大小，可能看不全
+    理想视口 ideal 需要meta视口标签辅助，网页与手机协调 -->
+
+    <!-- 以下为视口标签 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,maximum=1.0,minimum=1.0,user-scalable=no">
+    <!-- 较为常用的写法，width=device-width 是界面同用户手机保持一致；initial max min 是缩放比例，必须大于0；user-scalabel 是是否允许用户缩放 -->
+    <title>Document</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        ol {
+            margin: 15px;
+            padding: 0;
+        }
+
+        ul {
+            margin: 15px;
+            padding: 0;
+        }
+
+        .bg_img_shrink {
+            width: 75px;
+            height: 91px;
+            border: 1px solid pink;
+            background-image: url(image/peijiaxin.png);
+
+            background-size: 75px 91px;
+            /* 只设置宽，则高等比例缩放 */
+            /* 设置背景图片大小 */
+            /* 百分数相对于父盒子
+            cover wh都到达或超过盒子边框，等比；contain wh其中一个铺满则停止 ，等比*/
+        }
+
+
+
+        /* {
+            -webkit-tap-highlight-color:transparent 无高亮效果
+            --webkit-appearance:none 有它才可自定义按钮样式
+            -webkit-touch-callout:none 禁止长按弹出菜单
+            } */
+
+        .adjust_width {
+            height: 100px;
+            min-width: 400px;
+        }
+
+        .adjust_width div {
+            float: left;
+
+            width: 50%;
+            max-width: 600px;
+            /* 为了防止子盒子内的内容由于界面的缩放而被破坏，可以设置max min */
+
+            height: 100px;
+            background-color: pink;
+            margin: 0 auto;
+        }
+
+        .adjust_width div:nth-child(2) {
+            background-color: skyblue;
+        }
+
+
+
+
+        .flexible-fu {
+            width: 60%;
+            height: 100px;
+            background-color: palegreen;
+
+
+            /* flex */
+
+            /* 父项 */
+
+            /* 注意：
+            以下这些通通设置在了父盒子上 */
+            display: flex;
+
+            /* 将父盒子转换为flex样式，则子盒子会沿着主轴某方向排列且设置宽高 */
+            flex-direction: row;
+            /* 默认为row */
+            /* row-reversed column */
+
+
+            /* justify-content align-items align-content 都是为了平分剩余空间，
+            区别在于    jc沿着主轴 ai和ac沿着侧轴，但ai针对单行，ac针对多行（即换行） */
+            justify-content: space-between;
+            /* flex-start沿着主轴，从主轴后端开始排列
+            flex-end 沿着主轴，从主轴前端开始排列
+            center 沿着主轴，排列在主轴中间
+            space-around 平分主轴剩余空间
+            space-between 两边的子盒子先贴边，剩余盒子再平分剩余空间 */
+
+            /* 适用于单行 */
+            align-items: center;
+            /* flex-start 沿着侧轴，从侧轴上端开始排列
+                -end
+            center
+            stretch 沿着侧轴方向延伸 */
+
+            /* 适用于多行 */
+            align-content: center;
+            /* flex-start沿着主轴，从侧轴后端开始排列
+            flex-end 沿着主轴，从侧轴前端开始排列
+            center 沿着主轴，排列在侧轴中间
+            space-around 平分侧轴剩余空间
+            space-between 两边的子盒子先贴边，剩余盒子再平分剩余空间 */
+
+            flex-wrap: wrap;
+            /* 默认子盒子no-wrap不换行 ，如何多个子盒子的宽度大于了父盒子宽度，则子盒子的宽度将被更改，原子盒子的宽度将会被划掉*/
+
+            /* flex-flow: flex-direction flex-wrap;
+            fd fw的合写法 */
+        }
+
+        .flexible span {
+            /* 父盒子设置了flex，则行内元素span可以设置宽高 */
+            width: 20%;
+            height: 50px;
+            background-color: antiquewhite;
+        }
+
+
+
+
+
+        .flexible-zi {
+            /* flex */
+            /* 子项 */
+            display: flex;
+
+            height: 100px;
+            background-color: cornflowerblue;
+        }
+
+        .flexible-zi div {
+            flex: 1;
+            margin: 0 20px;
+            height: 50px;
+            background-color: coral;
+        }
+
+        .flexible-zi div:nth-child(2) {
+            order: -1;
+            /* 数值越小越靠前，初始都默认是0 */
+        }
+
+        .flexible-zi div:nth-child(3) {
+            align-self: center;
+            /* align-items所有子盒子都沿着侧轴移动
+            align-self单个子盒子~ */
+        }
+
+
+        .gredient {
+            width: 100px;
+            padding: 50px;
+            background: -webkit-linear-gradient(top left, orange, pink);
+        }
+
+
+
+
+        html {
+            font-size: 16px;
+        }
+
+        .rem {
+            width: 10rem;
+            height: 10rem;
+            background: plum;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 物理像素：分辨率，手机上物理真实存在的
+    网页1px 不一定等于 手机上1个物理像素，根据手机款式不同，手机的放大倍数也不相同，以Iphone8为例，1px=2个物理像素 -->
+
+
+
+    <!-- 二倍图
+    由于手机会放大网页所指定的像素，所以为了不使图片在手机上模糊，以Iphone8为例，我们可以先把图片的大小设置为1/2倍  -->
+
+
+    <!-- -------------------------------------------设置背景图片大小------------------------------------------ -->
+    <div class="bg_img_shrink"></div>
+
+
+    <!-- ---------------------------------设置盒子最大和最小宽度（根据浏览器界面大小）----------------------- -->
+    <div class="adjust_width">
+        <div></div>
+        <div></div>
+    </div>
+
+
+    <!-- -----------------------------------flex布局----------------------------------- -->
+    <!-- -------------------父项flex-------------- -->
+    <div class="flexible-fu">
+        <span>1</span>
+        <span>2</span>
+        <span>3</span>
+        <span>4</span>
+        <!-- span是行内元素 -->
+    </div>
+
+
+    <!-- -------------------子项flex-------------- -->
+    <div class="flexible-zi">
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+        <div>5</div>
+    </div>
+
+
+    <!-- ----------------------------渐变色------------------------ -->
+    <div class="gredient"></div>
+
+
+    <!-- ----------------------相对html的文字大小-------------------- -->
+    <div class="rem"></div>
+    <ol>
+        <li>em相对父元素，rem相对“html”</li>
+        <li>设置rem的原因：面对不同的移动页面大小，可以通过调节html的font-size来调节运用了rem的盒子大小</li>
+        <li>em因为相对于父盒子的font-size，所以面对不同的移动界面，需要调节n多个父盒子的font-size</li>
+    </ol>
+
+    <!-- -----------------------针对不同的屏幕大小设置对应的样式----------------- -->
+    <br>
+    <br>
+    <br>
+    <p>
+        @media screen and (max-width: 800px){...}
+    </p>
+
+    <ul>
+        <li>这句话的意思是：如果对象是screen并且screen宽度最大<strong>不超过</strong>800px，则...</li>
+        <li>可多个and</li>
+        <li>当满足后来样式的条件使，样式会按照后来的进行</li>
+        <li><strong>rem和媒体查询可以配合适用欧，效果更佳</strong></li>
+        'link rel="stylesheet" href="..." media="... and (...)'
+        <li></li>
+    </ul>
+
+
+    <!-- -----------------------------rem适配方案---------------------------- -->
+    <h1>rem适配方案</h1>
+    <ol>
+        <li>以一个固定的页面宽度为标准，元素rem值=元素在固定页面的宽度/(固定页面的宽度/划分块数)</li>
+        <li></li>固定页面的宽度/划分块数=font-size</li>
+    </ol>
+</body>
+
+</html>

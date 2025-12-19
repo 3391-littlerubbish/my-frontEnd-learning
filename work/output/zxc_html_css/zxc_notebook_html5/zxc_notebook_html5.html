@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .style_skyblue {
+            color: skyblue;
+        }
+
+        .transforming1 {
+            width: 100px;
+            height: 100px;
+            background-color: pink;
+            transform: translate(10px, 20px);
+            /* tranlateX(x) translateY(y) */
+            /* 整数、百分数，百分数相对于盒子自身的宽高 */
+            /* 下右为正，反之为负 */
+        }
+
+        .transforming2 {
+            width: 100px;
+            height: 100px;
+            background-color: skyblue;
+        }
+
+        .rotating {
+            width: 220px;
+            height: 230px;
+            border: 2px solid gold;
+            border-radius: 50%;
+        }
+
+        .rotating img {
+            display: inline-block;
+            width: 150px;
+            margin-top: 45px;
+            margin-left: 35px;
+            transition: all 1s;
+        }
+
+        .rotating img:hover {
+            transform: rotate(360deg);
+            /* 度数正-顺时针，反之 */
+        }
+
+        .trans_scale {
+            width: 100px;
+            height: 100px;
+            background-color: pink;
+
+        }
+
+        .trans_scale:hover {
+            /* scale(2)——代表宽高都放大2倍
+            scale(x,y) */
+            /* transform:scale的优势在于其动态变化不会影响其他盒子；而普通的width height是影响的，并且会沿着上边缘和左边缘去缩放 */
+            transform: scale(2, 2);
+        }
+
+        .scale_1 {
+            width: 400px;
+            height: 400px;
+            overflow: hidden;
+            /* 宽高确定框框大小 */
+        }
+
+        .scale_1 img {
+            width: 400px;
+            transition: all .5s;
+        }
+
+        .scale_1 img:hover {
+            transform: scale(2, 2);
+        }
+
+        .trans_origin {
+            width: 200px;
+            height: 200px;
+            background-color: rgba(255, 255, 0, .4);
+            transition: all 0.5s;
+        }
+
+        .trans_origin:hover {
+            transform: rotate(180deg);
+            /* transform-origin: right bottom; 
+            : center center;*/
+            transform-origin: 200px 100%;
+            /* 数据有三种形式 */
+        }
+
+        .trans_origin_1 {
+            width: 100px;
+            height: 100px;
+            border: 5px solid hotpink;
+            overflow: hidden;
+        }
+
+        .trans_origin_1::before {
+            content: 'zhangzhang';
+            color: #fff;
+            display: inline-block;
+            width: 100%;
+            height: 100%;
+            background-color: black;
+            transform: rotate(180deg);
+            transform-origin: left bottom;
+            transition: all 0.5s;
+        }
+
+        .trans_origin_1:hover::before {
+            transform: rotate(0deg);
+        }
+
+        /* -----------------------------动画------------------------- */
+        /* 1.定义动画 */
+        @keyframes move {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(400px);
+            }
+        }
+
+        /* 2.调用动画 */
+        .animating {
+            width: 100px;
+            height: 100px;
+            background-color: antiquewhite;
+            animation-name: move;
+            animation-duration: 1s;
+        }
+
+        /* 动画样式综合 */
+        .animating {
+            /* animation: name duration timing-function delay iteration-count direction fill-mode; */
+            /* 注意： 1、duration在delay之前 2、name和duration一定要写 3、animation-play-state不被包含在内，只能单独写 */
+        }
+
+        @keyframes move_order {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            /* 为了规范而写 */
+
+            25% {
+                transform: translate(400px);
+            }
+
+            50% {
+                transform: translate(400px, 200px);
+            }
+
+            75% {
+                transform: translate(0, 200px);
+            }
+
+            100% {
+                transform: translate(0, 0);
+            }
+        }
+
+        .anim_order {
+            width: 100px;
+            height: 100px;
+            background-color: rgb(179, 252, 252);
+            animation-name: move_order;
+            animation-duration: 2s;
+        }
+
+
+        @keyframes circle {
+            0% {}
+
+            30% {
+                width: 15px;
+                height: 15px;
+            }
+
+            70% {
+                width: 20px;
+                height: 20px;
+            }
+
+            100% {
+                width: 30px;
+                height: 30px;
+            }
+
+        }
+
+        .style_animation {
+            width: 500px;
+            height: 380px;
+            background: url(images/OIP-C.webp) no-repeat;
+        }
+
+        .city {
+            position: relative;
+            top: 30px;
+            left: 30px;
+            width: 30px;
+            height: 30px;
+        }
+
+        .dotted {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 5px;
+            height: 5px;
+            background-color: rgba(0, 191, 255, .5);
+            border-radius: 50%;
+        }
+
+        div[class^="wave"] {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            box-shadow: 0 0 8px deepskyblue;
+            animation: circle 1.8s linear infinite;
+        }
+
+        .city .wave2 {
+            animation-delay: .6s;
+        }
+
+        .city .wave3 {
+            animation-delay: 1.2s;
+        }
+
+        @keyframes bear {
+            0% {}
+
+            100% {
+                background-position: -1600px 0;
+                /* 图片总长1600,按理说经过计算应该写1400，但steps()会自动帮我们把多余的200处理掉，所以直接写1600也就是图片总长就可以了 */
+            }
+        }
+
+        @keyframes move {
+            0% {
+                left: 0;
+            }
+
+            100% {
+                left: 100%;
+            }
+
+            /* 0% {
+                left: 0;
+            }
+
+            100% {
+                right: 0;
+            }
+            大错特错，css的动画定义必须是针对同一个元素的，由此才可自动计算并产生丝滑的效果 */
+        }
+
+        .polarbear {
+            height: 100px;
+            background-color: black;
+        }
+
+        .polar {
+            position: absolute;
+            margin: 0 auto;
+            width: 200px;
+            height: 100px;
+            /* background-color: 自己的背景图片可以盖住自己的背景颜色，但盖不住父盒子的; */
+            background: url(images/polarbear.png) no-repeat;
+            animation: bear 0.5s steps(8) infinite, move 2s linear infinite;
+        }
+
+        .pei {
+            perspective: 300px;
+            /* 注意 */
+            /* perspective需要添加在效果元素的父盒子内,也只能添加在父盒子内 */
+        }
+
+        .pei img {
+            display: block;
+            width: 400px;
+            transition: all .2s;
+            /* 注意transition过渡是放在了不是hover的状态下 */
+            /* 加透视，翻转效果更明显，因为视距减小了 */
+        }
+
+        .pei img:hover {
+            transform: rotateX(180deg);
+            /* 左手定则，拇指指右，四指方向为正数方向 */
+            /* 左手定则，拇指指下，四指方向为正数方向 */
+
+            /* transform: rotate3d(x,y,z,deg); */
+            transform: rotate3d(1, 1, 0, 70deg);
+        }
+
+        .trans_style {
+            position: relative;
+            perspective: 200px;
+            width: 200px;
+            height: 200px;
+            transition: all 1s;
+            transform-style: preserve-3d;
+            /* transform-style和perspective一样，都得添加的父盒子内（祖先盒子也算父盒子） */
+        }
+
+        .trans_style div {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: palevioletred;
+        }
+
+        .trans_style div:last-child {
+            background-color: paleturquoise;
+            transform: rotateX(60deg);
+        }
+
+        .trans_style:hover {
+            transform: rotateY(90deg);
+            /* 因为两个盒子需要同时旋转，所以我们选择使它们的父盒子trans_style旋转 */
+        }
+
+
+        /* @keyframes spin {
+            0% {}
+
+            100% {
+                transform: rotateY(360deg);
+            }
+        } */
+        body {
+            transform-style: preserve-3d;
+
+        }
+
+        .threed {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            /* animation: spin 1.8s linear infinite; */
+            transition: all 1s;
+            transform-style: preserve-3d;
+
+        }
+
+        .threed div {
+            position: absolute;
+            line-height: 200px;
+            text-align: center;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: tomato;
+        }
+
+        .threed div:first-child {
+            /* z-index: 1; */
+            transform: translateZ(1px);
+            /* 注意： */
+            /* 不用z-index的原因：后续的transform会导致z-index失效，导致first本身在前，结果旋转时z-index失效它会回到后面，导致旋转后first还是在前面 */
+            /* translateZ是图像离自己更近了一点，但大小不会发生变化。first使用了它，则first比last离你更近 */
+
+            /* 让这个盒子在最上层 */
+        }
+
+        .threed div:last-child {
+            background-color: gold;
+            transform: rotateY(180deg);
+        }
+
+        .threed:hover {
+            transform: rotateY(180deg);
+        }
+
+        .threed2 div {
+            position: absolute;
+
+            /* 步骤1 */
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+            background-color: pink;
+            color: #fff;
+            line-height: 100px;
+            text-align: center;
+        }
+
+        .threed2 {
+            position: relative;
+            /* perspective: 3000px; */
+            width: 100px;
+            height: 100px;
+            transform-style: preserve-3d;
+            transition: all 0.2s;
+        }
+
+        .threed2 .front {
+
+            /* 步骤3 */
+            transform: translateZ(50px);
+            /* 三个步骤使得原本两个上下排列的盒子变成视觉上以x轴为中心线，正面、底面排列的类正方体，原理图已在页面内展示 */
+
+        }
+
+        .threed2 .bottom {
+            background-color: purple;
+
+            /* 步骤2 */
+            transform: translateY(50px) rotateX(-90deg);
+            /* 注意
+            translateY和rotateX不能分开写
+            translate移动要写在rotate旋转 */
+
+        }
+
+        .threed2:hover {
+            transform: rotateX(90deg);
+        }
+
+
+
+
+
+        body {
+            /* perspective: 4500px;
+            这里perspective使得眼睛位置发生改变，会导致视角呈现向下俯瞰 */
+            transform-style: preserve-3d;
+        }
+
+        @keyframes rotate_horse {
+            0% {
+                transform: rotateY(0);
+                /* 需要再给用此动画的盒子的父盒子内添加一个perspe */
+            }
+
+            100% {
+                transform: rotateY(360deg);
+            }
+        }
+
+        .spinning_horse {
+            width: 150px;
+            height: 183px;
+            position: relative;
+            /* perspective: 1000px; */
+            transform-style: preserve-3d;
+            margin: 150px auto;
+
+            animation: rotate_horse 6s linear infinite;
+        }
+
+        .spinning_horse div {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url(images/peijiaxin.png) no-repeat;
+        }
+
+        .spinning_horse div:first-child {
+            transform: rotateY(0deg) translateZ(200px);
+            /* 视觉上离你更近了 */
+        }
+
+        .spinning_horse div:nth-child(2) {
+            transform: rotateY(60deg) translateZ(200px);
+            /* 视觉上离你更近了 */
+        }
+
+        .spinning_horse div:nth-child(3) {
+            transform: rotateY(120deg) translateZ(200px);
+            /* 视觉上离你更近了 */
+        }
+
+        .spinning_horse div:nth-child(4) {
+            transform: rotateY(180deg) translateZ(200px);
+            /* 视觉上离你更近了 */
+        }
+
+        .spinning_horse div:nth-child(5) {
+            transform: rotateY(240deg) translateZ(200px);
+            /* 视觉上离你更近了 */
+        }
+
+        .spinning_horse div:nth-child(6) {
+            transform: rotateY(300deg) translateZ(200px);
+            /* 视觉上离你更近了 */
+        }
+    </style>
+</head>
+
+<body>
+    <h1>2D转换</h1>
+
+
+
+
+
+    <h2>位移——transform，常配合transition过度使用</h2>
+
+    <h3>translate(x,y)</h3>
+    <div class="transforming1"></div>
+    <div class="transforming2"></div>
+    <!-- 设置了transform的盒子不会影响其他盒子的任何方面 -->
+    <!-- translate不适用于行内元素 -->
+    <div>
+        <p>子盒子在父盒子内居中，两种方法：1、子盒子——position top=left=50% （这个百分数相对于父盒子） margin-left=margin-top=-50%
+            (这个百分数相对于子盒子)2、子盒子——position top=left=50% transform(-50%,-50%) (相对于子盒子)
+        </p>
+    </div>
+
+    <h3>rotate(deg)</h3>
+    <div class="rotating">
+        <img src="images/cutebeemouse.png" alt="">
+    </div>
+
+    <h3>scale: (x,y)</h3>
+    <div class="trans_scale"></div>
+
+
+    <h4 class="style_skyblue">样式效果</h4>
+    <div class="scale_1">
+        <img src="images/zhizunchun.jpg" alt="">
+    </div>
+
+    <h2>综合写法——transform:translate() rotate() scale()</h2>
+    <ol>
+        <li>要注意，这个综合写法有顺序，一般来说，有translate的话translate在前</li>
+        <li>比如，rotate translate 先执行rotate，过程当中tranlate的角度会发生旋转，所以写时要慎重考虑</li>
+    </ol>
+
+
+
+
+
+
+
+
+
+
+    <h2>位移定点——transform-origin</h2>
+    <div class="trans_origin"></div>
+
+
+    <h3 class="style_skyblue">样式效果</h3>
+    <div class="trans_origin_1"></div>
+    <strong style="color: red;">结构伪类选择器无法使用hover等状态，但可以让它们的‘父’盒子使用</strong>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <h2>动画——animation</h2>
+    <div class="animating"></div>
+
+    <h3>动画序列——animation的划分</h3>
+    <div class="anim_order"></div>
+
+    <h3>动画常用属性</h3>
+    <div>
+        <img src="images/animation.png" alt="" width="700px">
+    </div>
+
+
+    <h4>样式效果</h4>
+    <div class="style_animation">
+        <div class="city">
+            <div class="dotted"></div>
+            <div class="wave1"></div>
+            <div class="wave2"></div>
+            <div class="wave3"></div>
+        </div>
+    </div>
+
+    <h3>animation-timing-function: step(整数)</h3>
+    <h4>样式效果</h4>
+
+    <div class="polarbear">
+        <div class="polar"></div>
+    </div>
+
+
+
+
+
+
+
+
+
+    <h1>3D</h1>
+    <h2>transform</h2>
+    <h3>translate</h3>
+    transform: translateX() translateY translateZ
+    translateZ的单位通常用px
+    translateZ需要配合透视才能使用
+    transform3d(x,y,z)
+
+
+
+
+    <h2>透视——perspective</h2>
+    眼睛 物体 屏幕
+    perspective——物体与屏幕的位置一定，调整眼睛的位置
+    translateZ——眼睛与屏幕的位置一定，调整物体的距离
+    <div class="pei">
+        <img src="images/peizhuxuan.jpg" alt="">
+    </div>
+
+
+
+
+
+    <h2>3D开关——transform-style</h2>
+    <div class="trans_style">
+        <div></div>
+        <div></div>
+    </div>
+    <p>方法</p>
+    <ol>
+        <li>蓝色盒子——transform:rotateX</li>
+        <li>大盒子trans_style——transform:rotateY</li>
+    </ol>
+
+    <h3>样式效果1</h3>
+    <div class="threed">
+        <div>heihei~</div>
+        <div>ha~ha~</div>
+    </div>
+
+    <h3>样式效果2</h3>
+    <div class="threed2">
+        <div class="front">hei~hei~</div>
+        <div class="bottom">ha~ha~</div>
+    </div>
+    <p>原理图</p>
+
+    <div><img src="images/spin原理图.png" alt="" width="500px"></div>
+
+    <h3>样式效果3</h3>
+    <section class="spinning_horse">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+    </section>
+
+
+    <h2>浏览器私有前缀</h2>
+    <div><img src="images/浏览器私有前缀.png" alt="" width="600px"></div>
+</body>
+
+</html>

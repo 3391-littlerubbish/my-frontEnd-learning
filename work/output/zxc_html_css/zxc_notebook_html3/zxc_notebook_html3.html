@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .father {
+            width: 400px;
+            height: 100px;
+            background-color: chartreuse;
+
+            position: relative;
+            /*父相*/
+        }
+
+        .son {
+            width: 100px;
+            height: 50px;
+            background-color: cadetblue;
+
+            position: absolute;
+            /*子绝*/
+            top: 20px;
+            left: 20px;
+        }
+
+
+
+
+
+
+
+
+        .ban_xin {
+            width: 300px;
+            height: 400px;
+            background-color: pink;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .fix {
+            position: fixed;
+            top: 500px;
+            left: 50%;
+            margin-left: 150px;
+            /*叠加*/
+        }
+
+        .box1 {
+            width: 200px;
+            height: 200px;
+            background-color: skyblue;
+            position: relative;
+            top: 300px;
+        }
+
+        .box2 {
+            width: 200px;
+            height: 200px;
+            background-color: pink;
+            position: relative;
+            top: 40px;
+            left: 60px;
+            z-index: 2;
+        }
+
+        .box3 {
+            width: 200px;
+            height: 200px;
+            background-color: mediumaquamarine;
+            position: relative;
+            left: 40px;
+            z-index: -2;
+        }
+
+
+
+
+
+        .yichu {
+            width: 200px;
+            height: 200px;
+            background-color: paleturquoise;
+            overflow: auto;
+        }
+
+
+
+
+
+        .standard {
+            width: 400px;
+            height: 300px;
+            /* 哼哼，设宽不设高，等于耍流氓 */
+        }
+
+        .p {
+            width: 216px;
+            /*这是萝卜坑的宽*/
+            height: 246px;
+            /*这是萝卜坑的高*/
+            /* margin: ; */
+            background: url(精灵图.png) -1019px -504px;
+            /* url放上精灵图,x y定坐标(图的视角来看，上左负，下右正，定的点是萝卜坑的左上角，萝卜坑就是取对应图的盒子)*/
+            float: left;
+        }
+
+        .i {
+            width: 135px;
+            /*这是萝卜坑的宽*/
+            height: 246px;
+            /*这是萝卜坑的高*/
+            /* margin: ; */
+
+            background: url(精灵图.png) -672px -217px;
+            /* url放上精灵图,x y定坐标(图的视角来看，上左负，下右正，定的点是萝卜坑的左上角，萝卜坑就是取对应图的盒子)*/
+            float: left;
+        }
+
+        /* 把精灵图那个软件下载一下 */
+
+
+
+
+
+
+
+        @font-face {
+            font-family: 'icomoon';
+            src: url('fonts/icomoon.eot?co8wdm');
+            src: url('fonts/icomoon.eot?co8wdm#iefix') format('embedded-opentype'),
+                url('fonts/icomoon.ttf?co8wdm') format('truetype'),
+                url('fonts/icomoon.woff?co8wdm') format('woff'),
+                url('fonts/icomoon.svg?co8wdm#icomoon') format('svg');
+            font-weight: normal;
+            font-style: normal;
+            font-display: block;
+        }
+
+        /* 这是复制到style.css里的前一小段css */
+        .ico {
+            font-family: 'icomoon';
+            font-size: 50px;
+        }
+
+        /* 这是为了指定字体，一遍图标可以正确显示 */
+
+
+
+
+
+
+
+        /* 带有小箭头的栏目 */
+        .bigcolumn {
+            width: 200px;
+            height: 300px;
+        }
+
+        .smallcolumn {
+            width: 200px;
+            height: 280px;
+            background-color: skyblue;
+            position: relative;
+        }
+
+        .arrow {
+            width: 0;
+            height: 0;
+            /* 不设宽高 */
+            border: 10px solid transparent;
+            border-bottom: 10px solid pink;
+            /* keke，为什么border-bottom也要写上10px solid呢，因为"border:"的形式是简写，无法直接单写颜色，要想单写颜色，要这样写"border-bottom-color:" */
+            position: absolute;
+            top: -20px;
+            /* top的值是border-size的两倍，因为小三角实际上是完完整整的正方形，只不过另外三个部分都是transparent而已 */
+            right: 0;
+        }
+
+
+
+
+
+
+
+
+
+        .textarea {
+            outline: none;
+            /* 点击后不会出现显示边框 */
+            resize: none;
+            /* none后的大小不会改变 */
+        }
+
+
+
+
+
+
+
+
+
+
+        .gap {
+            border: 3px solid hotpink;
+        }
+
+        .img_text {
+            width: 400px;
+            vertical-align: middle;
+            /* 可以把vertical-align: middle;注释掉，然后你就会发现盒子底部与盒子内装的图片存在一条缝隙 */
+        }
+
+        .haha {
+            text-decoration: none;
+        }
+
+
+
+
+
+
+
+        .white_one {
+            width: 200px;
+            height: 200px;
+            background-color: darkgoldenrod;
+
+            /* 以下是单行省略 */
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* 以下功能可能大概是由后端人员做的 */
+        .white_more {
+            overflow: hidden;
+            text-overflow: ellipsis;
+
+
+
+            /* 以下3行，直接复制粘贴就行，除了行号可能需要改一下 */
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            /*省略号所在的行号*/
+            /* 假设有3行，设置的第2行有省略号，第3行不会被省略，要想达到看起来后面的内容都被省略的效果，可以调节盒子大小 */
+            -webkit-box-orient: vertical;
+        }
+
+
+
+
+
+
+        清除浮动，以下是双伪元素法 .clearfix:before,
+        .clearfix:after {
+            content: "";
+            display: table;
+        }
+
+        .clearfix:after {
+            clear: both;
+        }
+
+
+
+        .float-margin1 {
+            width: 200px;
+            height: 200px;
+            border: 2px solid greenyellow;
+            margin-left: -2px;
+            float: left;
+        }
+
+        .float-margin2 {
+            width: 200px;
+            height: 200px;
+            border: 2px solid greenyellow;
+            margin-left: -2px;
+            float: left;
+        }
+
+        .float-margin3 {
+            width: 200px;
+            height: 200px;
+            border: 2px solid greenyellow;
+            margin-left: -2px;
+            float: left;
+        }
+
+        .float-margin1:hover {
+            position: relative;
+            border: 2px solid hotpink;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>
+        书写顺序
+    </h1>
+    <img src="书写顺序.png" width="610px">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <h1>定位——position</h1>
+    <strong>定位盒子必须要设置宽度</strong>
+    <!--static--> 静态定位 和标准流一样，所以不怎么用
+    <br><br>
+    relative 相对定位 独立型 相对盒子的原位置，不是相对父盒子欧；且不会脱标，原位置仍然被它占领
+    <strong>相对定位不脱离标准流，绝对、固定脱离</strong>
+    <br><br>
+    absolute 绝对定位 拼爹型 无父盒子或父盒子没有定位只是一个标准流或浮动盒子的话，它就会以带有定位的上级盒子为基准，实在没有盒子时，会以浏览器为基准；会脱标，即不再占有原先位置
+    <br><br>
+    fixed 固定定位 <strong>以可视窗口为基准</strong>；会脱标，即不再占有原先位置；不参与滚动
+    <!-- 注意，脱标意味着脱离标准流，就不会再继承父盒子的样式了(但固定定位认可视窗口)，包括宽高（和float差不多） -->
+    <br><br>
+    sticky 粘性定位 到一定的位置之后就固定 不脱标，即占有原先位置；以可视窗口为基准
+    top bottom left right:px
+
+
+
+    <p>如果一个盒子的属性既有left、又有right，则默认执行left，上下选top</p>
+
+
+    <p>
+        <strong>子绝父相</strong>
+        <br>
+        <ins>子盒子要放到父盒子内</ins><br />只能用浮动或定位，浮动过于麻烦，所以用定位。子盒子用绝对不会占用原先位置，但要求父盒子也用定位，所以父盒(这样父亲就还是一个标普通的标准流)。这就是子绝父相的由来
+    </p>
+    <div class="father">
+        <div class="son"></div>
+    </div>
+
+
+
+
+
+    <h2>让盒子始终处于版心右侧的位置，且不滚动</h2>
+    <p>先让图片盒子50%处于中间位置，再用margin-left叠加版心宽度的一半</p>
+    <div class="ban_xin">
+        <div class="fix">
+            <img src="小喵咪.jpg" width="100px">
+        </div>
+    </div>
+
+
+
+
+
+    <h1>定位盒子——叠放顺序</h1>
+    <p>
+        只有定位盒子才有叠放属性z-index
+        <br>
+        叠放属性值相同时，实行后来者居上原则
+    </p>
+    <div class="box1"></div>
+    <div class="box2"></div>
+    <div class="box3"></div>
+
+
+
+    <h2>绝对定位盒子——居中</h2>
+    <p>
+        绝对定位盒子不可用margin:0 auto(margin还能用欧)
+        <br><br>
+        要实现水平、垂直居中，如下方式：
+        <br>
+        position:absolute -> top:50% -> margin-top:-绝对定位盒子的高度的一半
+    </p>
+
+
+
+    <h2>绝对、固定定位——宽高</h2>
+    <p>
+        拥有绝对、固定定位的行内元素，可设置宽高(和浮动很像对不对)
+        <br>
+        块级元素，不设置宽高，大小取决于内容
+        <br>
+        浮动、绝对、固定盒子无塌陷问题
+    </p>
+
+
+
+
+    <h2>浮动、定位 与 文字 的关系</h2>
+    <P>
+        浮动不压文字，因为浮动最初是因为做文字环绕效果而设计出来的
+        <br>
+        定位压文字
+        <br><br>
+        浮动、定位都压盒子
+    </P>
+
+
+
+
+
+
+    <h1>元素的显示与隐藏——display/visibility</h1>
+    <p>
+        display:none 盒子隐藏起来，且不占有原来的位置
+        <br>
+        display:block 注意：block还有显示的意思
+
+        <br><br>
+        visibility:hidden 隐藏，且占有原来的位置
+        <br>
+        visibility:visible 显示
+        <br>
+        visibility:inherit 继承父亲的
+
+    <h2>水平滚动条——overflow-x</h2>
+    <h2>溢出——overflow</h2>
+    <p>
+        overflow:visible
+        <br>
+        overflow:hidden <br> 内部有定位盒子时慎用hidden
+        <br>
+        overflow:scroll 溢出时会添加滚动条，不溢出也有
+        <br>
+        overflow:auto 和scroll的区别在于不溢出时没有
+
+    <div class="yichu">圣诞节是基督教世界最大的节日。一般认为12月25日作为圣诞节可能开始于公元336年的罗马教会。4世纪初，1月6日是罗马帝国东部各教会纪念耶稣降生和受洗的双重节日，即上帝通过耶稣向世人显示自己。
+        这一天又是罗马历书的冬至节，意味着万物复苏的开始。可能由于这个原因，罗马教会才选择这一天作为圣诞节。后来，因为各地教会使用的历书不同，具体日期不能统一，于是就把12月24日到第二年的1月6日定为圣诞节节期（Christmas
+        Tide），各地教会可以根据当地具体情况在这段节期之内庆祝圣诞节。
+        在欧美许多国家里，人们非常重视这个节日，把它和新年连在一起，而庆祝活动之热闹与隆重大大超过了新年，成为一个全民的节日。12月24日平安夜、12月25日圣诞节的主要纪念活动都与耶稣降生的传说有关 。
+    </div>
+
+
+
+
+
+
+
+    <h1>精灵图——background-position</h1>
+    <div class="standard">
+        <div class="p"></div>
+        <div class="i"></div>
+    </div>
+
+
+
+
+
+
+
+    <div>
+        <h1>小图标——icomoon下载 引入</h1>
+        <p>
+            小图标的本质是字体，所以属性要用字体的属性
+        </p>
+        <span class="ico"></span>
+    </div>
+
+
+
+
+
+
+    <h1>小箭头</h1>
+    <div class="bigcolumn">
+        <div class="smallcolumn">
+            <div class="arrow"></div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <h1>notebook1的补充</h1>
+    <textarea class="textarea" name="note"></textarea>
+
+
+
+
+
+
+
+
+
+    <h1>鼠标显示——cursor</h1>
+    en...这里这是显示，没有实际作用
+    <p style="cursor: default;">我是箭头</p>
+    <p style="cursor: pointer;">我是手</p>
+    <p style="cursor: move;">我是移动</p>
+    <p style="cursor: text;">我是选中文本</p>
+    <p style="cursor: not-allowed;">我是不可以</p>
+
+    <div style="width: 200px; height: 200px; background-color: papayawhip; cursor: move;">
+
+    </div>
+
+
+
+
+
+
+
+    <h1>图片与文字的相对位置</h1>
+    <div class="gap">
+        <img src="小喵咪.jpg" class="img_text">
+        <ins class="haha">
+            I love you
+        </ins>
+        <!-- 那啥，这个方框+字是一整张图片哈哈哈，标注的位置是文字相对于这张图片的位置 -->
+    </div>
+    <div>
+        <ol>
+            <li>用vertical-align里的随便一个值，就可以消掉</li>
+            <li>将图片转换为块元素，因为缝隙这个现象只有行内、行内块元素有</li>
+        </ol>
+    </div>
+    <img src="图片所允许的字体所在的位置.png" width="500px">
+
+
+
+
+
+
+
+
+    <h1>文本省略——white-space</h1>
+    <div class="white_one">
+        我要写两行字，我要超过两行！！！aaaaaaaaaa
+    </div>
+
+
+
+
+
+
+
+
+    <h1>有边框的盒子浮动之去重——margin是负值</h1>
+    <em>之前的用border-collapse:collapse是有边框的无浮动的盒子</em>
+    <div class="clearfix">
+        <div class="float-margin1"></div>
+        <div class="float-margin2"></div>
+        <div class="float-margin3"></div>
+
+    </div>
+
+
+    <em>margin-left的负值是左边的盒子边框被压住，但鼠标经过时由于被压住，右边边框会无法显示，所以要提高被压住的盒子的层级</em>
+    <ol>
+        <li>z-index:1——提升层级(默认层级是0)</li>
+        <li>相对定位relative——定位可以是该盒子压住别的盒子</li>
+    </ol>z
+</body>
+
+</html>

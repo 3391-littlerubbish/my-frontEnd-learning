@@ -1,0 +1,434 @@
+<!-- 声明是用html5写的 -->
+<!DOCTYPE html>
+<!-- 声明语言：英-"en" 中-"zh-CN" -->
+<html lang="en">
+
+<head>
+    <!-- 声明字符集 ,不声明则乱码-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>哈哈哈哈哈</title>
+
+
+
+    这里是CSS的内容
+    <!-- css要写在head内的style标签里 -->
+    <!-- style在<body>内是属性，把{}改成""即可，但是一般是样式较少时才用 -->
+    <style>
+        /* 第一种是只要有相应标签，就会被选择 */
+        h1 {
+            color: pink;
+            text-align: center;
+            /* text-align对于盒子、文字来说都是可以使用的 */
+        }
+
+        /* 第二种是设置标签类，并在要选择的标签内加上属性class */
+        /* 如下是green类 */
+        /* 类名：不可中文、全数字、标签名;一定要为英文or拼音； */
+        .green {
+            color: green;
+            font-family: cursive;
+            /* font-family用来设置字型 */
+        }
+
+        .box {
+            height: 100px;
+            width: 100px;
+            background-color: antiquewhite;
+        }
+
+        .font30 {
+            /* 字体大小一般需要专门指定，而不是用默认大小，因为不同浏览器的默认大小不一样 */
+            /* 标题的大小不随着字体大小改变，通常需要专门给标题专门指定 */
+            font-size: 30px;
+            /* font-weight是文字粗细，一般用数字表示:normal=400,bold=700,不加单位 */
+            font-weight: 700;
+            /* italic是斜体，em {
+                font-style: normal;
+            }可以是斜体变为正常体 */
+            font-style: italic;
+        }
+
+        /* 字体属性的复合写法 */
+        /* 顺序：font-style font-weight font-size/font-height font-family font-size font-family一定要写 */
+        .font-series {
+            font: italic 700 20px 'microsoft yahei';
+            color: darkblue;
+            /* 上、下划线、删除线 */
+            /* 这个常用于none删除链接默认的下划线 */
+            text-decoration: overline;
+        }
+
+        /* color常用十六进制写法：#ff0000 还有一种是RGB写法是：(255，0，0) */
+
+        /* #-id的使用与.-class相似，区别在：一个#只能对应一个id，.可以对应多个class */
+        #unique {
+            color: brown;
+        }
+
+        /* 除了定义过的color，其他未被定义的都会被改变 */
+        /* * {
+            color: blueviolet;
+        } */
+
+        /* 缩进单位:em为文字,px为字符  */
+        .suojin {
+            text-indent: 2em;
+        }
+
+        .height {
+            line-height: 65px;
+        }
+
+        /* br不可用行高欸~ */
+    </style>
+</head>
+
+<body>
+    <h1 class="height">常用 快捷键</h1>
+    <br class="suojin" />独占一行<br>
+    <strong>写代码前先来个! 直接生成基本框架</strong>
+    可以给标签的所属类起多个名字，那么就同时具有多种样式了
+    <p class="green font30">你是猪吗？ 哈！哈！哈！</p>
+    <p class="font-series">你是猪吗？ 哈！哈！哈！</p>
+    <p class="green" id="unique">ctrl+d 向下复制当前光标所在行</p>
+    <p class="green height">ctrl+d 向下复制当前光标所在行</p>
+    <p class="green">ctrl+shift+down(pgDn) 向下添加与当前选中的内容相同的内容</p>
+    <!-- <p class="green">ctrl+alt+up/down 向上、下添加光标</p> -->
+    <p class="green">ctrl+h 替换查找到的单词</p>
+    <p class="green">ctrl+g 快速跳转至某行(代码较长时)</p>
+    <p class="green">shift+alt+拖动鼠标 同时选中多行代码</p>
+    <p class="green">ctrl + +/- 放大、缩小界面</p>
+    <p class="green">ctrl+/ 单行注释 ctrl+shift+/ 多行注释</p>
+    <p class="green">alt+z 自动换行,内容不会被遮挡(只限在 html中)</p>
+
+
+
+    <h1>快捷语句</h1>
+    <p>a{$}*8</p>
+    <p>w200px = width: 200px;</p>
+    <p>a{$}*8</p>
+
+
+
+
+
+
+
+
+
+
+
+    <h1>标签</h1>
+    <h2>双标签</h2>
+    <p>p 段落标签-paragraph element</p>
+    我是<strong>加粗</strong>
+    我也是<b>加粗</b>
+    <br />
+    我是<em>倾斜</em>
+    我也是<i>倾斜</i>
+    <br />
+    我是<del>删除线</del>
+    我也是<s>删除线</s>
+    <br />
+    我是<ins>下划线</ins>
+    我也是<u>下划线</u>
+
+
+
+
+
+    <p>
+        <!-- 盒子 -->
+    <div class="box">一行只能放一个的大盒子</div>
+    <div class="box">一行只能放一个的大盒子</div>
+    <span class="box">一行能放多个的小盒子</span>
+    <span class="box">一行能放多个的小盒子</span>
+    </p>
+
+
+
+
+
+
+
+
+
+
+    <h3>超链接</h3>
+
+    <h4>外部链接</h4>
+    <a href="https://www.zara.com/" target="_blank">额滴漂亮衣服</a>
+    <p>如果地址表示的是文件\压缩包等,则是下载链接,就是你搜索官网下载的那种</p>
+    <p>target:_blank是新建标签页,_self是在本页面跳转</p>
+
+    <h4>内部链接,地址写法与相对路径相同,其他与外部链接一样</h4>
+    <a href="#" target="_blank"><img src="漂酿.jpg" /></a><!--#是空链接,点开后是空页面--> <!--图片\音乐\视频\表格\文本 等都可以添加链接-->
+
+    <p></p>
+    <a href="#格式就这样,随便起个名儿用来对应">锚点链接-快速定位至本页面某内容</a>
+    <!-- 注意:在定位的标签内加上属性id="格式就这样,随便起个名儿用来对应" -->
+
+
+
+
+
+
+
+
+
+
+
+    <h2>单标签</h2>
+    <p>br / 强制换行标签-break element</p>
+
+
+
+    <h3>图片</h3>
+    <img src="小喵咪.jpg" id="格式就这样,随便起个名儿用来对应" alt="当你看到我时,你就看不到小喵咪了,大概是路径错误了吧" title="鼠标摸小喵咪就可以看到我呦~" width="400"
+        border="15" />
+    <!-- 另外width和height,一般修改一个即可,因为另一个会随之改变 -->
+    <!-- 属性不分先后欧 -->
+
+    <!-- 路径 -->
+    <!-- 相对路径 -->
+    <!-- 同一级,老歪和zxc_notebook_html -->
+    <img src="老歪.webp" width="400" border="15" />
+
+    <!-- 图片相对html 上级/本级/下级 -->
+    <img src="图片/老歪.webp" alt="图片和本html同级,老歪相对html为下级" />
+    <br />
+    <img src="../老歪.webp" alt="这里老歪是html的上级,而..代表回到上级" />
+
+    <!-- 绝对路径 -->
+    <img src="D:\C\work\output\老歪.webp" alt="">
+    <!-- 当然,也可直接用网址,此时图片可不用保存下载 -->
+
+
+
+
+
+
+
+
+
+
+
+
+    <h2>特殊字符</h2>
+    <img src="特殊字符.png" width="500" />
+
+
+
+
+
+
+
+
+
+
+
+
+    <h2>表格</h2>
+    <!-- 表格有一些属性,是CSS经常用到的 -->
+    <!-- table是表 -->
+    <table align="center" border="10" cellpadding="10" cellspacing="0" width="400">
+        align:center left right<br />
+        border:边框大小<br />
+        cellpadding:单元格字体与边框的四周距离<br />
+        cellspacing:单元格与单元格之间的距离<br />
+        <!-- tr是表的一行 -->
+        <thead>
+            <!-- thead内必须要有tr,也就是表行 -->
+            <!-- thead和tbody的作用是方便代码人看html滴 -->
+            <tr>
+                <!-- th和td是单元格 -->
+                <!-- th是剧中加粗单元格,td是普通单元格 -->
+                <th>帅哥</th>
+                <th>属性</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- tbody用来装表内的数据 -->
+            <tr>
+                <td>志尊淳</td>
+                <td>少年</td>
+            </tr>
+            <tr>
+                <td>吴彦祖</td>
+                <td>帅哥</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <img src="表格跨行、列.png" width="450" />
+
+
+
+    <!-- 又一个表格 -->
+    <table align="center" border="10" cellpadding="10" cellspacing="0" width="400">
+        <thead>
+            <tr>
+                <th>帅哥</th>
+                <th>属性</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>志尊淳</td>
+                <!-- 表格跨行\列 针对单元格进行操作 -->
+                <td rowspan="2">少年</td>
+            </tr>
+            <tr>
+                <td>敖瑞鹏</td>
+                <!-- 因为敖瑞鹏的少年单元格和至尊淳一样,所以让志的单元格进行合并,删除敖的这个单元格 -->
+            </tr>
+            <tr>
+                <td>吴彦祖</td>
+                <td>毋庸置疑的帅</td>
+            </tr>
+            <tr>
+                <td>肖战</td>
+                <td>踏实的帅哥</td>
+            </tr>
+        </tbody>
+    </table>
+
+
+
+
+
+
+
+
+
+
+
+
+    <h2>列表</h2>
+
+
+    <h3>无序列表</h3>
+    <ul align="center" style="list-style: none;">
+        <li>新闻1</li>
+        <li>就不告诉你</li>
+        <li>ul里面只能放li标签欧~</li>
+        <li>
+            <p>li里面什么都可以放的欧~</P>
+        </li>
+    </ul>
+
+
+
+    <h3>有序列表</h3>
+    <ol>
+        <li>第一条</li>
+        <li>第二条</li>
+        <li>有序列表的ol也只能放li</li>
+    </ol>
+
+
+
+    <h3>自定义列表</h3>
+    <dl>
+        <!-- dt类似归类,dd类似li的功能 -->
+        <dt>自定义列表没有专属符号</dt>
+        <dd>无序有</dd>
+        <dd>有序也有</dd>
+        <!-- dl内也只能放dt和dd -->
+    </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <h2>表单</h2>
+    <em>那个，name和value是给后端人员看的，你不用管，但是你得写</em><br>
+    <strong>单、多选按钮的name值必须要写，且值要相同</strong>
+    <!-- form内的所有内容叫表单域 -->
+    <form>
+        大姓名：<input type="text" value="默认值，不是提示语，text内可以显示，单、多选按钮不可显示"><br>
+
+        小姓名: <input type="text" placeholder="提示语">
+        <em>text装不下对不对，可以换用文本域textarea来装欧~</em><br>
+
+        姓名：<textarea cols="30" rows="2">默认值，不是提示语，text内可以显示，单、多选按钮不可显示</textarea><br>
+        <!-- cols是单行字符数，不是中文字数欧 rows是行数 -->
+
+        密码：<input type="password" maxlength="8"><br>
+        <br>
+        <ins>在“姓名”等字样两边添加label，在label内添加for，在input内添加id</ins><br>
+
+        <ins>for—id，for与id的值相同时，点击for所处字样的效果与点击对应按钮的效果相同</ins><br>
+
+        性别：<label for="女">女</label>
+        <input type="radio" name="sex" value="女" checked="checked" id="女">
+        男 <input type="radio" name="sex" value="男"><br />
+
+        爱好：帅哥 <input type="checkbox" name="hobby" value="帅哥"> 打扮 <input type="checkbox" name="hobby" value="打扮"><br>
+
+        按钮：<input type="button" value="发送验证码" disabled="disabled" /><br>
+
+        帅哥名单：<select>
+            <option selected="selected">
+                <!-- selected是默认项，和checked作用一样 -->
+                至尊淳
+            </option>
+            <option>
+                敖瑞鹏
+            </option>
+            <option>
+                吴彦祖
+            </option>
+        </select>
+    </form>
+
+    <br>
+
+    <strong>咳咳~这里列出来一些type的属性值类型</strong>
+    <img src="表单元素.png" width="450" />
+    <strong>这里列出来了input的一些属性</strong>
+    <img src="input的属性.png" width="450
+        " />
+
+    <h1>咳咳，这里我总结一下表格、列表、表单的模块的默认值写法区别</h1>
+    <p>
+    <form>
+        text:<input type="text" value="默认值在这里" /><br>
+        textarea:<textarea rows="1">默认值在这里</textarea><br>
+        select:<select>
+            <option>默认值在这里</option>
+            <option>选项1</option>
+            <option>选项2</option>
+        </select>
+    </form>
+    </p>
+
+
+
+
+
+
+
+
+
+
+
+
+    <h1>调试</h1>
+    <p>
+        <img src="调试方法.png" title="这是调试方法，不同浏览器的调试差别不大" width="550"><br>
+        第三条：改动数值仅限于调试,不会真正改动数值;要想真正改动,可以调试好以后复制下来然后粘贴在html文件内
+    </p>
+</body>
+
+</html>

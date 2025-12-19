@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style2.css">
+    <style>
+        .div_image {
+            width: 500px;
+            height: 600px;
+            background: url(小修狗.jpg) rgba(0, 0, 0, 0.1);
+            color: black;
+            line-height: 50px;
+            text-align: center;
+            background-repeat: no-repeat;
+            /* background-position:top center bottom 或者 left center right 
+        如果其中一个轴不写，则默认是水平居中或垂直居中
+        */
+
+            /* background-repeat默认是repeat平铺 repeat-x repeat-y */
+            background-position: center center;
+            /*x、y位置无固定顺序*/
+            /* 背景位置还可以是精确值px */
+            /* background-position: 20px 100px;有固定顺序x y */
+            /* 方位位置和精确位置还可以混合，有固定顺序x、y */
+            background-attachment: fixed;
+            /* fixed scroll */
+        }
+
+        /* 
+        background: url() no-repeat top center color;
+        */
+        /* 
+            background:background-color background-image background-repeat background-attachment background-position;
+        */
+        /* 不设置背景图片的大小时，其展示出来的图片依据所处盒子的大小改变 */
+
+
+
+
+
+
+        .line_height {
+            font: 66px/1.5 'microsoft yahei';
+        }
+
+        /* 这个倍数写法只能这样写 */
+
+
+
+
+
+
+
+
+        * {
+            /* color: pink; */
+            margin: 0;
+            padding: 0;
+        }
+
+        p {
+            color: black;
+        }
+
+        .line_height .independent {
+            color: blueviolet !important;
+        }
+
+        /* .line_height {
+            color: blueviolet;
+        } 这个的颜色不会变，因为继承的样式级别最低*/
+        #demo {
+            color: blue;
+        }
+
+
+
+
+
+        .box {
+            width: 200px;
+            height: 100px;
+            border-width: 10px;
+            border-style: solid;
+            border-color: black;
+        }
+
+        /* 还可以像font- background-那样简写
+        .box {
+            width: 100px;
+            height: 100px;
+            border: 10px solid black;
+        }border的样式没有先后顺序 */
+        .box {
+            border-top: 30px dashed palevioletred;
+            padding-left: 100px;
+            /* padding: 20px;上下左右
+            padding: 20px 30px;上下20 左右30
+            padding: 20px 30px 20px;上20 左右30 下20
+            padding: 20px 30px 20px 30px;上20 右30 下20 左30，顺时针 */
+        }
+
+
+
+
+
+        .ladies {
+            width: 200px;
+            height: 100px;
+        }
+
+        .ladies,
+        .ladies td,
+        .ladies th {
+            color: blueviolet;
+            border: 2px solid pink;
+            border-collapse: collapse;
+            /* table和td必须同时collapse */
+            text-align: center;
+            /* align是表格位置，text-align是单元格内的内容位置 */
+        }
+
+        /* td、th继承tr，但不继承table */
+        /* 继承与*同级，则遵循就近原则 */
+
+
+
+
+
+
+
+
+        .header {
+            width: 300px;
+            height: 500px;
+            /* 盒子宽高必须要设置，不然继承body的宽高，而body的宽高是整个界面 */
+            color: aliceblue;
+            background-color: black;
+            border: 5px solid hotpink;
+            margin: 50px auto;
+            /*auto是 水平 居中*/
+            /* margin是盒子的属性,子元素可以用text-align */
+            /* margin和padding一路货色
+            margin-lift ... */
+        }
+
+        /* 由于兼容性问题，行内元素尽量只设置左右的内、外边距  */
+        .bodier {
+            width: 50px;
+            height: 50px;
+            background-color: hotpink;
+            margin-top: 40px;
+        }
+
+
+
+
+        .circle-border {
+            width: 200px;
+            height: 200px;
+            border: 3px solid hotpink;
+            border-radius: 30px;
+        }
+
+        .circle {
+            width: 200px;
+            height: 200px;
+            border: 3px solid hotpink;
+            border-radius: 50%;
+        }
+
+        .yuanjiao_juxing {
+            width: 200px;
+            height: 100px;
+            border: 3px solid hotpink;
+            border-radius: 50px;
+        }
+
+
+
+
+
+
+
+        .shadow_box {
+            width: 200px;
+            height: 200px;
+            background-color: salmon;
+            box-shadow: 10px 10px 5px rgba(0, 0, 0, 0.3);
+            /* 我没写spread */
+        }
+
+        .no_float {
+            width: 100%;
+            height: 400px;
+            display: block;
+        }
+
+        .box1 {
+            width: 200px;
+            height: 300px;
+            background-color: hotpink;
+            /* display: inline-block; */
+            /* inline-block之前的标准流,只会被float盒子抢位置,但不会被覆盖。inline-block永远不会被覆盖 */
+            float: left;
+            color: white;
+        }
+
+        /* 补充一下：inline-block的盒子，如果没有设置宽度的话，它的宽度随着内容而改变 */
+
+        /* .box1 p {
+            width: 100%;
+            height: 100%;
+            display: inline-block;
+        } */
+        .box2 {
+            width: 200px;
+            height: 200px;
+            background-color: black;
+            display: inline-block;
+            /* float: left; */
+            color: white;
+        }
+
+        .box3 {
+            width: 200px;
+            height: 200px;
+            background-color: yellowgreen;
+            display: inline-block;
+            /* float: left; */
+            color: white;
+        }
+
+
+
+        .buju_img {
+            display: block;
+        }
+
+
+
+
+
+
+
+        .I_do_not_know {
+            background-color: salmon;
+        }
+    </style>
+</head>
+
+<body>
+    清除默认的内、外边距
+    <h1>复合选择器</h1>
+    <h2>父选择器</h2>
+
+    <ul>
+        <li class="faster">emment快捷语法</li>
+        <li>ul>li</li>
+        <li>li*10</li>
+        <li>我是儿子</li>
+        <li>
+            <p>我也是儿子</p>
+        </li>
+    </ul>
+
+    <p>
+        <img src="链接伪类.png" alt="链接伪类" width="500">
+    </p>
+    <div>
+        <a class="transform" href="#">我是儿子</a>
+        <p>
+            <a href="#">我是孙子</a>
+        </p>
+    </div>
+
+    <input type="text">
+
+
+
+
+
+
+
+
+    <p>
+        <img src="块元素.png" alt="这里是块元素" width="500">
+        <img src="行内元素.png" alt="这里是行内元素" width="500">
+        <img src="行内块元素.png" alt="这里是行内块元素" width="500">
+    </p>
+
+    <div class="div_image">背景图片会盖住背景颜色</div>
+
+
+
+
+
+
+
+
+    <h1>CSS三大特性</h1>
+    <table border="1" cellspacing="0">
+        <tr>
+            <td>
+                层叠性
+            </td>
+            <td>
+                一个标签有多个同样的css样式时,执行距离标签最近的那个
+            </td>
+        </tr>
+        <tr>
+            <td>继承性</td>
+            <td>子继承父的css样式,line- text- font- color
+            </td>
+        </tr>
+    </table>
+
+
+
+
+
+
+
+
+    <div class="line_height">
+        <p class="independent" id="demo" style="color: brown;">我的行高是字体大小的1.5倍</p>
+    </div>
+
+
+
+    <div>
+        <h1>CSS权重图</h1>
+        <img src="CSS权重.png" alt="CSS权重.png" width="650px">
+        <p>
+            属性选择器是10：input[<strong>type=text</strong>]
+            <br>
+            伪元素选择器是1
+        </p>
+        <p>链接a较特殊,是已经单独指定过的 为a {}</p>
+        <h2>权重叠加</h2>
+        <p>权重不是二进制，每位按照十进制相加</p>
+    </div>
+
+
+
+
+
+
+
+
+    <h1>盒子模型</h1>
+    <div class="box">内边距</div>
+
+
+    <!-- <div class="ladies"> -->
+    <table class="ladies" cellspacing="0">
+        <tr>
+            <th>美女</th>
+            <th>风格</th>
+        </tr>
+        <tr>
+            <td>aump</td>
+            <td>蟒蛇</td>
+        </tr>
+        <tr>
+            <td>林智妍</td>
+            <td>人间富贵花</td>
+        </tr>
+    </table>
+    <!-- </div> -->
+
+    <strong>
+        边界：border=10px width=100px 则整个盒子的宽度=120px
+        <br>同理<br>
+        内边距：padding-left=10px padding-right=10px width=100px 则整个盒子的宽度=120px
+    </strong>
+
+
+
+
+
+
+
+
+
+    <div class="header">
+        内外盒子同时有同一 垂直 方向的外边距时,如果内盒子的外边距较大，那么外盒子会随着内盒子一起动，即使那个外边距不是它的，想要避免，有三种方式
+        <div class="bodier"></div>
+        给外盒子加border/padding-top padding-bottom/overflow:hidden
+        <br>
+        原理是用border/padding把内外盒子隔开,这样内盒子移动时就不会带着外盒子一起走了
+        <br>
+        padding可以使处在同一行但字数不相同的块的 间距一样
+        <br>
+        margin没有撑大问题,但有塌陷问题
+    </div>
+
+    <div>
+        <strong>边距</strong>
+        <br>
+        行内元素用padding &nbsp &nbsp 块/行内块元素用margin
+        <br>
+        padding只用左右,margin上下左右
+        <br>
+    </div>
+
+
+
+
+
+
+
+
+
+
+    <h1>盒子---圆角边框 px %</h1>
+    <div class="circle-border">半径radius越大,圆角越明显</div>
+    <div class="circle">前提是盒子是正方形,可以用百分数表示半径(相对于盒子的边长)</div>
+    <div class="yuanjiao_juxing">半径设置为盒子高度的一半</div>
+    <p>border-radius:一个 四个角
+        <br>两个:第一个代表 左上和右下
+        <br>四个:左上 右上 右下 坐下
+        <br>还可单独设置:border-top-left-radius 必须上下在前,左右在后
+    </p>
+
+
+
+
+
+
+
+
+    <h1>盒子---盒子阴影</h1>
+    <div class="shadow">
+        <img src="盒子阴影值.png" title="盒子阴影的值和注意事项" width="550px">
+
+        <div class="shadow_box">
+            还有文字阴影，但使用频率不高，属性没有spread\inset
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+    <h1>浮动</h1>
+    <p>
+        浮动:秉持着先执行先得的原则,<strong>浮动盒子放弃标准流的默认位置,以紧贴边框的标准占位置</strong>,剩下的盒子中,最强的那个紧贴着浮动盒子的边框占剩余的位置
+    </p>
+    <br>
+    <p>
+        空隙在1、2和2、3之间,但不能只把2、3设置为浮动,因为那样会占据1的空间,把1挤到3的位置,即2、3、1的布局,所以1也需要浮动才不会被2、3挤出来
+    </p>
+    <br>
+    <p>
+        标准流:垂直方向无间隙对齐;水平方向有间隙对齐(应该无法设置成无间隙)
+    </p>
+    <br>
+    <p>
+        float可使 块、行内元素 直接成为 行内块元素
+    </p>
+    <br>
+    <p>
+        浮动的盒子不占位置,你可以把浮动的盒子视作在天上,标准流的盒子在地上
+    </p>
+    <br>
+    <strong>
+        浮动盒子只影响后面的标准流,前面的标准流盒子按照其属性该咋样就咋样
+    </strong>
+
+    <div class="no_float">
+        <div class="box1">
+            <!-- <p>margin不管用的原因在于margin掌管的是父盒子和子盒子之间的关系,不掌管同级元素</p> -->
+            1
+        </div>
+        <div class="box2">2</div>
+        <div class="box3">3</div>
+    </div>
+    <strong>当浮动盒子不设置宽高时，其不继承父盒子宽高，其大小取决于内容</strong>
+
+
+
+
+
+
+
+
+
+    <div>
+        <h1>布局</h1>
+        <div>
+            <img src="父盒子高不定_子盒子浮动的棘手情况.png" class="buju_img" width="600px">
+        </div>
+    </div>
+    <p>
+        <!-- 不设置父盒子的高度,其高度就会随着子盒子的大小、数量变化 -->
+
+
+
+
+
+
+
+
+
+
+
+    </p>
+    <h2>清除浮动</h2>
+    <h3>方法总结</h3>
+    <div class="I_do_not_know">
+        <strong>要求使用clear属性的标签必须是块元素</strong>
+        <div>
+            <img src="四个方法.png" width="600px">
+        </div>
+        <h3>额外标签法</h3>
+        <p>
+            clear:both
+        </p>
+        <h3>after伪元素法</h3>
+        <p>
+            为父盒子搞一个类clearfix
+            .clearfix:after {
+            content: "";
+            display: block;
+            height: 0;
+            clear: both;
+            visibility: hidden;
+            }
+            这里的height和visibility是为了隐藏after这个盒子
+
+
+            <!-- .clearfix { /* IE6、7 专有 */
+                *zoom: 1;
+                } -->
+        </p>
+        <h3>双伪元素</h3>
+        <P>
+            .clearfix:before,
+            .clearfix:after {
+            content:"";
+            display:table;
+            }
+            .clearfix:after {
+            clear:both;
+            }
+            <!-- .clearfix {
+                *zoom:1;
+                } -->
+        </P>
+    </div>
+
+
+    <p>
+        父元素(就是那些大块的盒子)：不设置高——随着内容的大小改变
+        浮动元素：不设置宽——随着内容的大小改变
+
+        使用padding+margin将处在同一行的块的间距大小设置为一样的
+        padding——将子盒子撑开，因为没给父盒子设置宽度(因为父盒子里面以后可能还要再添加其他子盒子，即其他模块)margin——设置子盒子之间的距离
+
+        行内块、块元素水平方向之间默认有缝隙
+
+        <button></button>也是按钮，可以自定义呦
+
+        不设置高度会直接继承父的欧
+
+        再看一遍背景位置的讲解
+
+        浮动的子盒子的margin使父盒子产生塌陷问题
+
+        许多链接一起时这样写:
+        <li><a></a></li>
+        <li><a></a></li>
+
+        文字在盒子内：水平居中text-align 垂直居中line-height
+
+        margin/padding的作用差不多，区别在于margin有塌陷问题，padding有扩张问题，可以选择性使用
+    </p>
+
+
+
+
+
+    <div>
+        <table cellspacing="0">
+            <td>i</td>
+            <td>love</td>
+            <td>u</td>
+        </table>
+    </div>
+
+</body>
+
+</html>

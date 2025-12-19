@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API</title>
+
+    <style>
+        body {
+            height: 3000px;
+        }
+
+        .one {
+            width: 200px;
+            height: 200px;
+            background-color: pink;
+        }
+
+        .a {
+            width: 50%;
+            height: 50%;
+            background-color: skyblue;
+        }
+
+        .first {}
+
+        .event {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            background-color: pink;
+        }
+
+        .ofsl {
+            width: 100px;
+            height: 100px;
+            background-color: skyblue;
+
+            margin: 50px;
+        }
+
+        .scrol {
+            width: 70px;
+            height: 100px;
+            border: 1px solid #000;
+
+            overflow: scroll;
+        }
+
+        .one {
+            width: 100px;
+            height: 100px;
+            background-color: yellowgreen;
+        }
+
+        .handsome {
+            width: 200px;
+            height: 200px;
+            background-color: pink;
+        }
+    </style>
+
+    <script>
+        // ------------------------页面加载事件----------------------
+        // window.addEventListener('load', function () {
+        //     alert('等window页面的所有东西都加载完了再执行')
+        // })
+        // window.addEventListener('DOMContentLoaded', function () {
+        //     alert('等window页面的所有DOM元素都加载完了再执行')
+        // })
+        // img.addEventListener('DOMContentLoaded', function () {
+        //     alert('等所有img图片都加载完了再执行')
+        // })
+    </script>
+</head>
+
+<body>
+    <!-- <ul class="nav">
+        <li>a</li>
+        <li>b</li>
+        <li>c</li>
+    </ul> -->
+
+    <div class="handsome">
+        <div class="one" data-id="1" data-color="red">
+            <div class="a">1</div>
+        </div>
+        <!-- <li class="second">2</li>
+        <li class="third">3</li> -->
+    </div>
+
+    <div class="event">
+        <div class="ofsl"></div>
+    </div>
+
+
+    <!-- <input type="text" value="默认值"> -->
+
+    <!-- JS用boolean控制复选框是否被选中：<input type="checkbox" checked="checked"> -->
+
+    <button>点击</button>
+
+    <input type="search">
+
+    <form action="https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/form">
+        <input type="submit" name="" id="">
+    </form>
+
+    <div class="scrol">
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+        我滚啦
+    </div>
+
+    <script>
+        const one = document.querySelector('.one')
+        // 获取css内的元素
+        // （1）
+        // let nav = document.querySelector('.nav')
+        // console.log(nav);
+        // nav是个对象
+        // （2）
+        // let lis = document.querySelectorAll('.nav li')
+        // console.log(lis);
+        // // 针对.nav内的li创建一个数组，每一个li都是一个对象
+        // lis[1].style.color = 'red'
+        // // 注意，属性值是加''的。在JS中，属性值都是字符串，所以都要加上引号（其实css中的属性值本来就是字符串）
+        // ！！！
+        // 注意：其实js的对象 从css中获取的 是标签；也就是只要是标签，就可以是对象
+
+
+        // 修改对象（元素）的内容——以下两个都是关于元素内容的属性，所以注意要用 = ''
+        // （1）
+        // lis[0].innerText = 'ou'
+        // innerText——改内容，并直接输出到页面上
+        // （2）
+        // lis[2].innerHTML = '<strong>hei</strong>'
+        // innerHTML——改内容，但可以识别标签
+
+
+        // 练习1
+        // let arr = ['志尊淳', '吴彦祖', '李洙赫', '赵寅成']
+        // let rank = []
+        // for (i = 1; i < 4; i++) {
+        //     let ran = Math.floor(Math.random() * arr.length) //0~3
+        //     rank[i - 1] = arr[ran]
+        //     console.log(ran);
+        //     console.log(arr.splice(ran, 1));
+
+        // }
+        // console.log('最后：' + arr);
+
+        // document.writeln(`
+        //     <div class="handsome">
+        //         <li>一等奖：${rank[0]}</li>
+        //         <li>二等奖：${rank[1]}</li>
+        //         <li>三等奖：${rank[2]}</li>
+        //     </div>
+        // `)
+
+        // 练习2
+        // let handsome = document.querySelectorAll('.handsome li') // 0 1 2
+        // let ran = Math.floor(Math.random() * arr.length)
+        // handsome[0].innerHTML = arr[ran] //赋值并立即输出
+
+        // for (i = 1; i < 4; i++) {
+        //     let ran = Math.floor(Math.random() * arr.length) //0~3
+        //     handsome[i - 1].innerHTML = arr[ran] //赋值并立即输出
+        //     arr.splice(ran, 1)
+        // }
+
+
+        // -----------------------------------JS针对css的操作----------------------------------------
+        // 修改样式
+        // （1）
+        // const second = document.querySelector('.handsome .second')
+        // second.style.borderTop = '1px solid hotpink'
+        // 只要是属性的值，都要加引号，因为属性值本身就是字符串
+
+
+        // 属性名在js中的写法
+        // 单个词正常写，多个词采用小驼峰式写法
+
+
+        // 添加样式，注意是外观而不是状态、内容
+        // 由于直接添加样式是这样写的：元素.style.属性名='' 可以说十分不方便
+        // 所以出现了：元素.className='新类名' 新类名在css中盛放新添加的样式
+        // 如果想保留原样式，需要写成：元素.className='旧类名 新类名'，不然会覆盖旧类名，也就是删除了原来的样式
+
+        // ！！！
+        // button.innerHTHL = '' —— 内容
+        // button.disabled = ''     —— 状态，是布尔属性（checked也是）
+        // button.style.backgroundImage = '' ——外观
+        // 是这样的，style是一个特殊的 元素的样式对象 ，它包含了关于外观的属性
+        // 但无论是 外观、内容、状态，它们都是元素的 属性，它们的属性值都是字符串
+
+
+        // 修改样式（2）
+        // ——终极写法
+        // one.classList.add('first')
+        // one.classList.remove('旧类名')
+        // one.classList.toggle('新类名') // 新类名=旧类名 -> 旧类名被删        新类名!=旧类名 -> 添加新类名
+
+
+        // 行内样式表，权重仅次于 !important
+
+
+        // ---------------------------------------表单---------------------------------------------
+        // 获取表单的值
+        // const input = document.querySelector('input')
+        // console.log(input.value);
+        // 获取表单元素的值不用innerText 或 innerHTML，而是调用value属性（当然啦！因为value本身存放的就是text的内容）
+
+        // 表单——checkbox——checked
+        // const input = document.querySelector('input')
+        // console.log(input.checked);
+        // checked在JS中的值默认为false，也就是默认未被选中。当checkbox用了checked属性时，JS中的checked值变为true，也就是默认选中
+
+
+        // console.log(one);
+        // console.log(one.dataset);
+        // one是DOM元素本身，而one.dataset是该元素所有data -* 属性的专门集合。
+        // one one.dataset都是对象，区别在于：one存的是所有属性，one.dataset只存自定义的data-属性
+
+
+        // --------------------------------------间歇函数-------------------------------------
+        // 间歇函数——setInterval(函数名,间歇时间ms)——定时器
+        // 注意：是(函数名,ms) rather than (函数名(),ms)
+        // 原因：函数名 = 函数的地址        函数名() = 调用函数这个动作 相当于是执行不到ms
+        // 以上说法记住即可
+
+        // 写法1
+        // setInterval(function () {
+        //     console.log('heihei');
+        // }, 1000)
+        // 写法2
+        // let fu = function () {
+        //     console.log('haha');
+        // }
+        // let num = setInterval(fu, 1000) //打开定时器
+        // 注意：用let 不用const
+
+        // 关闭定时器
+        // clearInterval(num) //关闭定时器
+        // setInterval()返回值是它的序号，也即定时器的序号
+
+
+        // ------------------------------------------------事件-------------------------------------------------------
+        // 事件三要素：事件源 事件类型 触发后执行的函数
+
+
+        // 事件监听
+        let button = document.querySelector('button')
+        // !!!
+        // button.addEventListener('click', func) 而不是 button.addEventListener('click', func())
+        // 因为函数名func代表函数本身; 函数名加括号func()代表执行此函数 并 返回此函数的返回值, 也就是 func() = func函数的返回值
+        // 也就是button.addEventListener('click',func的返回值),大概率这个监听事件是不正确的
+
+
+        // ----------------------事件类型--------------------
+        // 鼠标事件
+        // button.addEventListener('click', function () {
+        //     // document.writeln('haha')
+        //     // 这个竟然是重开了一个界面才写出来的！！1
+        //     alert('haha')
+        // })
+        // 这里面button是事件源，'click'是事件类型（规定要加引号），function是执行函数
+
+        let event = document.querySelector('.event')
+        // event.addEventListener('mouseenter', function () {
+        //     alert('轻轻的我来了')
+        // })
+
+        // event.addEventListener('mouseleave', function () {
+        //     alert('轻轻的我走了')
+        // })
+
+
+        // 焦点事件
+        let search = document.querySelector('input[type=search]')
+        // search.addEventListener('focus', function () {
+        //     console.log('光标出现');
+        // })
+        // search.addEventListener('blur', function () {
+        //     console.log('光标消失');
+        // })
+
+
+        //键盘事件
+        // search.addEventListener('keydown', function () {
+        //     console.log('键盘按下');
+
+        // })
+        // search.addEventListener('keyup', function () {
+        //     console.log('键盘弹起');
+
+        // })
+
+
+        // 文本事件
+        // search.addEventListener('input', function () {
+        //     console.log(search.value);
+        // })
+
+
+        // -------------------事件对象------------------
+        // 事件函数内的 第一个参数 就是事件对象(就是这么定义的,想知道的话可以去查一查.addEventListener()的底层源代码)
+        // search.addEventListener('keyup', function (e) {
+        //     // 事件对象当然有属性值,其中属性key代表键盘类型
+        //     if (e.key === 'Enter') {
+        //         console.log('您按下了Enter键');
+        //     }
+        // })
+
+
+        // 环境对象this
+        // 某对象调用了函数，在函数内使用this.，这个this就是这个对象
+        // 就是这么规定的，想知道去查源代码、资料
+
+
+        // 回调函数
+        // 定时器、添加事件监听的参数中不是有函数吗，这个函数就是回调函数
+
+
+        // --------------------事件流----------------------
+        // 事件捕获 <-> 事件冒泡
+        // 事件捕获：从祖辈 到 子       事件冒泡：从子 到 祖辈         注意：它们都有 相同的事件类型
+        // const handsome = document.querySelector('.handsome')
+        // const a = document.querySelector('.a')
+        // handsome.addEventListener('click', function () {
+        //     alert('我是爷爷')
+        // }, true)
+        // one.addEventListener('click', function () {
+        //     alert('我是爸爸')
+        // }, true)
+
+        // a.addEventListener('click', function (e) {
+        //     alert('我是儿子')
+        //     // e.stopPropagation()
+        //     // 用事件对象阻止事件流
+        // }, false)
+        // false是事件冒泡，且默认为false，则冒泡时不写false也行;反之true
+
+        // 冒泡解绑（其实是事件流解绑，即捕获解绑和冒泡解绑）
+        // 把addEventListener换成removeEventListener
+        // a.removeEventListener('click', function () {
+        //     alert('我是儿子')
+        //     e.stopPropagation()
+        //     // 用事件对象阻止事件流
+        // })
+
+        // mouseover mouseout 和 mouseenter mouseleave 的区别
+        // mouseover mouseout有冒泡，mouseenter mouseleave没有
+
+        // 总结：
+        // 你记住，事件流是阶梯状下去 或 阶梯状上来，用阶梯的样子去想会很明了
+
+
+        // -------------------事件委托-------------------
+        // 事件委托：把对子元素的操作 通过冒泡 委托给其父元素 即为事件委托
+        // handsome.addEventListener('click', function (e) {
+        //     console.dir(e);
+        //     console.dir(e.target);
+        //     console.dir(e.target.tagName)
+        // })
+        // e是事件的对象，内有很多关于事件的属性、对象、方法
+        // e.target是鼠标点击的对象
+        // e.target.tagName是鼠标点击对象的名称
+
+        // console.dir(e.target)
+        // 意思是打印对象
+        // console.log(e.target)
+        // 意思是打印标签，这不是对象
+
+
+        // --------------------阻止冒泡--------------------
+        // let form = document.querySelector('form')
+        // form.addEventListener('submit', function (e) {
+        //     e.preventDefault()
+        //     // 阻止对象form的默认submit后的行为
+        //     // 注意：form是有submit行为的欧，点击了form内的submit按钮也相当于点了父亲form欧
+        // })
+
+
+        // -----------------------------------事件类型-------------------------------
+        // -------------------页面加载事件------------------
+        // 在 < head > 内
+
+
+        // ---------------------滚动事件-------------------
+        // 其他标签滚动
+        // let scrol = document.querySelector('.scrol')
+        // scrol.addEventListener('scroll', function () {
+        //     console.log(scrol.scrollTop);
+        //     // scrollTop是对象的属性，表示已经滚了多少值，挺好用的，要会
+        //     // 还有个scrollLeft
+        // })
+        // ！！！
+        // 注意：'scroll'是滚动 对象的滚动条 的意思
+
+        // 页面HTML滚动——用document.documentElement
+        // window.addEventListener('scroll', function () {
+        //     console.log(document.documentElement.scrollTop);
+        // })
+        // document.documentElement.scrollTop = 1000
+        // document.documentElement还可以被赋值欧~但是只有第一次进去是1000，刷新是无法使滚动条在1000位置的
+
+
+        // -------------------页面缩放----------------------
+        // window.addEventListener('resize', function () {
+        //     console.log('resize：页面大小改变则触发事件');
+
+        // })
+
+
+        // -----------------元素大小----------------
+        // console.log(event.clientWidth);
+        // clientWidth clientHeight 是不加border margin 滚动条的元素宽度
+
+        // console.log(event.offsetWidth);
+        // offsetWidth offsetHeight 是加border padding的元素宽度
+        // 注意：如果盒子是隐藏的，则获取出来的数值是0（是数字型欧~）
+        // 不可被赋值
+
+
+        // ----------------------元素距离左、上侧的距离---------------
+        // console.log(event.offsetLeft);
+        // 显示的结果是8，这是因为 < body > 本身有8像素的外边距，所以这就是为什么写网页的时候一上来就是 * { margin: 0; padding: 0 }
+        // let ofsl = document.querySelector('.ofsl')
+        // console.log(ofsl.offsetLeft);
+        // 由于ofsl的父盒子是relative相对定位，所以ofsl的offsetLeft会以父盒子为基准；如果不是relative，则以界面为基准。是不是很像absolute
+
+
+        // -----------------------元素相对视口的距离---------------------
+        console.log(event.getBoundingClientRect());
+        // 这个方法其实是获取了一个 关于event的一些属性的 对象
+
+        // ----------------------------------------------------------------------------------------------------------
+        // 那个那个,你还欠了个发布评论的案例,回宿舍晚上独立写出来然后再看老师的吧,老师还拓展了点知识,所以一定要听欧
+        // ----------------------------------------------------------------------------------------------------------
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .triangular {
+            width: 0;
+            height: 0;
+            border-top: 40px solid transparent;
+            border-right: 20px solid skyblue;
+            /* border-bottom: 0 solid yellw;
+            border-left: 0 solid pink; */
+        }
+
+
+
+        /* 新增CSS选择器 */
+        input[type=text] {
+            color: pink;
+        }
+
+        ul li:first-child {
+            color: salmon;
+        }
+
+        ul li:nth-child(1) {
+            color: salmon;
+        }
+
+        /* 以上两种方法不会成功，因为first-child和nth-chile(1)先找的是第一条语句，再看左侧指定的标签。第一条是li，则有效；第一条不是li，则无效 */
+        ul li:nth-of-type(1) {
+            color: salmon;
+        }
+
+        /* 以上这种方法会成功，因为nth-of-type(1)是先看的标签，再从对应标签内找的序号 */
+
+
+
+
+        .fake_ele::after {
+            content: 'heihei~';
+            background-color: blanchedalmond;
+        }
+
+
+
+
+
+        .box-size {
+            width: 200px;
+            height: 200px;
+            background-color: darkgreen;
+            border: 20px solid rebeccapurple;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .box-size div {
+            background-color: bisque;
+        }
+
+        .calculate {
+            width: 200px;
+            height: 200px;
+            background-color: bisque;
+        }
+
+        .calculate div {
+            width: calc(100% - 30px);
+            /* 注意观察，数字后面或前面有空格，不按照格式要求会无效 */
+            height: 100px;
+            background-color: pink;
+        }
+
+        .dimmy {
+            filter: blur(2px);
+        }
+
+
+
+        .transit {
+            width: 300px;
+            height: 200px;
+            background-color: deeppink;
+
+            transition: width 0.5s ease .3s;
+            /* transition: 要过渡的属性(如果所有属性都变，那么用all) 花费时间 运动曲线(默认ease) 何时开始; 后两个值可以不写滴*/
+            /* transition写在便之前或便之后都是可以滴 */
+        }
+
+        .transit:hover {
+            width: 600px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>直角三角形</h1>
+    <div>
+        <p>和之前的小三角一样，还是由方形盒子做出</p>
+        <div class="triangular"></div>
+    </div>
+
+
+
+
+
+    <h1>HTML新增标签</h1>
+    <h2>语义标签</h2>
+    <div>
+        <img src="新增常用标签.png" width="400px">
+        <!-- keke,这里说一下，img可以改变大小，但为完整图片；background-image的大小是确定的，改变盒子大小只会改变背景图片的露肤度 -->
+        <p>这些元素使用前需要转换为块级元素</p>
+
+
+    </div>
+
+
+
+
+
+    <h2>多媒体标签——视频</h2>
+    <h3>格式可行性</h3>
+    <img src="视频格式可行性.png" width="600px">
+    <h3>video属性</h3>
+    <img src="视频属性.png" width="600px">
+    <div>
+        <video
+            src="https://cdn.shopify.com/videos/c/vp/b2e3ccf1b750442890e9bc31ac365b3a/b2e3ccf1b750442890e9bc31ac365b3a.HD-1080p-7.2Mbps-55461604.mp4"
+            width="550px" autoplay muted loop
+            poster="//cdn.shopify.com/s/files/1/0592/0148/7018/files/AE16418OX-apm-monaco-up-and-down-ear-cuff-jewelry.jpg?v=1756447918&width=1200"></video>
+    </div>
+
+    <h2>多媒体标签——音频</h2>
+    <h3>格式可行性</h3>
+    <img src="音频格式可行性.png" width="600px">
+    <h3>audio属性</h3>
+    <img src="音频属性.png" width="600px">
+    <strong>muted静音对视频管用给，音频不可行，得用JavaScript解决</strong>
+
+
+
+
+
+    <h2>input新增type值</h2>
+    <div>
+        <img src="iniput新增属性值.png" width="550px">
+    </div>
+
+    <h2>表单(常用在search内)新增属性</h2>
+    <div>
+        <img src="表单新增属性.png" width="600px">
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+    <h1>CSS的新增</h1>
+
+    <h2>属性选择器</h2>
+    <div>
+        <input type="text">
+        <p>
+            input[type=text] 等于text
+            ^= 只有前面等于
+            $= 只有后面等于
+            *= 含有text
+        </p>
+    </div>
+
+    <h2>结构伪类选择器</h2>
+    <div>
+        <p>
+            标签:first-child
+            标签:last-child
+            标签:nth-child(n) 指定序号
+            <br>
+            标签:nth-child(n) 选中所有
+            标签:nth-child(even) 选中偶数 = nth-child(2n)
+            标签:odd 选中奇数 = nth-child(2n+1)
+            <br>
+            标签:nth-child(n+5) 从第五个开始
+            标签:nth-child(-n+5) 选中前五个
+            <strong>这里的n和nth-child(n)无关，这里的n相当于未知数x，且n始终从0开始(但没有第0个元素)</strong>
+        </p>
+        <ul>
+            <p>1</p>
+            <p>2</p>
+            <p>3</p>
+            <li>1</li>
+            <li>2</li>
+            <li>3</li>
+            <li>4</li>
+            <li>5</li>
+            <li>6</li>
+            <li>7</li>
+            <li>8</li>
+        </ul>
+    </div>
+    在无序列表中nth-child用的多些，因为里面一般只用li,所以nth-child和nth-of-type没区别
+
+
+
+
+
+
+
+
+
+    <h2>伪元素选择器</h2>
+    <p>
+        ::before <br> ::after
+    </p>
+    <ul>
+        <li>before和after针对的是盒子中的内容的前后位置，而不是盒子内的前后位置</li>
+        <li>伪元素权重为1</li>
+        <li>伪元素默认为行内元素</li>
+        <li>必须要有content: '';这个属性</li>
+    </ul>
+    <div class="fake_ele">
+        I love you
+    </div>
+
+
+
+
+
+
+    <h2>盒子宽度的决定因素——border-sizing</h2>
+    <div>
+        box-sizing的属性值
+        <ul>
+            <li>content-border = width+border+padding</li>
+            <li>border-box = width</li>
+        </ul>
+    </div>
+    <p>
+        在padding+border不大于width的前提下，border-box是可以使盒子的宽度固定的
+    </p>
+    <div class="box-size">
+        <div>heihei~</div>
+    </div>
+
+
+
+    <h2>盒子宽度的函数——calc()</h2>
+    <div class="calculate">
+        <div>+ - * /</div>
+    </div>
+
+
+
+
+
+
+
+
+    <h2>图片模糊——filter:blur(number)</h2>
+    <div>
+        <img src="老歪.webp" width="400px" class="dimmy">
+    </div>
+
+
+
+
+    <h2>运动过渡——transition</h2>
+    <div class="transit"></div>
+    <div>
+        <h3>过渡的运动曲线</h3>
+        <img src="运动曲线.png" width="400px">
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,130 @@
+@import "common";
+// 引入common.less，这样用link引入css时就只需要引入index.css而不需要引入common.css了
+
+body {
+    min-width: 320px;
+    width: 15rem;
+    margin: 0 auto;
+
+    line-height: 1.5;
+    font-family: Arial, Helvetica;
+    background: #F2F2F2;
+}
+
+// 注意：元素rem=元素px / @font-size
+@baseFont: 50px;
+
+.search-content {
+    display: flex;
+    position: fixed;
+    // 1——fixed以可视窗口为基准
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    // ！！！
+    // 问题1——定位盒子的位置不是相对于父盒子吗，难道不包括body?
+
+    width: 15rem;
+    height: (88rem / @baseFont);
+    // 定位和浮动的盒子都不继承父盒子的w h
+
+    background: #FFC001;
+}
+
+.classify {
+    width: (44rem / @baseFont);
+    height: (70rem / @baseFont);
+    margin: (11rem / @baseFont) (25rem / @baseFont) (7rem / @baseFont) (24rem / @baseFont);
+    background-color: skyblue;
+
+    background: url(../images/classify.png);
+    background-size: (44rem / @baseFont) (70rem / @baseFont);
+}
+
+.search {
+    flex: 1;
+    // 先确定两边模块的w，再对中间的search运用flex
+
+    input {
+        width: 100%;
+        height: (66rem / @baseFont);
+        background-color: #FFF2CC;
+        border: 0;
+        border-radius: (33rem / @baseFont);
+        padding-top: (10rem / @baseFont);
+        // ！！！
+        // 问题2——input有固定的padding和margin吗，padding有用但不理解，margin无用
+    }
+}
+
+.login {
+    display: block;
+    margin: (10rem / @baseFont);
+    width: (75rem / @baseFont);
+    height: (70rem / @baseFont);
+
+    font-size: (25rem / @baseFont);
+    text-align: center;
+    line-height: (70rem / @baseFont);
+    color: #F2F2F2;
+}
+
+// ---------------------------------焦点-------------------------------
+.banner {
+    width: (750rem / @baseFont);
+    height: (368rem / @baseFont);
+
+    img {
+        width: 100%;
+        height: 100%;
+        // 图片的w h一定要规定，不然它会始终保持原图片大小
+    }
+}
+
+
+// -------------------------------广告-----------------------------------
+.ad {
+    display: flex;
+    width: (750rem / @baseFont);
+    height: (187.5rem / @baseFont);
+
+    a {
+        flex: 1;
+        // 因为图片是紧密连接的，而单纯设置w h的话，图片之间会有间隙（默认是这样的，还记得吗），所以要用flex（其实挺多都是用到flex，即使不连接）
+
+        img {
+            width: 100%;
+            height: 100%;
+        }
+    }
+}
+
+// ------------------------------菜单-----------------------------
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    width: (750rem / @baseFont);
+
+    a {
+        display: block;
+        width: 20%;
+        height: (150rem / @baseFont);
+
+        text-decoration: none;
+        font-size: (30rem / @baseFont);
+        color: #666666;
+        text-align: center;
+        // 只要是a里面的字，都会继承这些属性
+
+        & div:first-child {
+            margin: 0.3rem 0 0 0.5rem;
+
+            width: (90rem / @baseFont);
+            height: (90rem / @baseFont);
+
+            background: url(../upload/nav1.png);
+            background-size: (90rem / @baseFont) (90rem / @baseFont);
+            // background-size要单独写，目前没发现合写这一说
+        }
+    }
+}

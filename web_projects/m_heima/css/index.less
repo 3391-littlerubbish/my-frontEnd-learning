@@ -1,0 +1,300 @@
+@media screen and (min-width: 750px) {
+    html {
+        font-size: 75px !important;
+        // 最大等于75，也就是最大viewport的十分之一，即max-width / 10 !!! 记清楚啦
+        // 注意：移动端的font-size通常不等于最大font-size
+
+        // !important是最大权重，防止JS默认font-size 始终= viewport/份数
+    }
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    text-decoration: none;
+    font-size: .3333rem;
+    color: #707070;
+
+}
+
+a:hover {
+    color: blue !important;
+}
+
+body {
+    margin: 0 auto;
+
+    min-width: 375px;
+    max-width: 750px;
+    height: 29.3333rem;
+    // body的最大最小 w 和 h 一定要用px，不能用rem，不然最大、最小宽度会随着viewport的改变而改变！！！
+}
+
+.header {
+    height: 1.8rem;
+    border: .0133rem solid #EAEAEA;
+
+    text-align: center;
+    line-height: 1.8rem;
+
+    font-size: .4667rem;
+    color: #1C1C1C;
+    background: #ffffff;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+
+    a {
+        padding: .6rem .6933rem .6rem;
+        // ！！！
+        // 其实盒子之间的间距完全可以用.nav的上下padding 和 a的左右padding来完成
+
+        width: 33.33%;
+        height: 2.6667rem;
+
+        text-align: center;
+        // ！！！
+        // text-align对div内的文字仍然有效
+
+        div:first-child {
+            margin-left: .08rem;
+
+            width: 1.8533rem;
+            height: 1.8533rem;
+        }
+
+        &:nth-child(1) div:first-child {
+            background: url(../icons/icon1.png);
+            background-size: 1.8533rem 1.8533rem;
+        }
+
+        &:nth-child(2) div:first-child {
+            background: url(../icons/icon2.png);
+            background-size: 1.8533rem 1.8533rem;
+        }
+
+        &:nth-child(3) div:first-child {
+            background: url(../icons/icon3.png);
+            background-size: 1.8533rem 1.8533rem;
+        }
+
+        &:nth-child(4) div:first-child {
+            background: url(../icons/icon4.png);
+            background-size: 1.8533rem 1.8533rem;
+        }
+
+        &:nth-child(5) div:first-child {
+            background: url(../icons/icon5.png);
+            background-size: 1.8533rem 1.8533rem;
+        }
+
+        &:nth-child(6) div:first-child {
+            background: url(../icons/icon6.png);
+            background-size: 1.8533rem 1.8533rem;
+        }
+    }
+}
+
+.practice {
+    width: 9.6267rem;
+    height: 2.0267rem;
+    background: #538eff;
+    border-radius: 1.0133rem;
+
+    margin: .8rem 0 .5733rem .24rem;
+
+    background: url(../images/go.png);
+    background-size: 9.6267rem 2.0267rem;
+}
+
+.instruct {
+    height: 7.6667rem;
+
+    border: .1333rem solid #f2f4f7;
+    border-left: 0;
+    border-right: 0;
+
+    .title {
+        height: 1.0667rem;
+
+        h4 {
+            float: left;
+            margin: .7333rem 0 0 1.04rem;
+
+            font-size: .3733rem;
+            font-weight: bold;
+            color: #333333;
+
+            &::before {
+                content: '';
+                // ！！！
+                // 注意：伪类选择器一定不要忘记写content欧
+                background: url(../icons/i2.png);
+                background-size: .5067rem .5067rem;
+            }
+        }
+
+        a {
+            float: right;
+            margin: .82rem .32rem 0 0;
+
+            font-size: .2933rem;
+            color: #999999;
+        }
+    }
+}
+
+.display {
+    .swiper-container {
+        position: relative;
+
+        margin: .5333rem 0;
+
+        width: 100%;
+        height: 100%;
+
+        .swiper-wrapper {
+            .swiper-slide {
+                text-align: center;
+                font-size: .3333rem;
+                color: #333333;
+                // background: #fff;
+
+                /* Center slide text vertically */
+                display: -webkit-box;
+                display: -ms-flexbox;
+                display: -webkit-flex;
+                display: flex;
+                flex-direction: column;
+                -webkit-box-pack: center;
+                -ms-flex-pack: center;
+                -webkit-justify-content: center;
+                justify-content: center;
+                -webkit-box-align: center;
+                -ms-flex-align: center;
+                -webkit-align-items: center;
+                align-items: center;
+                transition: 300ms;
+                transform: scale(0.8);
+            }
+        }
+
+        // 图片处理
+        img {
+            width: 169px;
+            height: 188px;
+        }
+
+        div {
+            background-color: transparent;
+        }
+    }
+
+    .swiper-slide-active,
+    .swiper-slide-duplicate-active {
+        transform: scale(1);
+    }
+}
+
+.electric_learn {
+    .swiper {
+        margin: 0 auto;
+
+        width: 100%;
+        height: 6.1333rem;
+
+        .swiper-wrapper {
+            .swiper-slide {
+                margin: 0 .2133rem !important;
+
+                width: 3.3333rem !important;
+                height: 100%;
+
+                text-align: center;
+                font-size: 18px;
+                background: #fff;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                img {
+                    display: block;
+                    width: 100%;
+                    height: 80%;
+                    object-fit: cover;
+                }
+            }
+        }
+    }
+}
+
+.jumpto {
+    // ！！！
+    // 怎么在fixed的条件下，盒子还可以随着界面大小伸缩呢
+    // 答案是没有办法，至少老师也是这样的
+    position: fixed;
+    z-index: 9999;
+    // fixed一般与z-index搭配使用
+
+    bottom: 0;
+    left: 0;
+
+    display: flex;
+
+    background-color: #fff;
+
+    width: 100%;
+    height: 1.2667rem;
+    // ！！！
+    // fixed的盒子必须要有宽高
+
+    a {
+        flex: 1;
+
+        padding: .2667rem .5rem .44rem;
+
+        text-align: center;
+
+        div {
+            &:first-child {
+                margin-left: .5333rem;
+                width: .52rem;
+                height: .5467rem;
+            }
+        }
+
+
+        &:nth-child(1) div:first-child {
+            background: url(../icons/home.png);
+            background-size: .52rem .5467rem;
+
+        }
+
+        &:nth-child(1) div:last-child {
+            color: #2ccac7;
+        }
+
+        &:nth-child(2) div:first-child {
+            background: url(../icons/net.png);
+            background-size: .52rem .5467rem;
+
+        }
+
+        &:nth-child(3) div:first-child {
+            background: url(../icons/ms.png);
+            background-size: .52rem .5467rem;
+
+        }
+
+        &:nth-child(4) div:first-child {
+            background: url(../icons/user.png);
+            background-size: .52rem .5467rem;
+
+        }
+    }
+}

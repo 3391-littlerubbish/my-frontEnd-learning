@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script src="../vue_project/vue.js"></script>
+
+    <style>
+        * {
+            margin-top: 10px;
+        }
+
+        .hotpink {
+            color: hotpink;
+        }
+
+        .skyblue {
+            color: skyblue;
+        }
+
+        .green {
+            color: green;
+        }
+
+        .font_size {
+            font-size: 28px;
+        }
+
+        .background {
+            background-color: greenyellow;
+        }
+
+        .list_filter input {
+            width: 300px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ！！！ <br>
+    先知条件：<br>
+    1、Vue2中 : class 不支持同时绑定多个对象，即不可 :class="" :class=""<br>
+    2、Vue 实例只会挂载到一个元素上 <br>
+    3、style是用来绑定el的，:class是用来确定变化的样式的 <br>
+    4、class的内容都是类名，style的都是css的样式 <br> -->
+
+    <!-- ---------------------class---------------------- -->
+
+    <!-- class的对象{}写法 -->
+    <!-- <div class="class1" :class="font">class1</div> -->
+    <!-- = -->
+    <!-- <div class="class1" :class="{hotpink: true,font_size: true,background: true}">class1</div> -->
+
+    <!-- class的数组[]写法 -->
+    <!-- <div class="class2" :class="colors">class2</div> -->
+
+    <!-- class的字符串写法 -->
+    <!-- <div class="class3" :class="classname">class3</div> -->
+
+    <!-- ---------------------style---------------------- -->
+    <!-- style的对象写法 -->
+    <!-- <div class="style1" :style="font">style1</div> -->
+    <!-- = -->
+    <!-- <div class="style1" :style="{color: 'hotpink',
+                    fontSize: fontsize+'px',
+                    background: 'yellowgreen'}">style1</div> -->
+
+
+
+    <!-- ---------------------class+style---------------------- -->
+    <!-- 数组对象 -->
+    <!-- 用的较少 -->
+
+
+
+    ------------------------------------条件渲染---------------------------------
+    <div class="if">
+        <div v-show="true">v-show</div>
+        1、v-show = display <br>
+
+        <div v-if="n===1">n===1</div>
+        <div v-else-if="n===2">n===2</div>
+        <div v-else-if="n===3">n===3</div>
+        1、v-if v-else-if v-else 不可被打断，否则报错 <br>
+        2、v-if = 控制元素的显示 <br>
+
+        <button @click="n++">点me n加1！</button> <br>
+        1、代码内的所有只，无论是html css js vue，页面都会重新渲染 <br>
+
+        <template v-if="n===1">
+            <div>我们都n===1 heihei~</div>
+            <div>我们都n===1 heihei~</div>
+            <div>我们都n===1 heihei~</div>
+        </template>
+        <!-- = -->
+        <div v-if="n===1">我们都n===1 heihei~</div>
+        <div v-if="n===1">我们都n===1 heihei~</div>
+        <div v-if="n===1">我们都n===1 heihei~</div>
+        1、template不影响html结构，只是帮助减少代码量 <br>
+    </div>
+
+
+
+    <div class="for">
+        遍历数组
+        <span v-for="(star,index) in actors" :key="index">{{star}}-{{index}}</span>
+        <br>
+        <!-- = -->
+        <div v-for="star of actors">{{star}}</div>
+        1、html的变量可来自 data computed v-for <br>
+        2、star来自本元素内的v-for，和其他元素的v-for不冲突 <br>
+        3、index 从0开始 <br>
+        4、只要遍历，就添加key，key是身份证的作用，heihei <br>
+
+        <strong>
+            关于key :
+            <ol>
+                <li>没写，key=index ；写了， key=自定义，这个自定义一般是后端给的数据的id</li>
+                <li>Vue在内部会创建虚拟DOM，这个虚拟DOM里一定有key，值看齐 第1条</li>
+                <li>当 DOM元素的值 发生改变，Vue会根据key 对比 新旧虚拟DOM，新旧一样渲染旧，不一样则渲染新</li>
+                <li>那么可得：一旦元素的新旧DOM之间 关于key的对应关系 出现问题，则新渲染的结果大概率也出错</li>
+                <li>尚硅谷 第30集 hhhhhhhhhhhhhha</li>
+            </ol>
+        </strong>
+
+        <!-- 遍历对象 -->
+        <span v-for="star in actresses">{{star}} </span>
+        <br>
+
+        <!-- 遍历字符串 -->
+        <span v-for="char in str">{{char}} </span>
+        <br>
+
+        <!-- 遍历指定次数 -->
+        <span v-for="num in 5">{{num}} </span>
+        <br>
+        <span v-for="(num,index) in 5">{{num}}-{{index}} </span>
+        <br>
+        1、num从1，index 从0开始 <br>
+    </div>
+
+
+
+    <div class="list_filter">
+        <input type="text" v-model="keywords" placeholder="输入搜索关键字用以筛选符合要求的结果">
+        <button @click="sortType=2">升序</button>
+        <button @click="sortType=1">降序</button>
+        <button @click="sortType=0">原序</button>
+        <li v-for="p in filer_person">{{p.id}}-{{p.name}}-{{p.age}}</li>
+    </div>
+
+
+
+    <form class="submit" action="">
+        <!-- action 存放 表单要被发送到的地址 -->
+
+        性别
+        <input type="radio" v-model="sex" value="男">
+        <input type="radio" v-model="sex" value="女"> <br>
+        <!-- 1、选中 -> value="male" -> sex="male" -->
+
+        爱好
+        <input type="checkbox" v-model="hobby" value="dancing" checked>
+        <input type="checkbox" v-model="hobby" value="watching" checked>
+        <input type="checkbox" v-model="hobby" value="computing" checked> <br>
+        <!-- 1、hobby是数组，存放同一组checkbox的value
+        2、选中 -> value="study" -> hobby这个数组内再加一个"study"
+        3、未设置checkbox的value时，复选框的 value默认值 = checked的值(选中true，没中false，还没选"") -->
+
+        姓名
+        <input type="text" v-model.lazy="name"> <br>
+        <!-- .lazy 失去焦点的瞬间，Vue才接收value -->
+        <!-- .trim Vue收到 消去前后所有空格的value -->
+
+        年龄
+        <input type="number" v-model.number="age">
+        <!-- 1、number 只能输入数字，但value默认是字符串 -->
+        <!-- 2、.number 将value转为数字类型，这俩一般配套使用 -->
+
+        <input type="submit">
+        表单内的submit被点击后，表单的所有内容都会被发送到action所存放的地址
+    </form>
+
+    <script>
+        // ----------------------------------------------- 绑定样式-------------------------------
+        // 适用于样式不确定的情况
+
+        // const v1 = new Vue({
+        //     el: '.class1',
+        //     data: {
+        //         font: {
+        //             hotpink: true,
+
+        //             // ！！！
+        //             // 前期有hotpink决定颜色了，所以后面的computed的color将不再起作用
+        //             // 猜测：两个属性都指向color样式，所以取第一个指向color的属性
+        //             // 实际原因：Vue 2 中 : class 不支持同时绑定多个对象。
+
+        //             font_size: true,
+        //             background: true,
+        //         },
+        //         // 属性为对象：
+        //         // 1、解释：一个属性可以包揽多个属性
+        //         // 2、用途：多用来处理样式
+        //         colors: ['hotpink', 'skyblue', 'green']
+        //     },
+        //     computed: {
+        //         color() {
+        //             const order = Math.floor(Math.random() * 3)
+        //             return this.colors[order]
+        //         }
+        //         // get只有在第一次执行代码时会被调用，在终端再次获取是不会被调用的
+        //     },
+        // })
+
+        // const v2 = new Vue({
+        //     el: '.class2',
+        //     data: {
+        //         colors: ['skyblue', 'font_size', 'background']
+        //     }
+        // })
+
+        // const v3 = new Vue({
+        //     el: '.style1',
+        //     data: {
+        //         font: {
+        //             color: 'hotpink',
+        //             fontSize: '40px',
+
+        //             // ！！！
+        //             // font - size -> fontSize
+
+        //             background: 'yellowgreen'
+        //         },
+
+        //         fontsize: '40px'
+        //     }
+        // })
+
+        // const v4 = new Vue({
+        //     el: '.class3',
+        //     data: {
+        //         classname: 'background'
+        //     }
+        // })
+
+
+
+        // // ------------------------------------------条件渲染---------------------------------------
+        // const v5 = new Vue({
+        //     el: '.if',
+        //     data: {
+        //         n: 0
+        //     }
+        // })
+
+
+
+        // ------------------------------------------列表渲染---------------------------------------
+
+        // ------------------列表的渲染方式----------------
+
+        // const v6 = new Vue({
+        //     el: '.for',
+        //     data: {
+        //         actors: ['志尊淳', '吴彦祖', '高修'],
+        //         actresses: {
+        //             star1: '郭碧婷',
+        //             star2: '林志玲',
+        //             star3: '宋慧乔',
+        //             star4: '达科塔约翰逊'
+        //         },
+        //         str: '我叫张希灿，记住我的名字，听到了吗，xixi'
+        //     }
+        // })
+
+
+
+        // ------------------列表过滤----------------
+        const v7 = new Vue({
+            el: '.list_filter',
+            data: {
+                keywords: '',
+                sortType: 0,
+                persons: [
+                    {
+                        id: '001',
+                        name: '郭碧婷',
+                        age: 19
+                    },
+                    {
+                        id: '002',
+                        name: '林志玲',
+                        age: 21
+                    },
+                    {
+                        id: '003',
+                        name: '宋慧乔',
+                        age: 18
+                    },
+                    {
+                        id: '004',
+                        name: '达科塔约翰逊',
+                        age: 20
+                    }
+                ],
+                // filer_person: []
+            },
+            // watch: {
+            //     keywords: {
+            //         immediate: true,
+            //         // 利用了  '' 包含于 string
+            //         // 一开始keywords是''，所以filter创建的新数组在数值上等于原数组，这样就保证了最开始列表也可以完整地呈现在页面上
+            //         handler(newvalue) {
+            //             this.filer_person = this.persons.filter(p => {
+            //                 return p.name.indexOf(this.keywords) != -1
+            //             })
+            //         }
+            //     }
+            // },
+            computed: {
+                filer_person() {
+                    // filer返回新数组
+                    const arr = this.persons.filter(p => {
+                        return p.name.indexOf(this.keywords) != -1
+                    })
+
+                    // sort直接改变数组
+                    if (this.sortType) { // 判断是否要排序，sortType为0则不排
+                        arr.sort((front, front_next) => {
+                            return this.sortType === 1 ? front_next.age - front.age : front.age - front_next.age
+                            //判断是升序还是降序，1降序，不是1，就是2，2升序。
+                            // front_next.age - front.age > 0，则两者交换位置，即把大的放前面，这是降序；反之
+                        })
+                    }
+
+                    return arr
+                }
+            },
+
+        })
+
+
+
+        // 所有不是由Vue所控制的回调，尽可能写成箭头函数
+
+
+
+        // ------------------------------------------Vue监视数据---------------------------------------
+        // 1、Vue监测对象：通过getter setter
+        // 2、       数组：通过Vue特制的 关于数组的 包含方法
+        //                 （1）Vue的7个 包含方法，其内含有 Array的7个对应方法
+        //                 （2）调用包含方法的 数组 有getter setter，所以可行
+        //                 （3）Vue不监视arr[0] arr[1] ...，因为arr[0]...没有getter setter
+
+        // 其实本质都是有没有getter setter
+        // 1、监视的sub有getter setter，则Vue能相应sub的变化，从而渲染的页面也会发生 相应改变
+        // 2、没有，Vue则无法响应
+
+        // 1、做法对象：.set()
+        // 2、    数组：.7个包含方法
+
+
+
+        // ------------------------------------------ Vue收集表单数据的value ---------------------------------------
+        const v8 = new Vue({
+            el: '.submit',
+            data: {
+                sex: '',
+                // radio -> 存放 radio的value，因为是单选框，所以不需要用数组存
+                hobby: [],
+                // checkbox -> 以数组[] 存放 checkbox的value
+                name: '',
+                age: 0
+            }
+        })
+    </script>
+</body>
+
+</html>

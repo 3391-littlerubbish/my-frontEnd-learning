@@ -1,0 +1,18 @@
+/* JS默认以可视屏幕的大小为基准，将屏幕划分为十份，则font-size=可视屏幕/10 */
+/* 但是我们设定的最大宽度是750px,所以首先要设置一次媒体查询，规定当可视屏幕的大小超过750px时，font-size=75px */
+@media screen and (min-width: 750px) {
+    html {
+        font-size: 75px;
+    }
+}
+
+body {
+    min-width: 320px;
+    max-width: 750px;
+    width: 10rem;
+    margin: 0 auto;
+
+    line-height: 1.5;
+    font-family: Arial, Helvetica;
+    background: #F2F2F2;
+}

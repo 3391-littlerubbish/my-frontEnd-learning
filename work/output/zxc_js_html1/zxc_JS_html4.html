@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .timeout {
+            width: 100px;
+            height: 50px;
+            background-color: pink;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="timeout"></div>
+    <a href="#">5秒后跳转</a>
+
+
+    <form action="">
+        <input type="text" name="username">
+        <button>提交</button>
+    </form>
+
+    <a href="#/gaoxiu">高修</a>
+    <a href="#/zhizunchun">志尊淳</a>
+    <a href="#/wuyanzu">吴彦祖</a>
+
+    <button class="reload">刷新</button>
+
+    <button class="back">后退</button>
+    <button class="forward">前进</button>
+    <script>
+        //  -----------------------------------------------------BOM-------------------------------------------------- 
+        //  ------------------------------------延时函数--------------------------------------
+        // const timeout = document.querySelector('.timeout')
+        // setTimeout(function () {
+        //     timeout.style.display = 'none'
+        // }, 3000)
+
+
+        // ----------------------------------location对象------------------------------------
+        // location对象：它 拆分并保存了 url地址的 各个组成部分
+        // -----------------------href属性-----------------------
+        // href属性的存在，保证了在不点击链接的情况下实现跳转
+        // let a = document.querySelector('a')
+        // let s = 5
+        // let time = setInterval(function () {
+        //     s--
+        //     a.innerHTML = `
+        //         ${s}秒后跳转
+        //     `
+        //     if (s === 0) {
+        //         clearInterval(time)
+        //         location.href = 'https://chat.deepseek.com/a/chat'
+        //         // 从当前页面跳转，也就是跳转之后不能回到初始页面
+        //     }
+        // }, 1000)
+
+
+        // --------------------search属性-----------------------
+        // url上会显示某些属性值，在 ? 的后面，而search可以获取这些值
+        // console.log(location.search);
+
+
+        // ----------------------hash属性------------------------
+        // 显示 url中 #后面 的值
+
+
+        // ------------------------reload方法-----------------------
+        // const reload = document.querySelector('.reload')
+        // reload.addEventListener('click', function () {
+        //     location.reload()
+        //     // -----------强制刷新----------
+        //     location.reload(true)
+        // })
+
+
+        // --------------------------------------navigator对象--------------------------------
+        // --------------------自动跳转到移动端页面------------------
+        // 检测 userAgent（浏览器信息）
+        // 用的时候CV即可
+        // !(function () {
+        //     const userAgent = navigator.userAgent
+        //     // 验证是否为Android或iPhone
+        //     const android = userAgent.match(/(Android);?[\s\/]+([\d.]+)?/)
+        //     const iphone = userAgent.match(/(iPhone\sOS)\s([\d_]+)/)
+        //     // 如果是Android或iPhone，则跳转至移动站点
+        //     if (android || iphone) {
+        //         location.href = 'http://m.itcast.cn'
+        //     }
+        // })()
+        // ！！！
+        // 为什么嘞
+        // 但是只要跳转到手机端的页面，即使回到网页端也不会再跳出了
+
+
+        // ------------------------------------history对象------------------------------------
+        // 这里先说明一下：后退 前进 实现的是同一界面的 不同页面之间的 跳转
+
+        // const back = document.querySelector('.back')
+        // // const forward = document.querySelector('.forward')
+        // const forward = back.nextElementSibling
+        // // back的下一个同元素类型的对象
+        // back.addEventListener('click', function () {
+        //     // history.back()
+        //     history.go(-1)
+        // })
+        // forward.addEventListener('click', function () {
+        //     // history.forward()
+        //     history.go(1)
+        // })
+
+
+        // ------------------------------------------------本地存储-----------------------------------------------
+        // 本地存储：数据存储到浏览器中，可以永久存储
+        // --------------------存储——简单数据类型---------------------
+        // localStorage.setItem('name', 'zhang')
+        // localStorage.setItem('键', 值)值加不加引号取决于值的数据类型；键一定要加，不然会默认键是个变量，键不是变量
+        // localStorage.setItem('age', 19)
+        // 传过去的19是数值，本地存储的是字符串
+
+
+        // --------------------获取---------------------
+        // console.log(localStorage.getItem('name'));
+        // 获取对应的值
+
+
+        // --------------------删除---------------------
+        // localStorage.removeItem('name')
+
+
+        // ----------------------改--------------------
+        // localStorage.setItem('name', 'xican')
+
+
+        // --------------------存储——复杂数据类型（如对象、数组）---------------------
+        // let person = {
+        //     name: 'zhang',
+        //     age: 19,
+        // }
+        // localStorage.setItem('person', JSON.stringify(person))
+        // JSON.stringify(person)
+        // 1、这句是为了把复杂数据类型转化为字符串，必须要这样写
+        // 2、转为为字符串的原因：本地存储的是字符串，不转的话，最终存储的是'Object Object'这个字符串
+
+
+        // ----------------------获取——复杂数据类型--------------------------------
+        // console.log(JSON.parse(localStorage.getItem('person')));
+        // JSON.parse(localStorage.getItem('person'))把字符串再转换为对象
+
+
+        // -----------------------------------------------arr.map()----------------------------------------------
+        // 处理数组 并 返回处理后的数组
+        const arr = ['a', 'b', 'c']
+        // const newArr = arr.map(function (ele, index) {
+        //     // map相当于forEach，依次针对每个元素
+        //     // functio是对每个元素进行的相应处理
+        //     // map内放function 二者相辅相成，实现对数组内的所有元素进行依次处理
+
+        //     return ele + '字母'
+        //     // map方法会创建一个新的数组，return 返回的值就存到 这个新数组内。注意 .map()=新数组
+        // })
+        // console.log(newArr);
+
+
+        // ------------------------------------------------arr.join()----------------------------------------------
+        // 作用：数组 -> 字符串
+        // ()内为空，间隔符默认为,
+        console.log(arr.join());
+        // ()内的内容 即为 间隔符
+        // ！！！
+        // 注意：传字符串，本身join()就是要把 数组转换为字符串
+        console.log(arr.join('|'));
+        console.log(arr.join(''));
+
+
+    </script>
+</body>
+
+</html>

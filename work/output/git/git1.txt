@@ -1,0 +1,34 @@
+在项目根目录下：
+ll 查看当前目录下的文件(white)、文件夹（blue）
+
+git init 创建repository
+
+git add file/. // untracked/修改 -> 暂存区
+
+git commit -m "描述" // 暂存区 -> 本地仓库
+
+git status 查看当前提交状态
+
+git log 查看提交记录  == git-log(别名)
+    --all 显示所有分支
+    --pretty=oneline 显示为一行
+    --abbrev-commit 简短化输出的committed
+    --graph 显示图的形式
+
+git reset --hard commitID 回退至commitID版本
+
+git reflog 查找之前提交过的所有commitID
+
+-----------------------------------向远程仓库推送项目---------------------------------
+1、github上创建个人仓库：
+    （1）远程仓库名=项目名，项目名=本地仓库名
+    （2）选public，private要会员
+    （3）HTTP记录了远程仓库的地址
+2、项目根目录下创建本地仓库：
+    （1）git init 创建repository  此时项目根目录下多一个.git的隐藏文件夹
+    （2）git remote add 远程仓库别名 HTTP
+        git remote -v 查看添加的远程仓库
+    （3）git add -> git commit 向本地仓库添加项目
+    （4）git push 远程仓库别名 本地仓库分支 // 将本地仓库某分支下的项目推给远程仓库 
+3、当远程仓库的内容被修改时：
+    （1）git pull 远程仓库别名 本地仓库分支 // 将远程仓库的内容拉取至本地仓库

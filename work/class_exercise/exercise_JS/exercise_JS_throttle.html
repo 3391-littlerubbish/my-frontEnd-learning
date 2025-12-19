@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="never" />
+  <title>综合案例</title>
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    .container {
+      width: 1200px;
+      margin: 0 auto;
+    }
+
+    .video video {
+      width: 100%;
+      padding: 20px 0;
+    }
+
+    .elevator {
+      position: fixed;
+      top: 280px;
+      right: 20px;
+      z-index: 999;
+      background: #fff;
+      border: 1px solid #e4e4e4;
+      width: 60px;
+    }
+
+    .elevator a {
+      display: block;
+      padding: 10px;
+      text-decoration: none;
+      text-align: center;
+      color: #999;
+    }
+
+    .elevator a.active {
+      color: #1286ff;
+    }
+
+    .outline {
+      padding-bottom: 300px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <a href="http://pip.itcast.cn">
+        <img src="https://pip.itcast.cn/img/logo_v3.29b9ba72.png" alt="" />
+      </a>
+    </div>
+
+    <div class="video">
+      <video src="https://v.itheima.net/LapADhV6.mp4" controls></video>
+    </div>
+
+    <div class="elevator">
+      <a href="javascript:;" data-ref="video">视频介绍</a>
+      <a href="javascript:;" data-ref="intro">课程简介</a>
+      <a href="javascript:;" data-ref="outline">评论列表</a>
+    </div>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>
+  <script>
+    // 目的：刷新之后跳到上次观看位置
+    // 需要：1、本地存储时间 2、每隔一秒就本地存储一次当前时间
+    const video = document.querySelector('video')
+
+
+    // ----------------------------------- ontimeupdate-------------------------------
+    // ontimeupdate是video的固有方法，表示 每当 video的进度条发生改变，就执行一次此方法（只要进度天改变，就会执行这个方法）
+    // video.ontimeupdate = _.throttle(() => {
+    //   // 由于ontimeupdate的执行频率过高，我们选择用节流，控制到每隔一秒记录一次
+    //   localStorage.setItem('currentTime', video.currentTime)
+    // }, 1000)
+
+
+    // ---------------------------刷新后进度条跳到上次播放位置----------------------------
+    // -------------------------写法1-------------------------
+    // function render() {
+    //   video.currentTime = localStorage.getItem('currentTime')
+
+    //   // video.currentTime是可读写的
+    // }
+    // render()
+
+    // -------------------------写法2-------------------------
+    // onloadeddata也是video的固有方法，表示 每当打开页面时（第一次打开、刷新都是），就执行此方法
+    // video.onloadeddata = () => {
+    //   video.currentTime = localStorage.getItem('currentTime') || 0
+    // 第一次打开时没有本地存储，所以整了个逻辑中断
+    // }
+  </script>
+</body>
+
+</html>

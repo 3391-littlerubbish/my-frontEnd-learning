@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+    <style>
+        button {
+            width: 500px;
+            height: 500px;
+        }
+    </style>
+</head>
+
+<body>
+    <p>123</p>
+    <button>0</button>
+    <script src="./lodash.min.js"></script>
+    <!-- 引入的文件统一写在自己写的代码前面，因为计算机是按照顺序一条一条执行的 -->
+
+    <script>
+        // --------------------------------------------编程思想--------------------------------------------------------
+
+        // ------------------------------------面向过程编程------------------------------------------
+
+
+        // ------------------------------------面向对象编程-----------------------------------------
+        //继承性
+        //封装性
+        //多态性
+
+
+        // ------------------------------------------------原型---------------------------------------------------------
+        // -----------------------------------------原型对象prototype--------------------------------------
+        // 每个构造函数都有prototype，它是构造函数的对象，它开辟了一片新的内存，存的是原型属性、方法
+        // 对象公有的属性、方法
+        // function Person(name, age) {
+        //     this.name = name
+        //     this.age = age
+        // }
+        // // 静态属性
+        // Person.legs = 2
+        // console.log(Person.legs);
+
+        // // 原型方法
+        // const p1 = new Person('zhangzhang', 19)
+        // Person.prototype.sayHi = function () {
+        //     console.log('Hi~');
+        // }
+        // console.log(p1.sayHi);
+        // 原型中的this就是所指对象。比如上述p1.sayHi中的this是p1
+
+
+        // ----------------------------------------静态 和 原型对象 的辨析--------------------------------
+        // ---------------------区分---------------------
+        // 静态：构造函数的属性、方法
+        // 原型：构造函数的 prototype对象的 属性、方法
+
+
+        // ---------------------相同点---------------------
+        // 静态和原型都是公有的，只不过公有的所属者不同
+
+
+        // --------------------------------------原型对象的方法练习-------------------------------------
+        // const arr = [1, 2, 3, 4]
+        // Array.prototype.sum = function () {
+        //     return this.reduce((prev, item) => {
+        //         return prev + item
+        //     }, 0)
+        // }
+        // console.log(arr.sum());
+
+
+        // --------------------------------------constructor属性-------------------------------------
+        // constructor是 构造函数的 prototype的 属性，指回 创建对象的构造函数
+        // function Obj() {
+
+        // }
+        // console.log(Obj.prototype.constructor);
+
+        // Obj.prototype.sing = function () {
+        //     console.log('唱歌');
+        // }
+        // Obj.prototype = {
+        //     constructor: Obj,
+        // //！！！
+        // // 这一句要写欧，不然就是直接给prototype赋值的意思，那样的话 原prototype内含有的constructor就消失了
+        //     sing: function () {
+        //         console.log('唱歌');
+        //     }
+        // }
+        // Obj.sum = function () {
+        //     console.log('求和')
+        // }
+        // console.log(Obj.prototype); //结果是 prototype对象（也就是会显示prototype内的属性、方法）
+        // console.log(Obj.prototype.constructor); //结果是 最初创建的构造函数
+
+        // ----------------------------------对象原型_proto_--------------------------------------
+        // 解释
+        // 1、是 实例对象的 固有属性，不可被修改
+        // 2、_proto_ 指向 prototype对象  即 实例对象._proto_=构造函数.prototype
+        // 3、_proto_ = [[prototype]]
+
+
+        // -------------------------------------原型继承-----------------------------------------
+        // 183集有原型继承写法的详细讲解
+        // function Person() {
+        //     this.eyes = 2
+        //     this.mouth = 1
+        // }
+
+        // function Women() {
+
+        // }
+
+        // Women.prototype = new Person()
+        // Women.prototype.constructor = Women
+        // // ！！！
+        // // 现在好像不需要再重新设置一遍constructor了
+
+        // function Men() {
+
+        // }
+        // Men.prototype = new Person()
+        // Men.prototype.constructor = Men
+
+
+        // -----------------------------------------------原型链------------------------------------------
+        // 首先声明：只要是对象，就有__proto__属性（除少数特殊情况），指向原型对象
+        // 只要是原型对象，就有constructor属性，指向 其构造函数
+
+        // ok，现在来梳理一下：
+        // 1、原型链是一个 通过 对象.__proto__ 的查找机制，而 对象.__proto__ = 构造函数.prototype
+        // 2、构造函数.prototype是对象，存储的是 其对象们所 公有 的属性、方法，如果prototype内没有想要的属性、方法，可以继续用 对象.__proto__
+        // 4、直到 对象.__proto__ = null
+
+
+        // 原型链引申出了一个知识点
+        // ---------------------- A instanceof B ------------------------
+        // instanceof 检测A是否处于B的原型链上，实质是 A和B.prototype 是否在同一条原型链上
+        // function Person() {
+        //     this.head = 1
+        // }
+        // const p1 = new Person()
+        // console.log(p1 instanceof Person);
+        // console.log(p1 instanceof Object);
+        // console.log(p1 instanceof Array);
+        // console.log(Array instanceof Object);
+
+
+        // ------------------------------------------------深浅拷贝--------------------------------------------------------
+        // 首先明确:深\浅拷贝 都指的是引用类型
+        // 简单类型 被拷贝的总是值
+        // const obj = {
+        //     name: 'zhangzhang'
+        // }
+        // const o = obj // 这种不是拷贝,这叫直接赋值,o得到的是 obj的栈内存中所存的地址值,也就是如果改动o的话,等于是obj的值也会受到影响
+        // o.name = 'ellezhang'
+        // console.log(obj);
+        // console.log(o);
+
+        // -----------------------------------------------浅拷贝------------------------------------------
+        // 拷贝 引用类型 的地址
+
+
+        // 写法
+        // -------------------------(1)---------------------------
+        // const obj = {
+        //     name: 'zhangzhang'
+        // }
+        // const o = { ...obj }
+        // o.name = 'ellezhang'
+        // console.log(obj);
+        // console.log(o);
+
+
+        // -------------------------(2)---------------------------
+        // const obj = {
+        //     name: 'zhangzhang'
+        // }
+        // const o = {}
+        // Object.assign(o, obj)
+        // o.name = 'ellezhang'
+        // console.log(obj);
+        // console.log(o);
+
+
+        // -------------------------(3)---------------------------
+        // function shallow(newo, oldo) {
+        //     for (let k in oldo) {
+        //         // k是oldo的属性
+        //         // oldo[k]是oldo是属性值
+        //         newo[k] = oldo[k] //这一步的意思是：给newo创建 k属性 -> 并使其值等于oldo[k]
+        //     }
+        // }
+        // const oldo = {
+        //     name: 'zhangzhang',
+        //     age: 19
+        // }
+        // const newo = {}
+        // shallow(newo, oldo)
+        // console.log(newo);
+
+
+        // -----------------------------------------------深拷贝------------------------------------------
+        // 拷贝的是 对象,而不是 地址（其实底层拷贝的还是引用数据的地址，基本数据的值）
+
+        // const obj = {
+        //     name: 'zhangzhang',
+        //     age: 19,
+        //     hobby: ['唱歌', '跳舞', '敲代码']
+        // }
+        // let o = {}
+
+        // 写法
+        // -------------------------(1)---------------------------
+        // function deepCopy(o, obj) {
+        //     for (let k in obj) {
+        //         // k是属性名， o[k]是属性值
+
+        //         // 属性名 和 属性值 都是字符串欧
+
+        //         if (obj[k] instanceof Array) {
+        //             o[k] = []
+        //             deepCopy(o[k], obj[k])
+        //         } else if (obj[k] instanceof Object) {
+        //             // ！！！
+        //             // 注意：Array要写在Object之前，因为 Array也属于Object，假如Object在前的话，数组类型的会进入Object内，那肯定不对啊
+
+        //             o[k] = {}
+        //             deepCopy(o[k], obj[k])
+        //         } else {
+        //             o[k] = obj[k] //给o创建k属性 并 赋予其obj相应的属性值
+        //             // ！！！
+        //             // 注意
+        //             // 不可以写成 o.k = obj[k]
+        //             // 原因
+        //             // 这不就是在说：给o创建一个属性，属性名是k，并为其赋值为obj[k]
+
+        //             // 对象.属性名 = 属性值   当对象没有此属性时，会直接创建出这个属性 ou~
+        //         }
+        //     }
+        // }
+        // deepCopy(o, obj)
+
+
+        // -------------------------(2)---------------------------
+        // o = _.cloneDeep(obj)
+        // console.log(o);
+
+
+        // -------------------------(3)---------------------------
+        // const os = JSON.stringify(obj)
+        // console.log(os);
+        // const so = JSON.parse(os)
+        // console.log(so);
+        // so != obj 见知识点图——so不等于obj
+
+
+        // ------------------------------------------------异常处理--------------------------------------------------------
+
+
+        // ---------------------------------------throw抛异常----------------------------------
+        // 异常处理不是必须要写的，但有它的话会使代码更加严谨
+        // let x
+        // let y
+        // if (!x || !y) {
+        //     throw new Error('变量未初始化')
+        //     // throw '变量未初始化'
+        // } else {
+        //     console.log(x + y);
+        // }
+        // throw可以直接写，但它经常与Error对象搭配使用
+
+
+        // ------------------------------try/catch/finally捕获异常----------------------------
+        // try/catch是不会截停下面的代码执行的，但throw会
+        // finally不被try/catch throw截停
+
+        // try {
+        //     const p = document.querySelector('.p')
+        //     p.style.color = 'pink'
+        // } catch (error) {
+        //     // throw new Error('获取对象出现Error')
+        //     console.log(error.message); //就这么写的
+        // }
+        // finally {
+        //     console.log('不受throw影响');
+        // }
+        // console.log('不受try/catch影响，但受throw影响');
+
+
+        // ---------------------------------------debugger----------------------------------
+        // 断点
+
+
+        // ---------------------------------------------------处理this-----------------------------------------------------------
+
+
+        // ---------------------------------------this指向-----------------------------------
+        // 1、普通函数：由谁调用，this指谁  （严格模式下指向undefined）
+        // 2、（1）箭头函数：指向上一级对象（上一级没有就上上一级，直到找到）
+        //    （2）三种情况不可用：构造函数、原型函数（需要调用 本对象 的函数）、dom事件函数
+        //    （3）适用于：适用上级this的地方
+
+
+        // ---------------------------------------改变this-----------------------------------
+        // 首先声明：fn.call() fn.apply() fn.bind()的主体 还是 fn()，后面的这三个函数只和两方面有关：1、fn中this的指向 2、fn是否立即执行
+
+        // --------------call(designated object,arg1,arg2,...)------------------
+        // 只要用call，就会立即执行
+        // 立即指定对象、传入参数 -> 执行函数
+        // const obj = {
+        //     name: 'zhangzhang',
+        //     age: 19
+        // }
+        // function fn(x, y) {
+        //     console.log(this);
+        //     console.log(x + y);
+        // }
+        // fn.call(obj, 1, 2)
+
+
+        // -------------apply(designated object,[arg1,arg2,...])------------------
+        // 只要用apply，就会立即执行
+        // 立即指定对象、传入参数 -> 执行函数 （除了传参的形式不同，其他和call差不多，实际开发中apply用的较多）
+
+        // fn.apply(this, [1, 2]) // === window.fn.apply(this,[1,2])  所以this就是Window
+        // console.log(Math.max.apply(this, [1, 2, 3, 4])); // === Math.max.apply(this, [1, 2, 3, 4])
+
+
+        // ----------------bind(designated object,arg1,arg2,...)------------------
+        // 指定对象、传入参数
+        // 只立即指定对象，不立即执行函数
+
+
+        // ---------------------------------------------------防抖-----------------------------------------------------------
+        // 单位时间内触发多次同一事件时，防抖可保证最后一次事件之前的全部事件都停止，只执行最后一次的事件
+
+
+        // ---------------------------------------写法（1）-----------------------------------
+        // lodash法
+        const btn = document.querySelector('button')
+
+        let i = 0
+        function Mousemove() {
+            i++
+            btn.innerHTML = `${i}`
+        }
+        // btn.addEventListener('mousemove', _.debounce(Mousemove, 500))
+
+
+        // ---------------------------------------写法（2）-----------------------------------
+        // 手搓
+        // function bounce(Mousemove, t) {
+        //     let timer=null
+
+        //     return function () {
+        //         if (timer) clearTimeout(timer)
+        //         timer = setTimeout(Mousemove, t)
+        //     }
+        // }
+        // btn.addEventListener('mousemove', bounce(Mousemove, 500))
+        // ！！！
+        // 注意：bounce(Mousemove, 500)是执行函数，也就是程序开始后会立即执行bounce，但由于我们不要立即执行bounce，所以写出了 return function() { } 这个天才级别的代码
+        // 也就是程序开始后，bounce会立即执行并返回function(){ }，也就是btn.addEventListener('mousemove', function () { })而匿名函数当然能不会立即执行啦，所以懂了吧，不懂再去看197集
+
+
+        // ---------------------------------------------------节流-----------------------------------------------------------
+        // 设定的时间段内同时触发多次同一事件时，节流可保证此时间段内只执行第一次的事件，直到第一次的事件执行结束
+
+        // ---------------------------------------写法（1）-----------------------------------
+        // lodash法
+        // btn.addEventListener('mousemove', _.throttle(Mousemove, 1000))
+
+
+        // ---------------------------------------写法（2）-----------------------------------
+        // 手搓
+
+        function throttle(Mousemove, t) {
+            let timer = null
+
+            return function () {
+                if (!timer) {
+                    console.log(timer); //null
+                    timer = setTimeout(function () {
+                        Mousemove()
+                        timer = null
+                        // ！！！
+                        // 注意：setTimeout内的clearTimeout的实质不是清除timer，而是给timer赋值为1，也就是如果在setTimeout中想清除timer的话，需要给timer赋值为空
+                    }, t)
+                    console.log(timer);
+
+                }
+            }
+        }
+        btn.addEventListener('mousemove', throttle(Mousemove, 5000))
+    </script>
+</body>
+
+</html>

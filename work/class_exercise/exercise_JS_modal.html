@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模态框modal</title>
+</head>
+
+<body>
+    <div class="delete">
+        删除
+        <button>x</button>
+    </div>
+    <!-- <div class="login">登录
+        <button>x</button>
+    </div> -->
+
+    <script>
+        function Modal(title = '', message = '') {
+            this.modalBox = document.createElement('div')
+            this.modalBox.className = 'modal'
+            this.modalBox.innerHTML = `<div class="header">${title}</div>
+    <div class="body">${message}</div>`
+
+            // 解释：定义Modal构造函数 -> 给对象添加.modalBox属性，这个属性是 所create盒子 的对象
+            //       -> 创建Modal对象 -> Modal对象调用open()，通过append(this.modalBox)添加盒子
+        }
+        Modal.prototype.open = function () {
+            const box = document.querySelector('.modal')
+            box && box.remove()
+            // 逻辑中断: box这个对象存在时, 执行box.remove(), 把原来的 modal / Modal对象 / 模态框 删除, 然后继续执行下面的代码;
+            // box这个对象不存在时, 本句中断, 继续执行下面的代码
+            // box是DOM对象，所以有remove方法
+
+
+            // ！！！
+            // 用到this的就不能用 箭头函数
+            document.body.append(this.modalBox)
+
+
+            const btn = document.querySelector('button')
+            btn.addEventListener('click', e => {
+                this.close()
+                // close()是Modal对象公有的，所以把close()挂载到prototype上
+
+                e.stopPropagation()
+                // ！！！
+                // 关闭事件流
+                // 原因：btn 和 cut是子与父的关系，点击btn 会导致冒泡 然后再次触发cut的监听事件
+            })
+        }
+
+        Modal.prototype.close = function () {
+            this.modalBox.remove()
+        }
+
+        const cut = document.querySelector('.delete')
+        // const login = document.querySelector('.login')
+
+        // ！！！
+        // 父元素.querySelector()获取是通过父元素获取的，也就是在父元素内查找并获取所需元素
+
+        cut.addEventListener('click', function () {
+            new Modal('温馨提示', '您没有删除操作的权限').open()
+        }, false)
+        // login.addEventListener('click', function () {
+        //     new Modal('友情提示', '您还未登录').open()
+        // })
+
+
+
+
+        // $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+        // 录一个 冒泡false，触发true 的讲解视频
+    </script>
+</body>
+
+</html>
